@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Hub — certification field guides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#131A26;
+  --paper:#E6EAEF;
+  --card:#FFFFFF;
+  --line:#D3DAE3;
+  --muted:#5C6879;
+  --hazard:#F2C230;
+  --aws:#0F6E8C;
+  --fhir:#0F766E;
+  --display:'Archivo',system-ui,sans-serif;
+  --body:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:15.5px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;display:flex;flex-direction:column;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px;width:100%}
+
+.slab{background:var(--ink);color:#fff;padding:52px 0 46px;position:relative;overflow:hidden}
+.slab::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:1px;
+  background:linear-gradient(90deg,var(--aws) 0 50%,var(--fhir) 50% 100%);
+}
+.eyebrow{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
+  color:#8FA3BC;margin-bottom:18px;
+}
+.eyebrow b{color:var(--hazard);font-weight:500}
+h1{
+  font-family:var(--display);font-weight:900;
+  font-size:clamp(2.4rem,7vw,4.6rem);line-height:.92;letter-spacing:-.035em;
+  margin:0;text-transform:uppercase;
+}
+.lede{margin:18px 0 0;color:#9FB3CC;max-width:56ch}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;padding:44px 0}
+.card{
+  display:block;text-decoration:none;color:inherit;background:var(--card);
+  border:1px solid var(--line);border-top:4px solid var(--accent);
+  padding:26px 26px 22px;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.card:hover,.card:focus-visible{
+  transform:translateY(-3px);border-color:var(--accent);
+  box-shadow:0 14px 34px -18px rgba(19,26,38,.5);
+}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.card .tag{
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;
+}
+.card h2{
+  font-family:var(--display);font-weight:900;font-size:1.85rem;line-height:1.02;
+  letter-spacing:-.03em;margin:10px 0 8px;text-transform:uppercase;
+}
+.card p{margin:0 0 20px;color:var(--muted);font-size:.92rem}
+.vitals{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line);padding-top:14px}
+.vital{padding-right:20px;margin-right:20px;border-right:1px solid var(--line)}
+.vital:last-child{border-right:0;margin-right:0;padding-right:0}
+.vital dt{font-family:var(--mono);font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+.vital dd{margin:0;font-family:var(--display);font-weight:700;font-size:1.02rem;letter-spacing:-.01em}
+.go{
+  display:inline-block;margin-top:20px;font-family:var(--mono);font-size:.7rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600;
+}
+.card:hover .go::after{margin-left:10px}
+.go::after{content:"→";margin-left:6px;transition:margin-left .18s ease;display:inline-block}
+
+footer{
+  margin-top:auto;border-top:1px solid var(--line);padding:18px 0;
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.001ms !important}}
+</style>
+</head>
+<body>
+
+<header class="slab">
+  <div class="wrap">
+    <div class="eyebrow">study hub · <b>2</b> field guides · pick one</div>
+    <h1>Study<br>Hub</h1>
+    <p class="lede">Two certification field guides, each colour-coded by how much of your score the material actually controls. Everything runs offline in the browser and remembers your progress.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <a class="card" href="aws.html" style="--accent:var(--aws)">
+      <span class="tag">DVA-C02 · Amazon Web Services</span>
+      <h2>AWS Certified Developer, Associate</h2>
+      <p>The whole blueprint sorted by domain weight — development, security, deployment, troubleshooting — with checklists and drills.</p>
+      <dl class="vitals">
+        <div class="vital"><dt>Questions</dt><dd>65</dd></div>
+        <div class="vital"><dt>Time</dt><dd>130 min</dd></div>
+        <div class="vital"><dt>Pass mark</dt><dd>720 / 1000</dd></div>
+      </dl>
+      <span class="go">Open field manual</span>
+    </a>
+
+    <a class="card" href="hl7fhir.html" style="--accent:var(--fhir)">
+      <span class="tag">HL7® FHIR® · Foundational Implementer</span>
+      <h2>FHIR Foundational Implementer</h2>
+      <p>Built on R4 — implementation guides, API behaviour, the resource model, and troubleshooting, with cards and a quiz.</p>
+      <dl class="vitals">
+        <div class="vital"><dt>Questions</dt><dd>100</dd></div>
+        <div class="vital"><dt>Time</dt><dd>3 hours</dd></div>
+        <div class="vital"><dt>Pass mark</dt><dd>60%</dd></div>
+      </dl>
+      <span class="go">Open field guide</span>
+    </a>
+  </div>
+</main>
+
+<footer><div class="wrap">Static site · no build step · progress stored locally in your browser</div></footer>
+
+</body>
+</html>

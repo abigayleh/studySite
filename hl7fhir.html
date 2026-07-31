@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FHIR Foundational Implementer Exam — Field Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E9EFF2;
+  --panel:#FFFFFF;
+  --ink:#10222B;
+  --ink2:#3E555F;
+  --ink3:#728A94;
+  --line:#D2DEE3;
+  --line2:#E4EDF0;
+
+  --d1:#7C3AED;  /* Implementation Guides */
+  --d2:#0F766E;  /* API Behavior */
+  --d3:#BE123C;  /* Resource Model */
+  --d4:#B45309;  /* Implementation */
+  --d5:#1D4ED8;  /* Troubleshooting */
+
+  --d1s:#F2EBFE; --d2s:#E3F3F1; --d3s:#FCE9ED; --d4s:#FBF0E2; --d5s:#E7EDFD;
+
+  --ok:#0F766E; --warn:#B45309; --bad:#BE123C;
+
+  --display:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;
+  --body:'IBM Plex Sans',ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,monospace;
+
+  --r:8px; --rs:5px;
+  --shadow:0 1px 2px rgba(16,34,43,.05), 0 6px 20px -12px rgba(16,34,43,.28);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:118px}
+body{
+  margin:0; font-family:var(--body); color:var(--ink); background:var(--paper);
+  font-size:15.5px; line-height:1.62; -webkit-font-smoothing:antialiased;
+  background-image:
+    linear-gradient(rgba(16,34,43,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16,34,43,.035) 1px, transparent 1px);
+  background-size:26px 26px;
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important}
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* ---------- type ---------- */
+h1,h2,h3,h4{font-family:var(--display);margin:0;line-height:1.15;letter-spacing:-.02em}
+code,kbd,.mono{font-family:var(--mono)}
+a{color:var(--d5)}
+:focus-visible{outline:2.5px solid var(--d5); outline-offset:2px; border-radius:3px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;background:rgba(233,239,242,.93);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:56px}
+.brand{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:-.02em;white-space:nowrap}
+.brand .flame{color:var(--d3)}
+.navchips{display:flex;gap:5px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.navchips::-webkit-scrollbar{display:none}
+.chip{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  padding:5px 9px;border-radius:99px;border:1.5px solid currentColor;text-decoration:none;
+  white-space:nowrap;background:var(--panel);transition:background .15s,color .15s;
+}
+.chip:hover{background:currentColor}
+.chip:hover span{color:#fff}
+.chip span{transition:color .15s}
+.ring{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink2);white-space:nowrap}
+
+/* ---------- hero ---------- */
+.hero{padding:54px 0 40px;position:relative}
+.eyebrow{
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ink3);margin-bottom:16px
+}
+.hero h1{font-size:clamp(34px,5.4vw,58px);font-weight:700;max-width:15ch}
+.hero h1 em{font-style:normal;color:var(--d3)}
+.lede{font-size:17px;color:var(--ink2);max-width:56ch;margin:18px 0 0}
+.herogrid{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:start;margin-top:34px}
+@media(max-width:900px){.herogrid{grid-template-columns:1fr}}
+
+.vitals{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.vital{background:var(--panel);padding:13px 15px}
+.vital .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3)}
+.vital .v{font-family:var(--display);font-size:19px;font-weight:600;margin-top:3px}
+.vital .v small{font-size:12px;font-weight:500;color:var(--ink2)}
+
+/* annotated resource */
+.exhibit{background:#0C1D25;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.exhibit .bar{display:flex;align-items:center;gap:7px;padding:9px 13px;background:#132B36;border-bottom:1px solid #1E3D4B}
+.exhibit .bar b{font-family:var(--mono);font-size:10.5px;color:#7FA3B1;font-weight:500;letter-spacing:.04em}
+.dot{width:8px;height:8px;border-radius:99px;background:#2B4E5D}
+.exhibit pre{margin:0;padding:15px 16px;font-family:var(--mono);font-size:11.6px;line-height:1.85;color:#B9D3DD;overflow-x:auto}
+.k1{color:#8ED4C4}.k2{color:#F2B872}.k3{color:#C7A6F5}
+.ann{border-bottom:2px solid; padding-bottom:1px; cursor:help; position:relative}
+.ann:hover::after,.ann:focus::after{
+  content:attr(data-note);position:absolute;left:0;top:calc(100% + 8px);z-index:5;
+  background:#fff;color:var(--ink);font-family:var(--body);font-size:12px;line-height:1.45;
+  padding:8px 11px;border-radius:var(--rs);width:250px;box-shadow:0 10px 30px -8px rgba(0,0,0,.45);
+  border-left:3px solid;
+}
+.a1{border-color:var(--d1);color:#C7A6F5}
+.a2{border-color:#3EC5B4;color:#8ED4C4}
+.a3{border-color:#F2809B;color:#F2A6B8}
+.a4{border-color:#F2B872;color:#F2B872}
+.a5{border-color:#7FA9F5;color:#9DBEF7}
+.exhibit .cap{padding:10px 14px;border-top:1px solid #1E3D4B;font-size:11.5px;color:#7FA3B1}
+
+/* ---------- blueprint bar ---------- */
+.blueprint{margin:8px 0 44px}
+.bp-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;gap:12px;flex-wrap:wrap}
+.bp-head h2{font-size:22px}
+.bp-head p{margin:0;font-size:13px;color:var(--ink3);font-family:var(--mono)}
+.bp-bar{display:flex;height:60px;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.bp-seg{
+  position:relative;display:flex;flex-direction:column;justify-content:center;
+  padding:0 12px;color:#fff;text-decoration:none;transition:filter .18s, flex-grow .25s;overflow:hidden;
+}
+.bp-seg:hover{filter:brightness(1.14)}
+.bp-seg b{font-family:var(--display);font-size:17px;font-weight:700;line-height:1}
+.bp-seg span{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;opacity:.88;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:720px){.bp-bar{flex-direction:column;height:auto}.bp-seg{padding:11px 14px;flex-direction:row;align-items:baseline;gap:9px}.bp-seg span{margin-top:0}}
+
+/* ---------- toolbar ---------- */
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:26px}
+.search{
+  flex:1;min-width:200px;font-family:var(--body);font-size:14px;padding:10px 14px;
+  border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--ink);
+}
+.search::placeholder{color:var(--ink3)}
+.btn{
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  padding:9px 15px;border-radius:99px;border:1px solid var(--line);background:var(--panel);
+  color:var(--ink2);cursor:pointer;transition:.15s
+}
+.btn:hover{border-color:var(--ink3);color:var(--ink)}
+.btn.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.solid:hover{background:#1D3B48}
+
+/* ---------- domain sections ---------- */
+.domain{margin:0 0 52px;position:relative}
+.dhead{display:flex;align-items:flex-start;gap:16px;padding:18px 20px;border-radius:var(--r);color:#fff;box-shadow:var(--shadow)}
+.dhead .num{font-family:var(--display);font-size:38px;font-weight:700;line-height:.85;opacity:.55}
+.dhead h2{font-size:26px;font-weight:700}
+.dhead p{margin:5px 0 0;font-size:13.5px;opacity:.9;max-width:60ch}
+.dhead .wt{margin-left:auto;text-align:right;flex-shrink:0}
+.dhead .wt b{font-family:var(--display);font-size:26px;font-weight:700;display:block;line-height:1}
+.dhead .wt span{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+@media(max-width:640px){.dhead{flex-wrap:wrap}.dhead .wt{margin-left:0;text-align:left}}
+
+.card{
+  background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--dc,var(--ink3));
+  border-radius:var(--rs);padding:18px 20px 16px;margin-top:14px;box-shadow:var(--shadow)
+}
+.card > h3{
+  font-size:16.5px;font-weight:600;display:flex;align-items:center;gap:10px;margin-bottom:4px;
+}
+.tick{
+  appearance:none;width:17px;height:17px;border:1.8px solid var(--line);border-radius:4px;
+  cursor:pointer;flex-shrink:0;background:var(--panel);position:relative;transition:.15s
+}
+.tick:hover{border-color:var(--dc)}
+.tick:checked{background:var(--dc);border-color:var(--dc)}
+.tick:checked::after{content:"";position:absolute;left:5px;top:1px;width:4px;height:9px;border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(42deg)}
+.card.done{opacity:.62}
+.blip{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--dc);background:var(--dcs);padding:2px 7px;border-radius:99px;margin-left:auto;flex-shrink:0
+}
+.card p{margin:9px 0}
+.card ul,.card ol{margin:9px 0;padding-left:20px}
+.card li{margin:4px 0}
+.card li::marker{color:var(--dc)}
+.card h4{font-size:13px;font-family:var(--mono);font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:18px 0 7px}
+code{background:var(--line2);padding:1.5px 5px;border-radius:3px;font-size:.875em;color:var(--ink)}
+b,strong{font-weight:600}
+
+/* callouts */
+.note{border-radius:var(--rs);padding:11px 14px;margin:12px 0;font-size:14px;border-left:3px solid}
+.note b:first-child{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px}
+.note.trap{background:#FCE9ED;border-color:var(--d3)}
+.note.trap b:first-child{color:var(--d3)}
+.note.tip{background:#E3F3F1;border-color:var(--d2)}
+.note.tip b:first-child{color:var(--d2)}
+.note.hook{background:#FBF0E2;border-color:var(--d4)}
+.note.hook b:first-child{color:var(--d4)}
+
+/* tables */
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:var(--rs)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:460px;background:var(--panel)}
+th{
+  text-align:left;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:#fff;background:var(--dc,var(--ink2));padding:8px 11px;font-weight:600;white-space:nowrap
+}
+td{padding:8px 11px;border-top:1px solid var(--line2);vertical-align:top}
+tbody tr:nth-child(even){background:#FAFCFD}
+td code{background:transparent;padding:0;color:var(--dc);font-weight:500}
+
+pre.code{
+  background:#0C1D25;color:#B9D3DD;font-family:var(--mono);font-size:12.2px;line-height:1.7;
+  padding:14px 16px;border-radius:var(--rs);overflow-x:auto;margin:12px 0
+}
+pre.code .c{color:#5E8494;font-style:italic}
+pre.code .g{color:#8ED4C4}
+pre.code .y{color:#F2B872}
+pre.code .p{color:#C7A6F5}
+pre.code .r{color:#F2809B}
+
+/* ---------- flashcards ---------- */
+.fcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:12px;margin-top:16px}
+.fc{perspective:1100px;height:158px;cursor:pointer;border:0;background:none;padding:0;font:inherit;text-align:left}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{
+  position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--rs);padding:15px;
+  display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow);overflow:auto
+}
+.fc-f{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--dc)}
+.fc-b{background:var(--dc);color:#fff;transform:rotateY(180deg);font-size:13.5px;line-height:1.55}
+.fc-f .q{font-family:var(--display);font-size:15px;font-weight:600;line-height:1.3}
+.fc-f .tagline{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dc);margin-bottom:9px}
+.fc-b code{background:rgba(255,255,255,.2);color:#fff}
+.fc-b strong{font-weight:600}
+
+/* ---------- quiz ---------- */
+.q{background:var(--panel);border:1px solid var(--line);border-radius:var(--rs);padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.q .qh{display:flex;gap:10px;align-items:baseline;margin-bottom:11px}
+.q .qn{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--dc);flex-shrink:0}
+.q .qt{font-weight:500;font-size:15px}
+.opt{
+  display:block;width:100%;text-align:left;font:inherit;font-size:14px;background:#FAFCFD;
+  border:1px solid var(--line);border-radius:var(--rs);padding:9px 13px;margin:6px 0;cursor:pointer;transition:.12s
+}
+.opt:hover{border-color:var(--dc);background:#fff}
+.opt.right{background:#E3F3F1;border-color:var(--ok);font-weight:500}
+.opt.wrong{background:#FCE9ED;border-color:var(--bad);text-decoration:line-through;opacity:.75}
+.opt:disabled{cursor:default}
+.expl{font-size:13.5px;background:var(--dcs);border-left:3px solid var(--dc);padding:10px 13px;border-radius:var(--rs);margin-top:11px;display:none}
+.expl.show{display:block}
+.expl b{color:var(--dc)}
+.score{font-family:var(--display);font-size:16px;font-weight:600;padding:12px 0}
+
+/* ---------- misc ---------- */
+.sechead{margin:56px 0 6px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sechead h2{font-size:27px}
+.sechead p{margin:0;font-size:13px;color:var(--ink3);font-family:var(--mono)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.hidden{display:none !important}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:26px 0 50px;font-size:13px;color:var(--ink3)}
+footer a{color:var(--ink2)}
+.plan{display:grid;grid-template-columns:88px 1fr;gap:0;border:1px solid var(--line);border-radius:var(--rs);overflow:hidden;background:var(--panel);box-shadow:var(--shadow)}
+.plan > div{padding:12px 15px;border-top:1px solid var(--line2)}
+.plan > div:nth-child(1),.plan > div:nth-child(2){border-top:0}
+.plan .wk{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#fff;background:var(--ink2)}
+.plan .wk.c1{background:var(--d1)}.plan .wk.c2{background:var(--d2)}.plan .wk.c3{background:var(--d3)}.plan .wk.c4{background:var(--d4)}.plan .wk.c5{background:var(--d5)}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <div class="brand"><span class="flame">&#9670;</span> FHIR Foundational &mdash; Field Guide</div>
+  <div class="ring">
+    <svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10.5" fill="none" stroke="#D2DEE3" stroke-width="3.5"/><circle id="ringArc" cx="13" cy="13" r="10.5" fill="none" stroke="#0F766E" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="66" stroke-dashoffset="66"/></svg>
+    <span class="pct" id="ringPct">0 / 0</span>
+  </div>
+  <nav class="navchips">
+    <a class="chip" href="#d1" style="color:var(--d1)"><span>IGs</span></a>
+    <a class="chip" href="#d2" style="color:var(--d2)"><span>API</span></a>
+    <a class="chip" href="#d3" style="color:var(--d3)"><span>Resources</span></a>
+    <a class="chip" href="#d4" style="color:var(--d4)"><span>Implementation</span></a>
+    <a class="chip" href="#d5" style="color:var(--d5)"><span>Troubleshoot</span></a>
+    <a class="chip" href="#cards" style="color:var(--ink2)"><span>Cards</span></a>
+    <a class="chip" href="#quiz" style="color:var(--ink2)"><span>Quiz</span></a>
+  </nav>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">HL7&reg; FHIR&reg; Foundational Implementer Exam &middot; built on R4</div>
+  <h1>Everything on the exam is hiding in <em>one resource.</em></h1>
+  <p class="lede">Hover any highlighted piece below. Each one belongs to a scored competency &mdash; and the colour it carries here is the colour it keeps for the rest of this guide.</p>
+
+  <div class="herogrid">
+    <div>
+      <div class="vitals">
+        <div class="vital"><div class="k">Questions</div><div class="v">100 <small>multiple choice</small></div></div>
+        <div class="vital"><div class="k">Time limit</div><div class="v">3 hours</div></div>
+        <div class="vital"><div class="k">Pass mark</div><div class="v">60%<small> &nbsp;&asymp; 60 correct</small></div></div>
+        <div class="vital"><div class="k">Format</div><div class="v">Closed book</div></div>
+        <div class="vital"><div class="k">Guessing</div><div class="v">No penalty <small>&mdash; answer all</small></div></div>
+        <div class="vital"><div class="k">Proctoring</div><div class="v">Live <small>camera + photo ID</small></div></div>
+      </div>
+      <div class="note tip" style="margin-top:14px">
+        <b>Read this first</b>
+        Roughly <b>2 minutes per question at 100%</b> pace. That is generous &mdash; the real risk is over-thinking. Flag and move on; never leave a blank, since a guess costs nothing.
+      </div>
+    </div>
+
+    <div class="exhibit">
+      <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>Observation &middot; application/fhir+json</b></div>
+<pre>{
+  <span class="k1">"resourceType"</span>: <span class="k2">"Observation"</span>,
+  <span class="k1">"id"</span>: <span class="k2">"bp-1"</span>,
+  <span class="k1">"meta"</span>: {
+    <span class="k1">"profile"</span>: [<span class="k2 ann a1" tabindex="0" data-note="Claiming conformance to a profile from an Implementation Guide. Domain 1.">"...|StructureDefinition/bp"</span>]
+  },
+  <span class="k1">"status"</span>: <span class="k2 ann a3" tabindex="0" data-note="A required-binding code element, and a modifier (?!). Change it and you change the meaning. Domain 3.">"final"</span>,
+  <span class="k1">"code"</span>: {
+    <span class="k1">"coding"</span>: [{
+      <span class="k1">"system"</span>: <span class="k2 ann a4" tabindex="0" data-note="Canonical URI of the code system. LOINC has no trailing slash and no version here. Domain 4.">"http://loinc.org"</span>,
+      <span class="k1">"code"</span>: <span class="k2">"85354-9"</span>,
+      <span class="k1">"display"</span>: <span class="k2">"Blood pressure panel"</span>
+    }]
+  },
+  <span class="k1">"subject"</span>: { <span class="k1">"reference"</span>: <span class="k2 ann a3" tabindex="0" data-note="A literal relative reference. Resolves against the server base URL. Domain 3.">"Patient/example"</span> },
+  <span class="k1">"effective<span class="ann a4" tabindex="0" data-note="A choice [x] element. Pick exactly one type and capitalise it into the name. Domain 4.">DateTime</span>"</span>: <span class="k2">"2026-03-04T09:12:00-05:00"</span>,
+  <span class="k1">"component"</span>: [{
+    <span class="k1">"code"</span>: { <span class="k1">"coding"</span>: [{ <span class="k1">"code"</span>: <span class="k2">"8480-6"</span> }] },
+    <span class="k1">"valueQuantity"</span>: {
+      <span class="k1">"value"</span>: <span class="k3">118</span>,
+      <span class="k1">"unit"</span>: <span class="k2">"mmHg"</span>,
+      <span class="k1">"system"</span>: <span class="k2 ann a5" tabindex="0" data-note="UCUM. Miss this and the quantity is unsafe to compare &mdash; a classic validation warning. Domain 5.">"http://unitsofmeasure.org"</span>,
+      <span class="k1">"code"</span>: <span class="k2">"mm[Hg]"</span>
+    }
+  }]
+}</pre>
+      <div class="cap">Fetch it: <code style="background:#1E3D4B;color:#8ED4C4">GET [base]/Observation?patient=example&amp;code=http://loinc.org|85354-9&amp;_sort=-date</code></div>
+    </div>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+<section class="blueprint">
+  <div class="bp-head">
+    <h2>The blueprint, to scale</h2>
+    <p>official HL7 weightings &middot; click to jump</p>
+  </div>
+  <div class="bp-bar">
+    <a class="bp-seg" href="#d1" style="background:var(--d1);flex:6"><b>6%</b><span>IGs</span></a>
+    <a class="bp-seg" href="#d2" style="background:var(--d2);flex:26"><b>19&ndash;33%</b><span>API Behaviour</span></a>
+    <a class="bp-seg" href="#d3" style="background:var(--d3);flex:29"><b>25&ndash;33%</b><span>Resource Model</span></a>
+    <a class="bp-seg" href="#d4" style="background:var(--d4);flex:23"><b>19&ndash;29%</b><span>Implementation</span></a>
+    <a class="bp-seg" href="#d5" style="background:var(--d5);flex:16"><b>13&ndash;19%</b><span>Troubleshooting</span></a>
+  </div>
+  <p style="font-size:13.5px;color:var(--ink2);margin-top:12px">
+    Two thirds of the exam is <b style="color:var(--d3)">the resource model</b> plus <b style="color:var(--d4)">writing it correctly</b> plus <b style="color:var(--d2)">moving it over HTTP</b>. If you only have a weekend, live there.
+  </p>
+</section>
+
+<div class="toolbar">
+  <input class="search" id="filter" type="search" placeholder="Filter every topic, table and card&hellip;  e.g. &ldquo;cardinality&rdquo;, &ldquo;412&rdquo;, &ldquo;binding&rdquo;">
+  <button class="btn" id="expandAll">Reset ticks</button>
+  <button class="btn solid" id="toCards">Jump to flashcards</button>
+</div>
+
+
+<!-- ================= DOMAIN 1 ================= -->
+<section class="domain" id="d1" style="--dc:var(--d1);--dcs:var(--d1s)">
+  <div class="dhead" style="background:var(--d1)">
+    <div class="num">01</div>
+    <div>
+      <h2>Understanding Implementation Guides</h2>
+      <p>Base FHIR is deliberately under-specified. An IG is where a country, a program or a vendor turns &ldquo;you may&rdquo; into &ldquo;you shall&rdquo;.</p>
+    </div>
+    <div class="wt"><b>4&ndash;8%</b><span>of exam</span></div>
+  </div>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> What an IG actually contains<span class="blip">core</span></h3>
+    <p>An IG is a publishable, versioned <b>package</b> (an NPM-style tarball, id like <code>hl7.fhir.us.core#6.1.0</code>) plus a website. The <code>ImplementationGuide</code> resource is the manifest that binds it together.</p>
+    <ul>
+      <li><b>Profiles</b> (<code>StructureDefinition</code>) &mdash; constrained versions of base resources</li>
+      <li><b>Extensions</b> (also <code>StructureDefinition</code>) &mdash; for data the base resource cannot hold</li>
+      <li><b>Terminology</b> &mdash; <code>ValueSet</code>, <code>CodeSystem</code>, <code>ConceptMap</code>, <code>NamingSystem</code></li>
+      <li><b>CapabilityStatement</b> &mdash; what a conformant server/client must support</li>
+      <li><b>SearchParameter</b>, <code>OperationDefinition</code> &mdash; custom query and operations</li>
+      <li><b>Examples</b> and narrative pages describing actors, use cases and interactions</li>
+    </ul>
+    <div class="note trap"><b>Trap</b> An IG can only <b>constrain</b>, never relax. If base <code>Patient.gender</code> is <code>0..1</code>, an IG may make it <code>1..1</code> but can never make it <code>0..*</code>. Same rule for binding strength and data types.</div>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> Choosing the right IG for a use case<span class="blip">skill</span></h3>
+    <ol>
+      <li><b>Locate the registries.</b> <code>registry.fhir.org</code> (the FHIR IG Registry), <code>packages.fhir.org</code> / <code>simplifier.net</code>, plus national registries and the HL7 Confluence pages.</li>
+      <li><b>Search by keyword and jurisdiction</b> &mdash; &ldquo;laboratory&rdquo;, &ldquo;genomics&rdquo;, &ldquo;prior authorization&rdquo;, &ldquo;UK&rdquo;, &ldquo;AU&rdquo;.</li>
+      <li><b>Read scope, actors and use cases first</b>, not the profile list. If the actors in the IG do not match the actors in your scenario, it is the wrong IG regardless of how good the profiles look.</li>
+      <li><b>Check the FHIR version and the IG version.</b> A US Core 3.1.1 (R4) profile cannot be applied to an R5 server unmodified.</li>
+    </ol>
+    <h4>IGs worth recognising by name</h4>
+    <div class="tw"><table>
+      <thead><tr><th>IG</th><th>What it is for</th></tr></thead>
+      <tbody>
+        <tr><td><b>US Core</b></td><td>The US baseline for EHR data access; underpins ONC certification and USCDI</td></tr>
+        <tr><td><b>SMART App Launch</b></td><td>OAuth2 launch of third-party apps inside/outside an EHR; scopes and launch context</td></tr>
+        <tr><td><b>Bulk Data Access</b> (Flat FHIR)</td><td>Asynchronous population-level <code>$export</code> to NDJSON</td></tr>
+        <tr><td><b>IPS</b> &mdash; International Patient Summary</td><td>Cross-border minimal patient summary as a FHIR Document</td></tr>
+        <tr><td><b>CARIN Blue Button</b></td><td>Consumer access to payer claims / ExplanationOfBenefit</td></tr>
+        <tr><td><b>Da Vinci</b> (CRD, DTR, PAS, PDex)</td><td>Payer&ndash;provider workflows: coverage requirements, documentation, prior auth, data exchange</td></tr>
+        <tr><td><b>mCODE</b></td><td>Minimal common oncology data elements</td></tr>
+        <tr><td><b>BALP</b> &mdash; Basic Audit Log Patterns</td><td>How to shape <code>AuditEvent</code> for common events; the exam&rsquo;s security-checklist reference</td></tr>
+        <tr><td><b>C-CDA on FHIR</b>, <b>V2-to-FHIR</b></td><td>Bridging legacy CDA and HL7 v2 content into FHIR</td></tr>
+        <tr><td><b>UK Core</b>, <b>AU Core</b>, <b>CA Core+</b></td><td>National baselines &mdash; the jurisdiction usually decides which one</td></tr>
+      </tbody>
+    </table></div>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> Reading a profile page without panicking<span class="blip">skill</span></h3>
+    <ul>
+      <li><b>Differential</b> = only what this profile changed. <b>Snapshot</b> = the complete, fully-resolved element list. Snapshot is generated; differential is authored.</li>
+      <li><b>Must Support (S / MS)</b> is defined <i>by the IG</i>, not by FHIR. Typically: a <i>server</i> SHALL populate it when the data exists; a <i>client</i> SHALL be able to process it (including handling it being absent).</li>
+      <li><b>Key sections on every resource page</b>: Scope and Usage, Boundaries and Relationships, Background, Resource Content, Terminology Bindings, Constraints, Search Parameters. <b>Boundaries and Relationships</b> is the section that answers &ldquo;<i>which</i> resource?&rdquo; questions.</li>
+      <li>Conformance verbs follow RFC 2119: <b>SHALL</b> (mandatory), <b>SHOULD</b> (strongly recommended, deviation needs justification), <b>MAY</b> (optional).</li>
+    </ul>
+    <div class="note hook"><b>Memory hook</b> <b>D</b>ifferential = <b>D</b>elta. <b>S</b>napshot = <b>S</b>um total.</div>
+  </article>
+</section>
+
+
+<!-- ================= DOMAIN 2 ================= -->
+<section class="domain" id="d2" style="--dc:var(--d2);--dcs:var(--d2s)">
+  <div class="dhead" style="background:var(--d2)">
+    <div class="num">02</div>
+    <div>
+      <h2>FHIR API Behaviour</h2>
+      <p>Paradigms, verbs, search syntax, bundles, operations, capability statements, and the two checklists HL7 explicitly names as testable.</p>
+    </div>
+    <div class="wt"><b>19&ndash;33%</b><span>of exam</span></div>
+  </div>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> The exchange paradigms &mdash; pick the right one<span class="blip">high yield</span></h3>
+    <div class="tw"><table>
+      <thead><tr><th>Paradigm</th><th>Shape</th><th>Choose it when&hellip;</th></tr></thead>
+      <tbody>
+        <tr><td><b>REST</b></td><td>HTTP verbs on resource URLs</td><td>The consumer knows what it wants and can ask for it. Default answer for &ldquo;an app needs a patient&rsquo;s labs&rdquo;.</td></tr>
+        <tr><td><b>Documents</b></td><td><code>Bundle</code> type <code>document</code>, first entry is a <code>Composition</code></td><td>You need an attested, immutable, human-readable clinical artifact that persists &mdash; discharge summary, IPS.</td></tr>
+        <tr><td><b>Messages</b></td><td><code>Bundle</code> type <code>message</code>, first entry is a <code>MessageHeader</code></td><td>Event-driven push where the sender expects the receiver to <i>act</i> &mdash; ADT-style, lab result notification. The v2 replacement pattern.</td></tr>
+        <tr><td><b>Services / Operations</b></td><td><code>$operation</code> with a <code>Parameters</code> in/out</td><td>The work is a computation or a workflow that does not map to CRUD &mdash; <code>$expand</code>, <code>$match</code>, <code>$evaluate-measure</code>.</td></tr>
+        <tr><td><b>Subscriptions</b></td><td>Server pushes on a trigger</td><td>The consumer wants to be told when something changes rather than polling.</td></tr>
+        <tr><td><b>Bulk Data</b></td><td>Async <code>$export</code> &rarr; NDJSON files</td><td>Population-scale extraction: whole cohorts, research, analytics, quality reporting.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note hook"><b>Memory hook</b> <b>R</b>e<b>D</b>o <b>MSB</b> &mdash; <b>R</b>EST, <b>D</b>ocuments, <b>M</b>essaging, <b>S</b>ervices, <b>B</b>ulk (+ Subscriptions). If a question says &ldquo;persist as a signed record&rdquo; &rarr; Document. &ldquo;Notify and expect action&rdquo; &rarr; Message. &ldquo;Everyone in the cohort&rdquo; &rarr; Bulk.</div>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> RESTful interactions and their URLs<span class="blip">high yield</span></h3>
+    <div class="tw"><table>
+      <thead><tr><th>Interaction</th><th>Verb + URL</th><th>Level</th></tr></thead>
+      <tbody>
+        <tr><td>read</td><td><code>GET [base]/Patient/123</code></td><td>instance</td></tr>
+        <tr><td>vread</td><td><code>GET [base]/Patient/123/_history/2</code></td><td>instance</td></tr>
+        <tr><td>update</td><td><code>PUT [base]/Patient/123</code></td><td>instance</td></tr>
+        <tr><td>patch</td><td><code>PATCH [base]/Patient/123</code></td><td>instance</td></tr>
+        <tr><td>delete</td><td><code>DELETE [base]/Patient/123</code></td><td>instance</td></tr>
+        <tr><td>history (instance)</td><td><code>GET [base]/Patient/123/_history</code></td><td>instance</td></tr>
+        <tr><td>create</td><td><code>POST [base]/Patient</code></td><td>type</td></tr>
+        <tr><td>search</td><td><code>GET [base]/Patient?name=smith</code></td><td>type</td></tr>
+        <tr><td>search via POST</td><td><code>POST [base]/Patient/_search</code> (form-encoded body)</td><td>type</td></tr>
+        <tr><td>history (type)</td><td><code>GET [base]/Patient/_history</code></td><td>type</td></tr>
+        <tr><td>capabilities</td><td><code>GET [base]/metadata</code></td><td>system</td></tr>
+        <tr><td>batch / transaction</td><td><code>POST [base]</code> with a Bundle</td><td>system</td></tr>
+        <tr><td>search all types</td><td><code>GET [base]?_lastUpdated=gt2026-01-01</code></td><td>system</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Server-assigned vs client-assigned ids</h4>
+    <ul>
+      <li><code>POST</code> lets the <b>server</b> assign the id. The client must not send one in the URL.</li>
+      <li><code>PUT</code> to an id that does not exist is <b>update-as-create</b> &mdash; allowed only if the CapabilityStatement says <code>updateCreate: true</code>; returns <b>201</b>, not 200.</li>
+      <li>Never PUT a resource whose <code>id</code> in the body disagrees with the id in the URL &rarr; <b>400</b>.</li>
+    </ul>
+    <h4>Conditional interactions</h4>
+    <div class="tw"><table>
+      <thead><tr><th>Pattern</th><th>How</th><th>Outcome</th></tr></thead>
+      <tbody>
+        <tr><td>Conditional create</td><td><code>POST [base]/Patient</code> + header <code>If-None-Exist: identifier=...|123</code></td><td>0 matches &rarr; create (201). 1 match &rarr; no-op (200). &gt;1 &rarr; 412.</td></tr>
+        <tr><td>Conditional update</td><td><code>PUT [base]/Patient?identifier=...|123</code></td><td>0 &rarr; create. 1 &rarr; update. &gt;1 &rarr; 412 (<i>multiple-matches</i>).</td></tr>
+        <tr><td>Conditional delete</td><td><code>DELETE [base]/Patient?identifier=...|123</code></td><td>Same match rules.</td></tr>
+        <tr><td>Conditional read</td><td><code>If-None-Match: W/"3"</code> or <code>If-Modified-Since:</code></td><td>Unchanged &rarr; <b>304 Not Modified</b>, no body.</td></tr>
+        <tr><td>Version-aware update</td><td><code>If-Match: W/"3"</code></td><td>Stale &rarr; <b>409</b> / <b>412</b>. This is FHIR&rsquo;s optimistic locking.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note trap"><b>Trap</b> Conditional operations key on a <b>search</b>, so &ldquo;more than one match&rdquo; is always an error state &mdash; the server must never guess. Expect a <b>412 Precondition Failed</b> with an <code>OperationOutcome</code> of code <code>multiple-matches</code>.</div>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> HTTP status codes &mdash; the triage table<span class="blip">high yield</span></h3>
+    <div class="tw"><table>
+      <thead><tr><th>Code</th><th>Meaning in FHIR</th><th>What the client should do</th></tr></thead>
+      <tbody>
+        <tr><td><b>200</b> OK</td><td>read / search / successful update</td><td>&mdash;</td></tr>
+        <tr><td><b>201</b> Created</td><td>create succeeded; <code>Location</code> + <code>ETag</code> + <code>Last-Modified</code> returned</td><td>Store the server-assigned id from <code>Location</code></td></tr>
+        <tr><td><b>202</b> Accepted</td><td>Async kick-off accepted; poll <code>Content-Location</code></td><td>Poll, respecting <code>Retry-After</code></td></tr>
+        <tr><td><b>204</b> No Content</td><td>Delete succeeded</td><td>&mdash;</td></tr>
+        <tr><td><b>304</b> Not Modified</td><td>Conditional read, nothing changed</td><td>Keep the cached copy</td></tr>
+        <tr><td><b>400</b> Bad Request</td><td>Malformed <i>syntax</i> or invalid search parameter</td><td>Fix the request itself</td></tr>
+        <tr><td><b>401</b> Unauthorized</td><td>No token, expired token, bad token</td><td><b>Re-authenticate</b></td></tr>
+        <tr><td><b>403</b> Forbidden</td><td>Authenticated but not permitted &mdash; scope or consent</td><td>Request broader scopes; retrying the same token will not help</td></tr>
+        <tr><td><b>404</b> Not Found</td><td>Unknown id, unsupported resource type, or wrong base URL</td><td>Check the URL, then <code>/metadata</code></td></tr>
+        <tr><td><b>405</b> Method Not Allowed</td><td>Verb not supported for that resource</td><td>Check <code>/metadata</code> interactions</td></tr>
+        <tr><td><b>409</b> Conflict</td><td>Version conflict, or transaction internal conflict</td><td>Re-read, merge, retry</td></tr>
+        <tr><td><b>410</b> Gone</td><td>Resource existed and was <b>deleted</b></td><td>Do not retry; treat as removed</td></tr>
+        <tr><td><b>412</b> Precondition Failed</td><td>Conditional criteria not met / multiple matches</td><td>Tighten the search criteria</td></tr>
+        <tr><td><b>415</b> Unsupported Media Type</td><td>Bad <code>Content-Type</code></td><td>Use <code>application/fhir+json</code></td></tr>
+        <tr><td><b>422</b> Unprocessable Entity</td><td>Syntactically fine, but <b>fails a profile or business rule</b></td><td>Read the <code>OperationOutcome</code> and fix the <i>content</i></td></tr>
+        <tr><td><b>429</b> Too Many Requests</td><td>Throttled</td><td>Back off; honour <code>Retry-After</code></td></tr>
+        <tr><td><b>500 / 503</b></td><td>Server fault / unavailable</td><td>Not your bug. Retry with backoff.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note hook"><b>The four they love to test</b> <b>400 vs 422</b>: broken JSON vs valid JSON that breaks a rule. <b>401 vs 403</b>: <i>who are you?</i> vs <i>I know who you are and no.</i> <b>404 vs 410</b>: never existed / not here vs deliberately deleted. <b>409 vs 412</b>: version clash vs precondition/multiple-match.</div>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> Headers that carry meaning<span class="blip">detail</span></h3>
+    <ul>
+      <li><code>Accept: application/fhir+json</code> &middot; <code>application/fhir+xml</code>. The <code>_format=json</code> parameter is the URL equivalent.</li>
+      <li><code>ETag: W/"3"</code> &mdash; always a <b>weak</b> etag, and it is the <code>meta.versionId</code>.</li>
+      <li><code>Location: [base]/Patient/123/_history/1</code> on create.</li>
+      <li><code>Prefer: return=minimal | representation | OperationOutcome</code> &mdash; controls whether the write echoes the stored resource back.</li>
+      <li><code>Prefer: handling=strict | lenient</code> &mdash; strict makes unknown search parameters an error instead of silently ignored.</li>
+      <li><code>Prefer: respond-async</code> &mdash; requests the asynchronous pattern.</li>
+    </ul>
+    <div class="note trap"><b>Trap</b> By default a server <b>silently ignores</b> search parameters it does not understand. That means a query can return far more than you expected. Check <code>Bundle.link[self]</code> in the response &mdash; it shows the parameters the server actually applied.</div>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> Search: the full syntax<span class="blip">high yield</span></h3>
+    <h4>Parameter types</h4>
+    <div class="tw"><table>
+      <thead><tr><th>Type</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>token</td><td><code>?code=http://loinc.org|8867-4</code> &middot; <code>|8867-4</code> (no system) &middot; <code>http://loinc.org|</code> (any code in system)</td></tr>
+        <tr><td>string</td><td><code>?name=smi</code> &mdash; <b>starts-with</b>, case- and accent-insensitive by default</td></tr>
+        <tr><td>date</td><td><code>?birthdate=ge2000-01-01</code> &middot; <code>?date=2026-03-04T09:00:00Z</code></td></tr>
+        <tr><td>number</td><td><code>?probability=gt0.8</code></td></tr>
+        <tr><td>quantity</td><td><code>?value-quantity=5.4|http://unitsofmeasure.org|mg</code></td></tr>
+        <tr><td>reference</td><td><code>?subject=Patient/123</code> &middot; <code>?subject=123</code> &middot; full URL</td></tr>
+        <tr><td>uri</td><td><code>?url=http://acme.org/fhir/ValueSet/23</code></td></tr>
+        <tr><td>composite</td><td><code>?component-code-value-quantity=http://loinc.org|8480-6$lt60</code> (<code>$</code> joins the pair)</td></tr>
+        <tr><td>special</td><td><code>?near=</code> on Location, <code>_filter</code>, <code>_text</code></td></tr>
+      </tbody>
+    </table></div>
+    <h4>Prefixes (number, date, quantity only)</h4>
+    <p><code>eq ne gt lt ge le</code> plus <code>sa</code> (starts after), <code>eb</code> (ends before), <code>ap</code> (approximately). Default when omitted is <code>eq</code>.</p>
+    <h4>Modifiers</h4>
+    <p><code>:exact</code> <code>:contains</code> (string) &middot; <code>:text</code> <code>:not</code> <code>:above</code> <code>:below</code> <code>:in</code> <code>:not-in</code> <code>:of-type</code> (token) &middot; <code>:identifier</code> <code>:[Type]</code> (reference) &middot; <code>:missing=true|false</code> (almost all) &middot; <code>:iterate</code> / <code>:recurse</code> (on _include).</p>
+    <h4>AND vs OR &mdash; the single most tested piece of syntax</h4>
+<pre class="code"><span class="c"># OR &mdash; comma inside ONE parameter</span>
+GET [base]/Condition?<span class="g">code</span>=<span class="y">http://snomed.info/sct|1234,http://snomed.info/sct|5678</span>
+
+<span class="c"># AND &mdash; REPEAT the parameter</span>
+GET [base]/Patient?<span class="g">language</span>=<span class="y">fr</span>&amp;<span class="g">language</span>=<span class="y">en</span>
+
+<span class="c"># Chaining &mdash; walk INTO the referenced resource</span>
+GET [base]/Observation?<span class="g">subject:Patient.name</span>=<span class="y">smith</span>
+
+<span class="c"># Reverse chaining &mdash; filter by something POINTING AT me</span>
+GET [base]/Patient?<span class="g">_has:Observation:patient:code</span>=<span class="y">http://loinc.org|1234-5</span>
+
+<span class="c"># Include the referenced resources / the referring resources</span>
+GET [base]/MedicationRequest?<span class="g">_include</span>=<span class="y">MedicationRequest:patient</span>
+GET [base]/Patient?<span class="g">_revinclude</span>=<span class="y">Provenance:target</span></pre>
+    <h4>Result parameters</h4>
+    <p><code>_sort=-date,code</code> (leading &minus; = descending) &middot; <code>_count=50</code> (a <i>hint</i>, not a promise) &middot; <code>_summary=true|text|data|count|false</code> &middot; <code>_elements=id,status,code</code> &middot; <code>_total=none|estimate|accurate</code> &middot; <code>_include</code> / <code>_revinclude</code> &middot; <code>_contained</code>.</p>
+    <h4>Parameters on every resource</h4>
+    <p><code>_id</code> <code>_lastUpdated</code> <code>_tag</code> <code>_profile</code> <code>_security</code> <code>_source</code> <code>_text</code> <code>_content</code> <code>_list</code> <code>_has</code> <code>_type</code> <code>_filter</code>.</p>
+    <div class="note trap"><b>Trap</b> Search parameter <b>names are not element paths</b>. <code>Patient.birthDate</code> is searched as <code>birthdate</code>; <code>Observation.subject</code> is searched as <code>subject</code> <i>and</i> <code>patient</code>; <code>Condition.onsetDateTime</code> is searched as <code>onset-date</code>. Always look for the resource&rsquo;s Search Parameters table.</div>
+    <div class="note trap"><b>Trap</b> Search is not guaranteed complete. Servers may filter results for security or performance, and <code>_count</code> is only a hint. Never treat an empty search result as proof the data does not exist.</div>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> Bundles &mdash; types and mechanics<span class="blip">high yield</span></h3>
+    <div class="tw"><table>
+      <thead><tr><th><code>Bundle.type</code></th><th>Meaning</th><th>Signature</th></tr></thead>
+      <tbody>
+        <tr><td><code>searchset</code></td><td>Search results</td><td><code>total</code>, <code>link[self/next/previous]</code>, <code>entry.search.mode</code> = match / include / outcome</td></tr>
+        <tr><td><code>transaction</code></td><td><b>All-or-nothing</b> set of writes</td><td><code>entry.request</code> on every entry; supports <code>urn:uuid:</code> placeholder references</td></tr>
+        <tr><td><code>batch</code></td><td>Independent set of writes; failures do <b>not</b> roll back the others</td><td><code>entry.request</code>; no referential integrity guarantees</td></tr>
+        <tr><td><code>transaction-response</code> / <code>batch-response</code></td><td>Server&rsquo;s reply</td><td><code>entry.response.status</code> + <code>location</code> + <code>etag</code></td></tr>
+        <tr><td><code>document</code></td><td>Attested clinical document</td><td>First entry <b>SHALL</b> be a <code>Composition</code>; <code>Bundle.identifier</code> and <code>timestamp</code> required; immutable</td></tr>
+        <tr><td><code>message</code></td><td>Event message</td><td>First entry <b>SHALL</b> be a <code>MessageHeader</code></td></tr>
+        <tr><td><code>history</code></td><td><code>_history</code> results</td><td>Entries carry <code>request.method</code> including DELETE</td></tr>
+        <tr><td><code>collection</code></td><td>An unstructured bag of resources</td><td>No processing semantics at all</td></tr>
+        <tr><td><code>subscription-notification</code></td><td>Topic-based subscription payload</td><td>R4B / R5</td></tr>
+      </tbody>
+    </table></div>
+<pre class="code">{
+  <span class="g">"resourceType"</span>: <span class="y">"Bundle"</span>, <span class="g">"type"</span>: <span class="y">"transaction"</span>,
+  <span class="g">"entry"</span>: [
+    { <span class="g">"fullUrl"</span>: <span class="p">"urn:uuid:aaaa-1111"</span>,          <span class="c">// placeholder id</span>
+      <span class="g">"resource"</span>: { <span class="g">"resourceType"</span>: <span class="y">"Patient"</span> },
+      <span class="g">"request"</span>: { <span class="g">"method"</span>: <span class="y">"POST"</span>, <span class="g">"url"</span>: <span class="y">"Patient"</span> } },
+    { <span class="g">"resource"</span>: { <span class="g">"resourceType"</span>: <span class="y">"Observation"</span>,
+        <span class="g">"subject"</span>: { <span class="g">"reference"</span>: <span class="p">"urn:uuid:aaaa-1111"</span> } },  <span class="c">// resolved server-side</span>
+      <span class="g">"request"</span>: { <span class="g">"method"</span>: <span class="y">"POST"</span>, <span class="g">"url"</span>: <span class="y">"Observation"</span> } }
+  ]
+}</pre>
+    <div class="note hook"><b>Memory hook</b> <b>Trans</b>action = <b>trans</b>actional = atomic. <b>Batch</b> = a batch of unrelated errands; one can fail and the rest still happen. Only <b>transaction</b> resolves <code>urn:uuid:</code> placeholders and keeps references intact.</div>
+    <div class="note trap"><b>Trap</b> <code>Bundle.entry.fullUrl</code> is not decoration &mdash; it is how references inside the bundle resolve. A <code>searchset</code> entry has no <code>request</code>; a <code>transaction</code> entry <b>must</b> have one.</div>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> Operations &mdash; when CRUD is not enough<span class="blip">core</span></h3>
+    <p>Three levels of invocation: <code>[base]/$op</code> (system), <code>[base]/Patient/$op</code> (type), <code>[base]/Patient/123/$op</code> (instance). Inputs and outputs are a <code>Parameters</code> resource, defined by an <code>OperationDefinition</code>.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Operation</th><th>Does what</th></tr></thead>
+      <tbody>
+        <tr><td><code>$validate</code></td><td>Validate a resource, optionally against a named <code>profile</code>. Returns an <code>OperationOutcome</code>.</td></tr>
+        <tr><td><code>$everything</code></td><td>All the records for a Patient or Encounter, as a bundle</td></tr>
+        <tr><td><code>$expand</code></td><td>Turn a <code>ValueSet</code> definition into a flat list of codes</td></tr>
+        <tr><td><code>$lookup</code></td><td>Get the display and properties of a code in a <code>CodeSystem</code></td></tr>
+        <tr><td><code>$validate-code</code></td><td>Is this code a member of this value set / code system?</td></tr>
+        <tr><td><code>$translate</code></td><td>Map a code via a <code>ConceptMap</code></td></tr>
+        <tr><td><code>$subsumes</code></td><td>Hierarchy test between two codes</td></tr>
+        <tr><td><code>$document</code></td><td>Build a document Bundle from a <code>Composition</code></td></tr>
+        <tr><td><code>$process-message</code></td><td>Submit a message Bundle for handling</td></tr>
+        <tr><td><code>$export</code></td><td>Bulk asynchronous export to NDJSON</td></tr>
+        <tr><td><code>$match</code></td><td>Patient identity matching (MPI)</td></tr>
+        <tr><td><code>$meta</code>, <code>$meta-add</code>, <code>$meta-delete</code></td><td>Read and modify tags, security labels, profiles</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>GET or POST?</b> Use <code>GET</code> only if the operation is <b>idempotent (affectsState = false)</b> <i>and</i> every input parameter is a primitive that fits in a URL. Anything with a resource parameter, or that changes state, is <code>POST</code> with a <code>Parameters</code> body. Also POST when parameters would put PHI in a URL.</p>
+    <div class="note trap"><b>Trap</b> <code>[base]/metadata</code> (the CapabilityStatement) has <b>no dollar sign</b>. <code>$meta</code> is a completely different thing &mdash; it reads a resource&rsquo;s <code>meta</code> element.</div>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> Reading a CapabilityStatement<span class="blip">skill</span></h3>
+    <ul>
+      <li><code>kind</code>: <code>instance</code> (this deployed server), <code>capability</code> (this software), <code>requirements</code> (what I need from you).</li>
+      <li><code>fhirVersion</code>, <code>format</code> (json / xml), <code>implementationGuide</code>, <code>patchFormat</code>.</li>
+      <li><code>rest.mode</code>: <code>server</code> or <code>client</code>.</li>
+      <li><code>rest.resource[]</code> &rarr; <code>type</code>, <code>profile</code> (base profile), <code>supportedProfile[]</code>, <code>interaction[].code</code> (read / vread / update / delete / search-type&hellip;), <code>searchParam[]</code>, <code>searchInclude[]</code>, <code>searchRevInclude[]</code>, <code>operation[]</code>.</li>
+      <li>Flags: <code>versioning</code>, <code>readHistory</code>, <code>updateCreate</code>, <code>conditionalCreate</code>, <code>conditionalRead</code>, <code>conditionalUpdate</code>, <code>conditionalDelete</code>, <code>referencePolicy</code>.</li>
+      <li><code>rest.security.service</code> (e.g. SMART-on-FHIR, OAuth) and the OAuth-URI extension carrying <code>authorize</code> / <code>token</code> endpoints.</li>
+    </ul>
+    <div class="note tip"><b>Exam reflex</b> Whenever a question asks &ldquo;how do I find out whether the server supports X?&rdquo; the answer is <b>fetch <code>GET [base]/metadata</code></b>. For terminology-server specifics, it is <code>TerminologyCapabilities</code>.</div>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> Subscriptions and Bulk Data<span class="blip">core</span></h3>
+    <h4>Subscriptions</h4>
+    <ul>
+      <li><b>R4 (classic)</b>: <code>Subscription.criteria</code> is a search string, e.g. <code>Observation?code=http://loinc.org|1975-2</code>.</li>
+      <li><code>channel.type</code>: <code>rest-hook</code> (webhook &mdash; the common one), <code>websocket</code>, <code>email</code>, <code>message</code>.</li>
+      <li><code>channel.payload</code> mime type plus the payload-content extension: <b>empty</b> (ping only &mdash; safest for privacy), <b>id-only</b>, <b>full-resource</b>.</li>
+      <li><code>status</code>: <code>requested</code> &rarr; <code>active</code> &rarr; <code>error</code> / <code>off</code>. Servers set <code>error</code> and stop delivering after repeated failures.</li>
+      <li><b>R4B/R5 topic-based</b>: a <code>SubscriptionTopic</code> defines the trigger; subscriptions reference the topic canonical instead of writing a search string.</li>
+    </ul>
+    <h4>Bulk Data &mdash; the async flow</h4>
+<pre class="code"><span class="c">1. Kick off (three scopes)</span>
+GET [base]/$export                   <span class="c">// whole system</span>
+GET [base]/Patient/$export           <span class="c">// all patients</span>
+GET [base]/Group/[id]/$export        <span class="c">// a cohort</span>
+    Headers: <span class="g">Accept</span>: application/fhir+json
+             <span class="g">Prefer</span>: respond-async
+    Params : _type=Patient,Observation  _since=2026-01-01  _outputFormat=ndjson
+
+<span class="c">2.</span> &rarr; <span class="y">202 Accepted</span> + <span class="g">Content-Location</span>: [polling url]
+<span class="c">3.</span> Poll it &rarr; <span class="y">202</span> (in progress, X-Progress header) &hellip; then <span class="y">200</span> + JSON manifest
+<span class="c">4.</span> Download each <span class="p">.ndjson</span> file  &mdash; one resource per line, no commas
+<span class="c">5.</span> <span class="r">DELETE</span> the polling url to cancel or clean up</pre>
+    <p>Authentication is <b>SMART Backend Services</b>: a signed JWT client assertion exchanged for an access token with <code>system/*.read</code>-style scopes. No user is present, so no authorization-code flow.</p>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> The safety checklist<span class="blip">named in blueprint</span></h3>
+    <p>HL7 publishes a Safety Checklist in the spec and the exam tests &ldquo;given this bad outcome, what should have been done?&rdquo; The recurring themes:</p>
+    <ul>
+      <li><b>Ignore unknown elements</b> you do not recognise &mdash; but <b>never ignore an unknown <code>modifierExtension</code></b>. If you cannot understand it, you must reject the resource.</li>
+      <li><b>Respect <code>status</code>.</b> Displaying an <code>entered-in-error</code> or <code>preliminary</code> record as if it were final is a patient-safety event.</li>
+      <li><b>Handle negation properly.</b> &ldquo;No known allergies&rdquo; is a positive assertion, not an empty list. Absence of data is not evidence of absence &mdash; use <code>dataAbsentReason</code>.</li>
+      <li><b>Units always.</b> A <code>Quantity</code> without a UCUM <code>system</code>+<code>code</code> cannot be safely compared or converted.</li>
+      <li><b>Time zones and precision.</b> <code>2026-03</code> is a real, valid, month-precision date. Do not silently pad it to the 1st.</li>
+      <li><b>Concurrency.</b> Use <code>ETag</code> + <code>If-Match</code> so two clients cannot overwrite each other.</li>
+      <li><b>Do not assume search returned everything</b>, and page through <code>link[next]</code>.</li>
+      <li><b>Patient identity.</b> Match on identifier with a system, not on name and date of birth.</li>
+      <li><b>Render the narrative</b> if you cannot fully process the structured data.</li>
+      <li><b>Sanitise <code>text.div</code></b> before displaying &mdash; it is XHTML and an injection vector.</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> The security checklist<span class="blip">named in blueprint</span></h3>
+    <ul>
+      <li><b>TLS on everything.</b> No plain HTTP, ever. Never place PHI in a URL query string that will be logged.</li>
+      <li><b>SMART App Launch</b> for user-facing apps: OAuth 2.0 authorization code flow + <b>PKCE</b>; <code>launch</code> / <code>launch/patient</code> context scopes; OpenID Connect <code>id_token</code> for identity; refresh tokens with <code>offline_access</code>.</li>
+      <li><b>SMART Backend Services</b> for server-to-server: asymmetric JWT client assertion, no user, <code>system/</code> scopes.</li>
+      <li><b>Scope syntax.</b> v1: <code>patient/Observation.read</code>, <code>user/*.write</code>, <code>system/Patient.read</code>. v2 adds granularity: <code>patient/Observation.rs</code> where the letters are <b>c r u d s</b> (create, read, update, delete, search).</li>
+      <li><b>AuditEvent</b> records <i>that an access or action happened</i> &mdash; the security log. Shape it per the <b>Basic Audit Log Patterns (BALP)</b> IG.</li>
+      <li><b>Provenance</b> records <i>where the data came from</i> &mdash; lineage and attribution, part of the clinical record.</li>
+      <li><b><code>Consent</code></b> captures the patient&rsquo;s permissions; <code>meta.security</code> labels carry confidentiality and handling instructions.</li>
+      <li><b>Digital signatures</b> via the <code>Signature</code> data type, typically on documents and <code>Provenance</code>.</li>
+    </ul>
+    <div class="note hook"><b>Memory hook</b> <b>P</b>rovenance = <b>P</b>edigree (where it came from). <b>A</b>uditEvent = <b>A</b>ccess (who touched it). Both can be about the same resource; only one belongs to the security log.</div>
+  </article>
+</section>
+
+
+<!-- ================= DOMAIN 3 ================= -->
+<section class="domain" id="d3" style="--dc:var(--d3);--dcs:var(--d3s)">
+  <div class="dhead" style="background:var(--d3)">
+    <div class="num">03</div>
+    <div>
+      <h2>Resource Model &amp; Structure</h2>
+      <p>The biggest slice. Anatomy, data types, cardinality, flags, references, extensions, terminology &mdash; and the endless &ldquo;which resource?&rdquo; question.</p>
+    </div>
+    <div class="wt"><b>25&ndash;33%</b><span>of exam</span></div>
+  </div>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> Anatomy of a resource<span class="blip">core</span></h3>
+    <p>Every resource inherits a fixed skeleton. Learn it once and it applies to all ~150 of them.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Level</th><th>Elements</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><b>Resource</b></td><td><code>id</code>, <code>meta</code>, <code>implicitRules</code> <b>?!</b>, <code>language</code></td><td>Base of everything, including Bundle and Binary</td></tr>
+        <tr><td><b>DomainResource</b></td><td>+ <code>text</code>, <code>contained</code>, <code>extension</code>, <code>modifierExtension</code> <b>?!</b></td><td>Almost all clinical/administrative resources</td></tr>
+        <tr><td><b>meta</b></td><td><code>versionId</code>, <code>lastUpdated</code>, <code>source</code>, <code>profile[]</code>, <code>security[]</code>, <code>tag[]</code></td><td>Server-managed housekeeping + your profile claims</td></tr>
+        <tr><td><b>text</b> (Narrative)</td><td><code>status</code> + <code>div</code> (XHTML)</td><td><code>status</code> = generated / extensions / additional / empty</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note trap"><b>Trap</b> <code>Bundle</code>, <code>Parameters</code> and <code>Binary</code> are <b>Resources but not DomainResources</b> &mdash; they have no <code>text</code>, no <code>contained</code>, no extensions in the usual place.</div>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> Element flags &amp; cardinality<span class="blip">high yield</span></h3>
+    <div class="tw"><table>
+      <thead><tr><th>Flag</th><th>Name</th><th>Means</th></tr></thead>
+      <tbody>
+        <tr><td><b>&Sigma;</b></td><td>Is Summary</td><td>Included when you ask for <code>_summary=true</code></td></tr>
+        <tr><td><b>?!</b></td><td>Is Modifier</td><td>Changes the meaning of the resource. <b>Cannot be safely ignored.</b> e.g. <code>status</code>, <code>Condition.verificationStatus</code>, <code>AllergyIntolerance.clinicalStatus</code></td></tr>
+        <tr><td><b>I</b></td><td>Constraint</td><td>A FHIRPath invariant applies (e.g. <code>pat-1</code>, <code>dom-3</code>)</td></tr>
+        <tr><td><b>S</b></td><td>Must Support</td><td><b>Only appears in profiles.</b> Meaning is defined by the IG, not by FHIR</td></tr>
+        <tr><td><b>TU / N / D</b></td><td>Trial Use / Normative / Draft</td><td>Standards status of that element</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>Cardinality</b>: <code>0..1</code> optional single &middot; <code>1..1</code> required single &middot; <code>0..*</code> optional repeating &middot; <code>1..*</code> required repeating. In a profile you may raise <code>min</code> and lower <code>max</code>, never the reverse. Setting <code>max = 0</code> forbids the element outright.</p>
+    <div class="note hook"><b>Memory hook</b> <b>&ldquo;Sigma sums, bang-bang modifies, I constrains.&rdquo;</b> If an element is <b>?!</b>, you must either understand it or refuse the resource.</div>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> Data types you must recognise on sight<span class="blip">high yield</span></h3>
+    <h4>Primitives</h4>
+    <p><code>boolean</code> <code>integer</code> <code>positiveInt</code> <code>unsignedInt</code> <code>decimal</code> <code>string</code> <code>markdown</code> <code>code</code> <code>id</code> <code>uri</code> <code>url</code> <code>canonical</code> <code>oid</code> <code>uuid</code> <code>base64Binary</code> <code>instant</code> <code>date</code> <code>dateTime</code> <code>time</code></p>
+    <ul>
+      <li><code>code</code> vs <code>string</code>: a <code>code</code> is drawn from a fixed set, no leading/trailing whitespace, no internal double spaces.</li>
+      <li><code>date</code> allows partial precision: <code>2026</code>, <code>2026-03</code>, <code>2026-03-04</code>. <code>dateTime</code> adds time and <b>requires a timezone</b> when a time is present. <code>instant</code> is always full precision with timezone &mdash; used for machine timestamps like <code>lastUpdated</code>.</li>
+      <li><code>uri</code> is any identifier, <code>url</code> is expected to resolve, <code>canonical</code> points at a versioned conformance resource (<code>...|4.0.1</code>).</li>
+      <li><code>decimal</code> <b>preserves the precision you send</b>. <code>1.50</code> is not the same assertion as <code>1.5</code>.</li>
+    </ul>
+    <h4>Complex / general-purpose</h4>
+    <div class="tw"><table>
+      <thead><tr><th>Type</th><th>Key sub-elements</th><th>Use it for</th></tr></thead>
+      <tbody>
+        <tr><td><code>Identifier</code></td><td>use, type, <b>system</b>, <b>value</b>, period, assigner</td><td>MRN, NHS number, accession number. <b>Business</b> identifiers</td></tr>
+        <tr><td><code>HumanName</code></td><td>use, text, family, given[], prefix[], suffix[]</td><td><code>given</code> repeats for middle names</td></tr>
+        <tr><td><code>Address</code></td><td>use, type, line[], city, district, state, postalCode, country</td><td></td></tr>
+        <tr><td><code>ContactPoint</code></td><td>system (phone/fax/email/&hellip;), value, use, rank</td><td></td></tr>
+        <tr><td><code>Coding</code></td><td>system, version, code, display, userSelected</td><td><b>One</b> concept from <b>one</b> code system</td></tr>
+        <tr><td><code>CodeableConcept</code></td><td>coding[] + <b>text</b></td><td>A concept, optionally expressed in several systems, plus the original words</td></tr>
+        <tr><td><code>Quantity</code></td><td>value, comparator, unit, system, code</td><td>Sub-types: <code>SimpleQuantity</code>, <code>Age</code>, <code>Count</code>, <code>Distance</code>, <code>Duration</code>, <code>Money</code></td></tr>
+        <tr><td><code>Range</code>, <code>Ratio</code>, <code>Period</code></td><td>low/high, numerator/denominator, start/end</td><td></td></tr>
+        <tr><td><code>Attachment</code></td><td>contentType, language, <b>data</b> (base64) <b>or url</b>, size, hash, title, creation</td><td>PDFs, images</td></tr>
+        <tr><td><code>Annotation</code></td><td>author[x], time, <b>text</b> (markdown)</td><td>Free-text clinical notes attached to a resource</td></tr>
+        <tr><td><code>Timing</code></td><td>event[], repeat{}, code</td><td>Dosing schedules &mdash; &ldquo;twice daily with meals&rdquo;</td></tr>
+        <tr><td><code>Reference</code></td><td>reference, type, identifier, display</td><td>Pointing at another resource</td></tr>
+        <tr><td><code>Signature</code></td><td>type[], when, who, data</td><td>Attestation on documents and Provenance</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Choice elements &mdash; <code>[x]</code></h4>
+    <p>The spec writes <code>Observation.value[x]</code>. In an instance you pick <b>exactly one</b> type and fold it into the name, capitalised: <code>valueQuantity</code>, <code>valueCodeableConcept</code>, <code>valueString</code>, <code>valueBoolean</code>&hellip; Same for <code>effective[x]</code> &rarr; <code>effectiveDateTime</code> or <code>effectivePeriod</code>, and <code>onset[x]</code>, <code>deceased[x]</code>, <code>multipleBirth[x]</code>.</p>
+    <div class="note trap"><b>Trap</b> You may never send two variants of the same choice element. <code>valueQuantity</code> <i>and</i> <code>valueString</code> together is a validation error, not a richer record.</div>
+    <h4>BackboneElement</h4>
+    <p>A nested structure that only exists inside one resource and carries its own <code>modifierExtension</code>: <code>Patient.contact</code>, <code>Observation.component</code>, <code>Encounter.participant</code>, <code>Bundle.entry</code>. Distinguish it from reusable data types like <code>Address</code>, which are shared everywhere.</p>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> References &mdash; the four ways to point<span class="blip">high yield</span></h3>
+    <div class="tw"><table>
+      <thead><tr><th>Kind</th><th>Looks like</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Relative literal</td><td><code>"reference": "Patient/123"</code></td><td>Most common. Resolves against the same base URL</td></tr>
+        <tr><td>Absolute literal</td><td><code>"reference": "https://other.org/fhir/Patient/123"</code></td><td>Legal &mdash; a reference <b>may point to a different server</b></td></tr>
+        <tr><td>Contained</td><td><code>"reference": "#p1"</code></td><td>Points at <code>contained[]</code> inside this same resource</td></tr>
+        <tr><td>Logical</td><td><code>"identifier": { system, value }</code></td><td>No URL known; identify by business identifier. Can be combined with <code>display</code></td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li><code>Reference.display</code> is a human label and is <b>always optional</b>. Never rely on it for logic.</li>
+      <li><code>Reference.type</code> states the target resource type &mdash; useful when the reference is logical.</li>
+      <li>A reference can point at <b>any</b> resource type the element allows, including <code>Binary</code> and <code>Group</code>.</li>
+      <li><b>Contained resources</b> have no independent existence: no <code>meta.versionId</code> business, cannot be searched or read on their own, must be referenced from the parent, and cannot themselves contain resources.</li>
+      <li><b>Canonical</b> references (to <code>StructureDefinition</code>, <code>ValueSet</code>, <code>Questionnaire</code>&hellip;) use the <b>canonical URL</b>, not <code>ResourceType/id</code>.</li>
+    </ul>
+    <div class="note tip"><b>When to contain</b> Only when the referenced data has no meaning outside the parent and cannot be given its own identity &mdash; e.g. a one-off practitioner name that will never be looked up again. Default to a real reference.</div>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> Extensions<span class="blip">high yield</span></h3>
+    <p><b>Every</b> element in FHIR can be extended, including primitives. An extension has exactly two required parts: a globally unique, resolvable <code>url</code>, and either a <code>value[x]</code> <b>or</b> nested <code>extension[]</code> &mdash; never both.</p>
+<pre class="code"><span class="c">// Simple extension</span>
+<span class="g">"extension"</span>: [{
+  <span class="g">"url"</span>: <span class="y">"http://hl7.org/fhir/StructureDefinition/patient-birthPlace"</span>,
+  <span class="g">"valueAddress"</span>: { <span class="g">"city"</span>: <span class="y">"Toronto"</span> }
+}]
+
+<span class="c">// Complex extension &mdash; parent has NO value[x]</span>
+<span class="g">"extension"</span>: [{
+  <span class="g">"url"</span>: <span class="y">".../us-core-race"</span>,
+  <span class="g">"extension"</span>: [
+    { <span class="g">"url"</span>: <span class="y">"ombCategory"</span>, <span class="g">"valueCoding"</span>: { <span class="g">"code"</span>: <span class="y">"2106-3"</span> } },
+    { <span class="g">"url"</span>: <span class="y">"text"</span>, <span class="g">"valueString"</span>: <span class="y">"White"</span> }
+  ]
+}]
+
+<span class="c">// Extending a PRIMITIVE &mdash; underscore sibling</span>
+<span class="g">"birthDate"</span>: <span class="y">"1970-01-01"</span>,
+<span class="g">"_birthDate"</span>: { <span class="g">"extension"</span>: [{ <span class="g">"url"</span>: <span class="y">".../patient-birthTime"</span>,
+                                <span class="g">"valueDateTime"</span>: <span class="y">"1970-01-01T04:35:00Z"</span> }] }</pre>
+    <ul>
+      <li><b>Inner urls of a complex extension are relative</b> (just <code>ombCategory</code>), not full URLs.</li>
+      <li><b><code>modifierExtension</code></b> is for extensions that change how the rest of the resource is interpreted. A recipient that does not understand one <b>must reject the resource</b>. Use it sparingly and never for merely additive data.</li>
+      <li>Before inventing one: check the base resource, then the standard extensions in the spec, then the relevant IG, then registries (simplifier.net, registry.fhir.org).</li>
+      <li>The extension&rsquo;s <code>value[x]</code> data type must match the data you are carrying &mdash; a coded concept goes in <code>valueCodeableConcept</code>, not <code>valueString</code>.</li>
+    </ul>
+    <div class="note trap"><b>Trap</b> An extension may never contradict or re-define an existing element. If <code>Patient.gender</code> already exists, you do not add a &ldquo;gender&rdquo; extension &mdash; you use <code>gender</code>, and extend it only for genuinely different concepts (e.g. gender identity, sex for clinical use).</div>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> Terminology &amp; binding strength<span class="blip">high yield</span></h3>
+    <div class="tw"><table>
+      <thead><tr><th>Strength</th><th>Rule</th><th>Typical on</th></tr></thead>
+      <tbody>
+        <tr><td><b>required</b></td><td><b>SHALL</b> use a code from the value set. Nothing else is valid.</td><td><code>code</code>-typed elements: <code>Patient.gender</code>, <code>Observation.status</code></td></tr>
+        <tr><td><b>extensible</b></td><td>SHALL use a code from the set <b>if a suitable concept exists</b>; otherwise you may supply another code and/or <code>text</code>.</td><td>Many <code>CodeableConcept</code> elements</td></tr>
+        <tr><td><b>preferred</b></td><td>Encouraged but not required.</td><td></td></tr>
+        <tr><td><b>example</b></td><td>Purely illustrative &mdash; no conformance obligation.</td><td><code>Observation.code</code> in base FHIR</td></tr>
+      </tbody>
+    </table></div>
+    <h4>The terminology resources</h4>
+    <ul>
+      <li><code>CodeSystem</code> &mdash; <b>defines</b> the codes and their meanings.</li>
+      <li><code>ValueSet</code> &mdash; <b>selects</b> a set of codes for use in a context. <code>compose.include</code> / <code>exclude</code> (by system, concept list, or filter) is the definition; <code>expansion</code> is the flattened result of <code>$expand</code>.</li>
+      <li><code>ConceptMap</code> &mdash; relationships between codes in different systems, used by <code>$translate</code>.</li>
+      <li><code>NamingSystem</code> &mdash; the identifiers (URIs, OIDs) by which a system or identifier namespace is known.</li>
+    </ul>
+    <h4>Canonical URLs worth memorising</h4>
+    <div class="tw"><table>
+      <thead><tr><th>System</th><th>URI</th></tr></thead>
+      <tbody>
+        <tr><td>LOINC</td><td><code>http://loinc.org</code></td></tr>
+        <tr><td>SNOMED CT</td><td><code>http://snomed.info/sct</code></td></tr>
+        <tr><td>RxNorm</td><td><code>http://www.nlm.nih.gov/research/umls/rxnorm</code></td></tr>
+        <tr><td>UCUM</td><td><code>http://unitsofmeasure.org</code></td></tr>
+        <tr><td>ICD-10 / ICD-10-CM</td><td><code>http://hl7.org/fhir/sid/icd-10</code> / <code>...icd-10-cm</code></td></tr>
+        <tr><td>NDC</td><td><code>http://hl7.org/fhir/sid/ndc</code></td></tr>
+        <tr><td>CVX (vaccines)</td><td><code>http://hl7.org/fhir/sid/cvx</code></td></tr>
+        <tr><td>CPT</td><td><code>http://www.ama-assn.org/go/cpt</code></td></tr>
+        <tr><td>HL7 terminology</td><td><code>http://terminology.hl7.org/CodeSystem/...</code></td></tr>
+      </tbody>
+    </table></div>
+    <div class="note trap"><b>Trap</b> Multiple <code>coding</code> entries inside one <code>CodeableConcept</code> are <b>translations of the same concept</b> in different systems. They are never a list of different findings. Two findings = two <code>Observation</code>s (or two <code>component</code>s).</div>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> Which resource? The disambiguation table<span class="blip">high yield</span></h3>
+    <div class="tw"><table>
+      <thead><tr><th>Scenario</th><th>Resource</th><th>Not&hellip;</th></tr></thead>
+      <tbody>
+        <tr><td>Order a blood glucose test</td><td><code>ServiceRequest</code></td><td>not Observation (that is the result), not Task</td></tr>
+        <tr><td>The glucose value that came back</td><td><code>Observation</code></td><td></td></tr>
+        <tr><td>The signed lab report containing several results</td><td><code>DiagnosticReport</code></td><td>not Composition</td></tr>
+        <tr><td>A diagnosis / problem on the problem list</td><td><code>Condition</code></td><td>not Observation</td></tr>
+        <tr><td>A propensity to an adverse reaction</td><td><code>AllergyIntolerance</code></td><td>not Condition</td></tr>
+        <tr><td>Something that was <i>done</i> to the patient</td><td><code>Procedure</code></td><td></td></tr>
+        <tr><td>Prescription written</td><td><code>MedicationRequest</code></td><td></td></tr>
+        <tr><td>Pharmacy handed it over</td><td><code>MedicationDispense</code></td><td></td></tr>
+        <tr><td>Nurse gave the dose</td><td><code>MedicationAdministration</code></td><td></td></tr>
+        <tr><td>Patient reports they take it</td><td><code>MedicationStatement</code></td><td></td></tr>
+        <tr><td>A person receiving care</td><td><code>Patient</code></td><td></td></tr>
+        <tr><td>A patient&rsquo;s next of kin / emergency contact</td><td><code>RelatedPerson</code></td><td>not Patient, not Practitioner</td></tr>
+        <tr><td>A clinician as a human being</td><td><code>Practitioner</code></td><td></td></tr>
+        <tr><td>That clinician <i>in a role at an organisation</i></td><td><code>PractitionerRole</code></td><td></td></tr>
+        <tr><td>One clinical contact / visit</td><td><code>Encounter</code></td><td></td></tr>
+        <tr><td>An ongoing course of care spanning encounters</td><td><code>EpisodeOfCare</code></td><td></td></tr>
+        <tr><td>A booked time slot</td><td><code>Appointment</code> (+ <code>Schedule</code>, <code>Slot</code>, <code>AppointmentResponse</code>)</td><td></td></tr>
+        <tr><td>A unit of work assigned to someone/something</td><td><code>Task</code></td><td></td></tr>
+        <tr><td>The plan of what will be done over time</td><td><code>CarePlan</code></td><td></td></tr>
+        <tr><td>A physical place</td><td><code>Location</code></td><td>not Organization</td></tr>
+        <tr><td>A company, department, payer, ward-owner</td><td><code>Organization</code></td><td></td></tr>
+        <tr><td>A service offered at a location</td><td><code>HealthcareService</code></td><td></td></tr>
+        <tr><td>A technical connection endpoint</td><td><code>Endpoint</code></td><td></td></tr>
+        <tr><td>Index/metadata for a document or file</td><td><code>DocumentReference</code></td><td></td></tr>
+        <tr><td>The header/structure of a FHIR document</td><td><code>Composition</code></td><td></td></tr>
+        <tr><td>Raw bytes (PDF, image, CDA)</td><td><code>Binary</code></td><td></td></tr>
+        <tr><td>A cohort of patients or a herd of things</td><td><code>Group</code></td><td></td></tr>
+        <tr><td>A form to fill in / the filled-in form</td><td><code>Questionnaire</code> / <code>QuestionnaireResponse</code></td><td></td></tr>
+        <tr><td>Insurance coverage / a bill / a payer&rsquo;s adjudication</td><td><code>Coverage</code> / <code>Claim</code> / <code>ExplanationOfBenefit</code></td><td></td></tr>
+        <tr><td>A warning to display to staff</td><td><code>Flag</code></td><td></td></tr>
+        <tr><td>Where this data came from and who is responsible</td><td><code>Provenance</code></td><td>not AuditEvent</td></tr>
+        <tr><td>Who accessed or changed something (security log)</td><td><code>AuditEvent</code></td><td>not Provenance</td></tr>
+      </tbody>
+    </table></div>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> The workflow patterns: Request, Event, Definition<span class="blip">core</span></h3>
+    <p>FHIR groups many resources into three shared patterns. Recognising which one a scenario needs is a named exam skill.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Pattern</th><th>Asks</th><th>Examples</th><th>Status codes</th></tr></thead>
+      <tbody>
+        <tr><td><b>Definition</b></td><td>What <i>can</i> be done</td><td><code>ActivityDefinition</code>, <code>PlanDefinition</code>, <code>Questionnaire</code>, <code>Measure</code></td><td>draft / active / retired / unknown</td></tr>
+        <tr><td><b>Request</b></td><td>What <i>should</i> be done</td><td><code>ServiceRequest</code>, <code>MedicationRequest</code>, <code>Task</code>, <code>CarePlan</code>, <code>DeviceRequest</code>, <code>NutritionOrder</code></td><td>draft, active, on-hold, revoked, completed, entered-in-error, unknown</td></tr>
+        <tr><td><b>Event</b></td><td>What <i>was</i> done</td><td><code>Observation</code>, <code>Procedure</code>, <code>Encounter</code>, <code>MedicationAdministration</code>, <code>DiagnosticReport</code>, <code>Immunization</code></td><td>preparation, in-progress, not-done, on-hold, stopped, completed, entered-in-error, unknown</td></tr>
+      </tbody>
+    </table></div>
+    <p><b><code>intent</code></b> on a Request tells you how binding it is: <code>proposal</code> &rarr; <code>plan</code> &rarr; <code>directive</code> &rarr; <code>order</code> (and its sub-types <code>original-order</code>, <code>reflex-order</code>, <code>filler-order</code>, <code>instance-order</code>), plus <code>option</code>.</p>
+    <div class="note hook"><b>Memory hook</b> <b>Definition</b> is the recipe, <b>Request</b> is the order slip, <b>Event</b> is the receipt. Tense gives it away: <i>can &rarr; should &rarr; did.</i></div>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> Provenance, versioning &amp; maturity<span class="blip">detail</span></h3>
+    <ul>
+      <li><b><code>Provenance</code></b> &mdash; <code>target[]</code> (what it describes), <code>recorded</code>, <code>occurred[x]</code>, <code>agent</code> (<code>who</code>, <code>onBehalfOf</code>, <code>type</code>: author / performer / assembler / custodian), <code>entity</code> (<code>role</code>: derivation / revision / quotation / source / removal), <code>signature</code>. Reach for it when a question mentions <b>attribution, data lineage, transformation, or &ldquo;where did this come from&rdquo;</b>.</li>
+      <li><b>Maturity model (FMM 0&ndash;5)</b> then <b>Normative</b>. Higher FMM means more implementation experience and more stability. Normative content will not break compatibility in future releases.</li>
+      <li><b>Standards status</b>: draft, trial-use, normative, informative, deprecated &mdash; applied at resource <i>and</i> element level.</li>
+      <li><b>Version compatibility</b>: <code>meta.versionId</code> is <i>instance</i> versioning; the FHIR release (DSTU2, STU3, R4, R4B, R5, R6) is <i>specification</i> versioning. R4 (4.0.1) is the version this exam is anchored to and the one most regulation cites.</li>
+    </ul>
+  </article>
+</section>
+
+
+<!-- ================= DOMAIN 4 ================= -->
+<section class="domain" id="d4" style="--dc:var(--d4);--dcs:var(--d4s)">
+  <div class="dhead" style="background:var(--d4)">
+    <div class="num">04</div>
+    <div>
+      <h2>Implementation</h2>
+      <p>Domain 3 asks &ldquo;which element?&rdquo; This one asks &ldquo;did you write it correctly?&rdquo; Expect to be shown JSON or XML and asked to spot the one that is right.</p>
+    </div>
+    <div class="wt"><b>19&ndash;29%</b><span>of exam</span></div>
+  </div>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> JSON rules<span class="blip">high yield</span></h3>
+    <ul>
+      <li><code>resourceType</code> is <b>required</b> on every resource and every entry.</li>
+      <li><b>Repeating elements are always arrays</b>, even with a single value: <code>"given": ["Ada"]</code>, <code>"name": [{...}]</code>. Non-repeating elements are never arrays.</li>
+      <li>Numbers and booleans are unquoted: <code>"value": 118</code>, <code>"active": true</code>. Everything else &mdash; including <code>date</code>, <code>dateTime</code>, <code>code</code>, <code>uri</code>, <code>positiveInt</code>-as-string? no &mdash; integers stay numbers, but dates and codes are quoted strings.</li>
+      <li><b>Element order is irrelevant</b> in JSON (but conventionally <code>resourceType</code> comes first).</li>
+      <li>Extensions on primitives use the <b>underscore sibling</b>: <code>"birthDate"</code> + <code>"_birthDate"</code>.</li>
+      <li>No comments, no trailing commas, no duplicate keys.</li>
+      <li><code>id</code> is a plain string: <code>"id": "123"</code>, never a nested object.</li>
+    </ul>
+    <h4>XML rules &mdash; different in three ways that matter</h4>
+    <ul>
+      <li><b>Element order <i>is</i> significant</b> and must follow the order in the definition &mdash; for resources <i>and</i> inside data types.</li>
+      <li>Values live in a <code>value=</code> <b>attribute</b>, never as text between tags: <code>&lt;birthDate value="1970-01-01"/&gt;</code>.</li>
+      <li>Namespace is <code>xmlns="http://hl7.org/fhir"</code>; the narrative <code>div</code> uses the XHTML namespace. Only <code>value</code>, <code>url</code> and <code>id</code> appear as attributes. No mixed content, no XML comments carrying data.</li>
+      <li>Repeating elements are simply repeated tags &mdash; there is no array wrapper.</li>
+    </ul>
+    <div class="note hook"><b>Memory hook</b> <b>JSON forgives order, XML does not. XML puts data in attributes, JSON does not.</b> Those two sentences answer most format questions.</div>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> Writing a CodeableConcept properly<span class="blip">high yield</span></h3>
+<pre class="code"><span class="c">// code (primitive) &mdash; required binding, just the string</span>
+<span class="g">"gender"</span>: <span class="y">"female"</span>
+
+<span class="c">// Coding &mdash; one concept, one system</span>
+<span class="g">"type"</span>: { <span class="g">"system"</span>: <span class="y">"http://terminology.hl7.org/CodeSystem/v2-0203"</span>,
+           <span class="g">"code"</span>: <span class="y">"MR"</span> }
+
+<span class="c">// CodeableConcept &mdash; SAME concept in two systems + the original words</span>
+<span class="g">"code"</span>: {
+  <span class="g">"coding"</span>: [
+    { <span class="g">"system"</span>: <span class="y">"http://loinc.org"</span>,        <span class="g">"code"</span>: <span class="y">"29463-7"</span>,
+      <span class="g">"display"</span>: <span class="y">"Body weight"</span>, <span class="g">"userSelected"</span>: <span class="p">true</span> },
+    { <span class="g">"system"</span>: <span class="y">"http://snomed.info/sct"</span>, <span class="g">"code"</span>: <span class="y">"27113001"</span> }
+  ],
+  <span class="g">"text"</span>: <span class="y">"Weight"</span>            <span class="c">// what the human actually saw / typed</span>
+}
+
+<span class="c">// No code available at all &mdash; text only is legal for extensible bindings</span>
+<span class="g">"code"</span>: { <span class="g">"text"</span>: <span class="y">"Patient describes a fluttering sensation"</span> }</pre>
+    <ul>
+      <li><code>userSelected: true</code> marks the one coding a human actually picked.</li>
+      <li><code>display</code> is a convenience label; the <b>meaning</b> lives in <code>system</code> + <code>code</code>. A wrong display does not change the concept but will trip a validator warning.</li>
+      <li>Omit <code>version</code> unless the code&rsquo;s meaning genuinely depends on it (SNOMED editions, for example).</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> Writing quantities, identifiers, names<span class="blip">core</span></h3>
+<pre class="code"><span class="c">// Quantity &mdash; unit is for humans, system+code is for machines</span>
+<span class="g">"valueQuantity"</span>: { <span class="g">"value"</span>: <span class="p">6.3</span>, <span class="g">"unit"</span>: <span class="y">"mg/dL"</span>,
+   <span class="g">"system"</span>: <span class="y">"http://unitsofmeasure.org"</span>, <span class="g">"code"</span>: <span class="y">"mg/dL"</span> }
+
+<span class="c">// A "less than" result &mdash; comparator, not a hacked value</span>
+<span class="g">"valueQuantity"</span>: { <span class="g">"comparator"</span>: <span class="y">"&lt;"</span>, <span class="g">"value"</span>: <span class="p">0.5</span>, <span class="g">"code"</span>: <span class="y">"ng/mL"</span> }
+
+<span class="c">// Identifier &mdash; system is the namespace, value is the number</span>
+<span class="g">"identifier"</span>: [{ <span class="g">"use"</span>: <span class="y">"usual"</span>,
+  <span class="g">"type"</span>: { <span class="g">"coding"</span>: [{ <span class="g">"system"</span>: <span class="y">".../v2-0203"</span>, <span class="g">"code"</span>: <span class="y">"MR"</span> }] },
+  <span class="g">"system"</span>: <span class="y">"http://hospital.example.org/mrn"</span>, <span class="g">"value"</span>: <span class="y">"44112"</span> }]
+
+<span class="c">// HumanName &mdash; given repeats for middle names</span>
+<span class="g">"name"</span>: [{ <span class="g">"use"</span>: <span class="y">"official"</span>, <span class="g">"family"</span>: <span class="y">"Lovelace"</span>,
+           <span class="g">"given"</span>: [<span class="y">"Ada"</span>, <span class="y">"Byron"</span>], <span class="g">"prefix"</span>: [<span class="y">"Ms"</span>] }]</pre>
+    <div class="note trap"><b>Trap</b> <code>Identifier</code> is a <b>business</b> identifier (MRN, NHS number). <code>Resource.id</code> is the <b>logical</b> id on this particular server. Copying an MRN into <code>Patient.id</code> is a classic wrong answer.</div>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> Writing searches from a scenario<span class="blip">high yield</span></h3>
+<pre class="code"><span class="c">// "HbA1c results for this patient in the last year, newest first"</span>
+GET [base]/Observation?patient=Patient/123
+    &amp;code=http://loinc.org|4548-4
+    &amp;date=ge2025-07-30
+    &amp;_sort=-date&amp;_count=20
+
+<span class="c">// "Active conditions coded as diabetes OR hypertension"</span>
+GET [base]/Condition?clinical-status=active
+    &amp;code=http://snomed.info/sct|73211009,http://snomed.info/sct|38341003
+
+<span class="c">// "Patients with no recorded death date"</span>
+GET [base]/Patient?deceased:missing=true
+
+<span class="c">// "Systolic component below 90"</span>
+GET [base]/Observation?component-code-value-quantity=
+    http://loinc.org|8480-6$lt90
+
+<span class="c">// "Encounters plus the practitioners and locations involved"</span>
+GET [base]/Encounter?date=ge2026-01-01
+    &amp;_include=Encounter:participant&amp;_include=Encounter:location</pre>
+    <p><b>Checklist when writing one:</b> right resource &rarr; right <i>search parameter name</i> (not element path) &rarr; right value syntax for the parameter&rsquo;s type &rarr; AND (repeat) vs OR (comma) &rarr; prefixes for date/number/quantity &rarr; result params last.</p>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> Invoking operations<span class="blip">core</span></h3>
+<pre class="code"><span class="c">// Simple, idempotent, primitive params &rarr; GET is fine</span>
+GET [base]/ValueSet/$expand?url=http://hl7.org/fhir/ValueSet/administrative-gender
+GET [base]/CodeSystem/$lookup?system=http://loinc.org&amp;code=1975-2
+GET [base]/Patient/123/$everything?_since=2026-01-01
+
+<span class="c">// Resource parameter or state change &rarr; POST a Parameters resource</span>
+POST [base]/Observation/$validate
+{
+  <span class="g">"resourceType"</span>: <span class="y">"Parameters"</span>,
+  <span class="g">"parameter"</span>: [
+    { <span class="g">"name"</span>: <span class="y">"resource"</span>, <span class="g">"resource"</span>: { <span class="g">"resourceType"</span>: <span class="y">"Observation"</span>, ... } },
+    { <span class="g">"name"</span>: <span class="y">"profile"</span>,  <span class="g">"valueCanonical"</span>: <span class="y">".../StructureDefinition/bp"</span> },
+    { <span class="g">"name"</span>: <span class="y">"mode"</span>,     <span class="g">"valueCode"</span>: <span class="y">"create"</span> }
+  ]
+}</pre>
+    <p>Each <code>Parameters.parameter</code> carries <b>either</b> <code>value[x]</code>, <b>or</b> <code>resource</code>, <b>or</b> nested <code>part[]</code> &mdash; never a mix. Repeating a parameter means repeating the whole <code>parameter</code> entry with the same <code>name</code>.</p>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> Placing an extension correctly<span class="blip">detail</span></h3>
+    <ul>
+      <li>On a <b>resource</b>: as a sibling of the resource&rsquo;s own elements, in <code>extension[]</code>.</li>
+      <li>On a <b>complex element</b> (e.g. inside <code>Patient.contact</code> or an <code>Address</code>): in that element&rsquo;s own <code>extension[]</code>.</li>
+      <li>On a <b>primitive</b>: in the <code>_element</code> sibling object.</li>
+      <li>In <b>XML</b>, extensions come in the position the definition specifies &mdash; on a DomainResource that is after <code>id</code>, <code>meta</code>, <code>implicitRules</code>, <code>language</code>, <code>text</code> and <code>contained</code>, before the resource&rsquo;s own elements. In JSON, position is irrelevant.</li>
+      <li>The <code>url</code> must be the extension&rsquo;s <b>canonical URL</b>, exactly as published &mdash; not a shortened nickname, and not the IG&rsquo;s homepage.</li>
+    </ul>
+  </article>
+</section>
+
+<!-- ================= DOMAIN 5 ================= -->
+<section class="domain" id="d5" style="--dc:var(--d5);--dcs:var(--d5s)">
+  <div class="dhead" style="background:var(--d5)">
+    <div class="num">05</div>
+    <div>
+      <h2>Troubleshooting &amp; Validation</h2>
+      <p>Given an error, find the cause and the fix. Validation output, <code>OperationOutcome</code>, HTTP triage, and profile conformance.</p>
+    </div>
+    <div class="wt"><b>13&ndash;19%</b><span>of exam</span></div>
+  </div>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> The six layers of validation<span class="blip">core</span></h3>
+    <ol>
+      <li><b>Syntax</b> &mdash; is it well-formed JSON/XML at all?</li>
+      <li><b>Structure</b> &mdash; do the element names exist, are the data types right, is <code>resourceType</code> present?</li>
+      <li><b>Cardinality</b> &mdash; required elements present, repeating limits respected.</li>
+      <li><b>Invariants</b> &mdash; FHIRPath constraints such as <code>dom-3</code> (contained resources must be referenced) or <code>pat-1</code>. Reported by their id.</li>
+      <li><b>Terminology</b> &mdash; is the code in the bound value set, at the bound strength?</li>
+      <li><b>Profile &amp; business rules</b> &mdash; the IG&rsquo;s slicing, fixed values, must-support, and anything enforced only by the server.</li>
+    </ol>
+    <p><b>Tools:</b> the <code>$validate</code> operation, the official Java validator CLI (<code>org.hl7.fhir.validator.jar</code>), the HAPI validator, <b>Inferno</b> (US Core / ONC testing), <b>Touchstone</b> (conformance test harness), and the IG Publisher with FHIR Shorthand / <b>SUSHI</b> for authoring.</p>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> Reading an OperationOutcome<span class="blip">high yield</span></h3>
+<pre class="code">{
+  <span class="g">"resourceType"</span>: <span class="y">"OperationOutcome"</span>,
+  <span class="g">"issue"</span>: [{
+    <span class="g">"severity"</span>: <span class="r">"error"</span>,
+    <span class="g">"code"</span>: <span class="r">"code-invalid"</span>,
+    <span class="g">"details"</span>: { <span class="g">"text"</span>: <span class="y">"Code 12345 not in value set observation-status"</span> },
+    <span class="g">"diagnostics"</span>: <span class="y">"Binding strength = required"</span>,
+    <span class="g">"expression"</span>: [<span class="p">"Observation.status"</span>]      <span class="c">// FHIRPath &rarr; WHERE</span>
+  }]
+}</pre>
+    <div class="tw"><table>
+      <thead><tr><th><code>severity</code></th><th>Do what</th></tr></thead>
+      <tbody>
+        <tr><td><b>fatal</b></td><td>Processing stopped entirely. Must fix.</td></tr>
+        <tr><td><b>error</b></td><td>The resource is not valid. Must fix before it will be accepted.</td></tr>
+        <tr><td><b>warning</b></td><td>Valid but questionable &mdash; unknown display text, unrecognised extension, missing recommended element. Judgement call.</td></tr>
+        <tr><td><b>information</b></td><td>Advisory only. No action needed.</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>Common <code>issue.code</code> values</b>: <code>structure</code>, <code>required</code>, <code>value</code>, <code>invariant</code>, <code>code-invalid</code>, <code>extension</code>, <code>business-rule</code>, <code>conflict</code>, <code>not-found</code>, <code>not-supported</code>, <code>multiple-matches</code>, <code>security</code>, <code>forbidden</code>, <code>throttled</code>, <code>too-costly</code>, <code>processing</code>, <code>transient</code>, <code>timeout</code>.</p>
+    <div class="note tip"><b>Reflex</b> <code>issue.expression</code> is a FHIRPath that tells you <b>exactly where</b> in the instance to look. <code>issue.location</code> is the older, deprecated XPath form. When a question shows you an OperationOutcome, read <code>expression</code> first.</div>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> Triaging a failing API call<span class="blip">skill</span></h3>
+    <ol>
+      <li><b>Did you get any HTTP response at all?</b> No &rarr; DNS, TLS, firewall, wrong host. Not a FHIR problem.</li>
+      <li><b>401 or 403?</b> Authentication vs authorisation. 401 &rarr; get a fresh token. 403 &rarr; your token is real but lacks the scope or the consent; a new token with the same scopes will fail identically.</li>
+      <li><b>404 or 405?</b> Check the URL shape, then fetch <code>GET [base]/metadata</code> and confirm the server supports that resource type and that interaction.</li>
+      <li><b>400 or 422?</b> 400 = the request is malformed. 422 = the request was understood and the <i>content</i> broke a rule. Read the OperationOutcome.</li>
+      <li><b>409 or 412?</b> Someone else changed the resource, or a conditional matched zero/many. Re-read and retry with tighter criteria.</li>
+      <li><b>5xx?</b> Server-side. Retry with exponential backoff; escalate if it persists.</li>
+    </ol>
+    <div class="note hook"><b>One-line rule</b> <b>4xx is your fault, 5xx is theirs</b> &mdash; except 429, which is a rate limit and just means slow down.</div>
+  </article>
+
+  <article class="card">
+    <h3><input type="checkbox" class="tick"> Applying profile rules to an instance<span class="blip">core</span></h3>
+    <ul>
+      <li><b>Declare</b> conformance with <code>meta.profile: ["canonical|version"]</code>, or validate explicitly with <code>$validate?profile=</code>. Declaring is a claim; validating is the check.</li>
+      <li><b><code>fixed[x]</code></b> &mdash; the value must be <b>exactly</b> this, nothing else present. <b><code>pattern[x]</code></b> &mdash; the value must <b>contain at least</b> this, additional content allowed. Patterns are the usual choice for <code>CodeableConcept</code>.</li>
+      <li><b>Slicing</b> splits a repeating element into named groups. <code>discriminator.type</code> is one of <code>value</code>, <code>pattern</code>, <code>type</code>, <code>profile</code>, <code>exists</code>; <code>rules</code> is <code>open</code> (extra slices allowed), <code>closed</code> (none), or <code>openAtEnd</code>.</li>
+      <li><b>Must Support</b> is not the same as required. It does not change cardinality &mdash; a <code>0..1</code> MS element may still be absent. It means the system has to be <i>capable</i> of handling it.</li>
+      <li>A profile may <b>not</b> widen cardinality, weaken a binding, add new elements (that is what extensions are for), or remove a mandatory base element.</li>
+    </ul>
+    <div class="note trap"><b>Trap</b> Validating against a profile that the instance does not claim will produce errors that are perfectly fine in base FHIR. Always check <i>which profile</i> the validation ran against before deciding the resource is broken.</div>
+  </article>
+</section>
+
+
+<!-- ================= TRAPS ================= -->
+<div class="sechead"><h2>Ten traps that fail otherwise-prepared people</h2><p>collected from the blueprint&rsquo;s wording</p></div>
+<div class="two">
+  <article class="card" style="--dc:var(--d3);--dcs:var(--d3s)">
+    <h3><input type="checkbox" class="tick"> 1&ndash;5</h3>
+    <ol>
+      <li><b>Search parameter names &ne; element paths.</b> <code>birthdate</code>, not <code>birthDate</code>. <code>onset-date</code>, not <code>onsetDateTime</code>.</li>
+      <li><b>Comma is OR, repetition is AND.</b> Reversing these is the single most common wrong answer.</li>
+      <li><b>Multiple codings = one concept.</b> Not a list of findings.</li>
+      <li><b>Batch is not transaction.</b> Only transaction is atomic and only transaction resolves <code>urn:uuid:</code>.</li>
+      <li><b>Must Support does not mean required.</b> Cardinality is unchanged.</li>
+    </ol>
+  </article>
+  <article class="card" style="--dc:var(--d3);--dcs:var(--d3s)">
+    <h3><input type="checkbox" class="tick"> 6&ndash;10</h3>
+    <ol start="6">
+      <li><b>Unknown elements: ignore. Unknown <code>modifierExtension</code>: reject.</b></li>
+      <li><b>400 vs 422.</b> Broken syntax vs valid syntax that breaks a rule.</li>
+      <li><b>404 vs 410.</b> Not found vs deliberately deleted.</li>
+      <li><b>XML cares about element order.</b> JSON does not. XML values live in <code>value=</code>.</li>
+      <li><b><code>/metadata</code> has no <code>$</code>.</b> And <code>$meta</code> is something else entirely.</li>
+    </ol>
+  </article>
+</div>
+
+<!-- ================= PLAN ================= -->
+<div class="sechead"><h2>A four-week plan</h2><p>roughly 6&ndash;8 hours a week</p></div>
+<div class="plan">
+  <div class="wk c3">Week 1</div>
+  <div><b>Live in the resource model.</b> Read the R4 spec pages for Patient, Observation, Condition, MedicationRequest, Encounter and ServiceRequest end to end &mdash; especially <i>Boundaries and Relationships</i>. Learn the flags, cardinality notation and the full data type list. Build one valid Observation by hand in both JSON and XML.</div>
+  <div class="wk c2">Week 2</div>
+  <div><b>Hammer the API.</b> Point a client at a public test server (HAPI, or the official <code>server.fhir.org</code>) and run every interaction: create, read, vread, update with <code>If-Match</code>, conditional update, delete, history, batch, transaction. Write 30 searches by hand covering every parameter type, chaining, <code>_has</code>, <code>_include</code>, composites. Deliberately break things and read the status codes.</div>
+  <div class="wk c1">Week 3</div>
+  <div><b>Profiles, IGs and terminology.</b> Read US Core&rsquo;s Patient and Observation profiles and diff them against base. Practise <code>$expand</code>, <code>$lookup</code>, <code>$validate-code</code> against a terminology server. Memorise the binding strengths and the canonical code system URLs. Write one extension, simple and complex.</div>
+  <div class="wk c5">Week 4</div>
+  <div><b>Break things and time yourself.</b> Run resources through <code>$validate</code> and the CLI validator until reading an <code>OperationOutcome</code> is instant. Take the official HL7 practice exam under timed conditions, then re-read the spec pages for everything you missed. Do a final pass over the safety and security checklists.</div>
+</div>
+
+<div class="note tip" style="margin-top:16px">
+  <b>The single best study habit</b>
+  The exam is closed book, but it is written by people who expect you to know <i>where</i> things live in the specification. Every time you look something up at <code>hl7.org/fhir/R4</code>, notice the page and the section name. That navigational memory is what lets you reconstruct an answer you have half-forgotten.
+</div>
+
+<!-- ================= FLASHCARDS ================= -->
+<div class="sechead" id="cards"><h2>Flashcards</h2><p>click to flip &middot; colour = domain</p></div>
+<div class="fcgrid" id="fcgrid"></div>
+
+<!-- ================= QUIZ ================= -->
+<div class="sechead" id="quiz"><h2>Practice questions</h2><p>answer, then read the explanation</p></div>
+<div id="quizbox"></div>
+<div class="score" id="score"></div>
+<button class="btn" id="resetQuiz">Reset quiz</button>
+
+<footer>
+  <p><b>Verify before you register.</b> Exam format, weightings and fees come from HL7&rsquo;s published Foundation Exam study guide and certification pages, but HL7 revises these. Confirm the current details at <a href="https://www.hl7.org/certification/fhir.cfm">hl7.org/certification/fhir.cfm</a> before booking.</p>
+  <p>Primary source for everything above: the <a href="https://hl7.org/fhir/R4/">FHIR R4 specification</a> &mdash; free, and the only thing the exam actually tests. HL7&reg;, FHIR&reg; and the flame mark are registered trademarks of Health Level Seven International.</p>
+</footer>
+
+</main>
+
+
+<script>
+/* ---------------- data ---------------- */
+const D = {1:'--d1',2:'--d2',3:'--d3',4:'--d4',5:'--d5'};
+const DS = {1:'--d1s',2:'--d2s',3:'--d3s',4:'--d4s',5:'--d5s'};
+const DN = {1:'Impl. Guides',2:'API Behaviour',3:'Resource Model',4:'Implementation',5:'Troubleshooting'};
+
+const CARDS = [
+ [3,"Cardinality <code>0..*</code> vs <code>1..1</code>","<strong>0..*</strong> optional, repeats. <strong>1..1</strong> exactly one, mandatory. A profile may tighten but never loosen."],
+ [3,"What does the <code>?!</code> flag mean?","<strong>Is-Modifier.</strong> It changes the meaning of the resource. If you cannot understand it, you must reject the resource &mdash; never ignore it."],
+ [3,"What does <code>&Sigma;</code> mean?","<strong>Is-Summary.</strong> Included in the response to <code>_summary=true</code>."],
+ [3,"Coding vs CodeableConcept","<strong>Coding</strong> = one code from one system. <strong>CodeableConcept</strong> = <code>coding[]</code> + <code>text</code>; multiple codings are translations of the <em>same</em> concept."],
+ [3,"The four binding strengths","<strong>required</strong> (SHALL), <strong>extensible</strong> (SHALL if a suitable concept exists), <strong>preferred</strong>, <strong>example</strong>."],
+ [3,"Provenance vs AuditEvent","<strong>Provenance</strong> = where the data came from (lineage, attribution). <strong>AuditEvent</strong> = who accessed or changed it (security log)."],
+ [3,"Which resources are NOT DomainResources?","<code>Bundle</code>, <code>Parameters</code>, <code>Binary</code>. No <code>text</code>, no <code>contained</code>."],
+ [3,"Four ways a Reference can point","Relative literal (<code>Patient/123</code>), absolute URL (another server is fine), contained (<code>#p1</code>), or logical via <code>identifier</code>."],
+ [3,"Order a lab test &mdash; which resource?","<code>ServiceRequest</code>. The result is an <code>Observation</code>; the signed report is a <code>DiagnosticReport</code>."],
+ [3,"Request vs Event vs Definition","<strong>Definition</strong> = what can be done. <strong>Request</strong> = what should be done. <strong>Event</strong> = what was done."],
+ [3,"Patient's emergency contact?","<code>RelatedPerson</code> &mdash; not Patient, not Practitioner."],
+ [3,"Encounter vs EpisodeOfCare","<strong>Encounter</strong> = one visit/contact. <strong>EpisodeOfCare</strong> = an ongoing course of care spanning many encounters."],
+ [3,"What is a choice <code>[x]</code> element?","<code>value[x]</code> becomes <code>valueQuantity</code>, <code>valueString</code>&hellip; Pick <strong>exactly one</strong> type and capitalise it into the name."],
+ [3,"BackboneElement &mdash; what is it?","A nested structure unique to one resource that has its own <code>modifierExtension</code>: <code>Observation.component</code>, <code>Patient.contact</code>, <code>Bundle.entry</code>."],
+ [2,"Comma vs repeated parameter in search","<strong>Comma = OR</strong> within one parameter. <strong>Repeating the parameter = AND.</strong>"],
+ [2,"401 vs 403","<strong>401</strong> &mdash; who are you? (no/expired token, re-authenticate). <strong>403</strong> &mdash; I know who you are and you lack the scope."],
+ [2,"404 vs 410","<strong>404</strong> never found it. <strong>410 Gone</strong> it existed and was deleted."],
+ [2,"400 vs 422","<strong>400</strong> the request is malformed. <strong>422</strong> the content is valid FHIR but breaks a profile or business rule."],
+ [2,"Batch vs transaction Bundle","<strong>Transaction</strong> is atomic and resolves <code>urn:uuid:</code> placeholder references. <strong>Batch</strong> entries succeed or fail independently."],
+ [2,"First entry of a document Bundle?","A <code>Composition</code>. For a message Bundle it is a <code>MessageHeader</code>."],
+ [2,"How do you discover what a server supports?","<code>GET [base]/metadata</code> &rarr; the <code>CapabilityStatement</code>. No dollar sign."],
+ [2,"Version-aware update &mdash; how?","Send <code>If-Match: W/\"3\"</code>. Stale version &rarr; <strong>409/412</strong>. The ETag is the <code>meta.versionId</code>."],
+ [2,"Conditional update matched 3 resources","<strong>412 Precondition Failed</strong> with <code>multiple-matches</code>. The server must never guess."],
+ [2,"Chaining vs reverse chaining","<code>subject:Patient.name=smith</code> walks into the target. <code>_has:Observation:patient:code=...</code> filters by something pointing at you."],
+ [2,"What does <code>_revinclude</code> do?","Pulls in resources that <em>reference</em> your results &mdash; e.g. <code>_revinclude=Provenance:target</code>."],
+ [2,"The Bulk Data flow","Kick off with <code>Prefer: respond-async</code> &rarr; <strong>202</strong> + <code>Content-Location</code> &rarr; poll &rarr; <strong>200</strong> manifest &rarr; download NDJSON &rarr; DELETE to clean up."],
+ [4,"XML vs JSON: what changes?","<strong>XML: element order matters</strong> and values live in <code>value=</code> attributes. JSON: order irrelevant, repeating elements are always arrays."],
+ [4,"How do you extend a primitive?","Underscore sibling: <code>\"birthDate\"</code> plus <code>\"_birthDate\": { \"extension\": [...] }</code>."],
+ [4,"Complex extension rule","Parent carries nested <code>extension[]</code> and <strong>no</strong> <code>value[x]</code>. Inner urls are relative names, not full URLs."],
+ [4,"Quantity: unit vs code","<code>unit</code> is the human label. <code>system</code> + <code>code</code> (UCUM) is what machines compare. Without them the value is unsafe."],
+ [4,"Identifier vs Resource.id","<strong>Identifier</strong> = business identifier (MRN). <strong>id</strong> = logical id on this server. Never interchange them."],
+ [5,"OperationOutcome: which field locates the problem?","<code>issue.expression</code> &mdash; a FHIRPath. (<code>issue.location</code> is the deprecated XPath form.)"],
+ [5,"fixed[x] vs pattern[x]","<strong>fixed</strong> = exactly this and nothing more. <strong>pattern</strong> = must contain at least this; extra content allowed."],
+ [5,"What does Must Support actually require?","Defined by the IG. Typically: servers populate it when data exists, clients can process it. It does <strong>not</strong> change cardinality."],
+ [1,"Differential vs snapshot","<strong>Differential</strong> = only what this profile changed (delta). <strong>Snapshot</strong> = the full resolved element list."],
+ [1,"Which spec section answers 'which resource?'","<strong>Boundaries and Relationships</strong> on each resource page."]
+];
+
+const QUIZ = [
+ [2,"A client sends <code>PUT [base]/Patient?identifier=http://h.org/mrn|44112</code> and three patients match. What does the server return?",
+  ["200 OK, updating the first match","201 Created, making a fourth patient","412 Precondition Failed","409 Conflict"],2,
+  "Conditional interactions must never guess. Multiple matches is an error &mdash; 412 with an OperationOutcome of <code>multiple-matches</code>. Tighten the search criteria."],
+ [3,"Which is a valid way to record that a patient's weight was measured?",
+  ["<code>\"valueQuantity\": {...}, \"valueString\": \"70kg\"</code>","<code>\"valueQuantity\": { \"value\": 70, \"unit\": \"kg\", \"system\": \"http://unitsofmeasure.org\", \"code\": \"kg\" }</code>","<code>\"value\": { \"Quantity\": { \"value\": 70 } }</code>","<code>\"valueQuantity\": \"70 kg\"</code>"],1,
+  "<code>value[x]</code> takes exactly one type, folded into the element name and capitalised. UCUM <code>system</code>+<code>code</code> make it machine-comparable. Two variants of the same choice element is always invalid."],
+ [2,"You need every Observation with a LOINC code of either 8480-6 <em>or</em> 8462-4. How?",
+  ["<code>?code=...|8480-6&amp;code=...|8462-4</code>","<code>?code=...|8480-6,...|8462-4</code>","<code>?code=...|8480-6+...|8462-4</code>","<code>?code:or=...|8480-6&amp;code=...|8462-4</code>"],1,
+  "Comma inside a single parameter is OR. Repeating the parameter would be AND &mdash; asking for one Observation carrying both codes, which is not what you want."],
+ [3,"A receiving system encounters a <code>modifierExtension</code> whose URL it does not recognise. What must it do?",
+  ["Ignore it and continue","Strip it and store the rest","Reject the resource","Log a warning and process normally"],2,
+  "Unknown ordinary extensions may be ignored. A modifierExtension changes the meaning of the content, so a system that cannot understand it cannot safely process the resource."],
+ [2,"Which Bundle type guarantees that either all writes succeed or none do?",
+  ["batch","collection","transaction","searchset"],2,
+  "Transaction is atomic and is also the only type that resolves <code>urn:uuid:</code> placeholder references so that inter-entry references stay intact. Batch entries are independent."],
+ [5,"A POST returns 422 with <code>issue.severity = error</code> and <code>issue.expression = [\"Observation.status\"]</code>. What happened?",
+  ["The JSON was malformed","The server is down","The value in <code>status</code> is not in the required value set","The token expired"],2,
+  "422 means the payload parsed fine but broke a rule. The expression points straight at the offending element. A malformed body would be 400; an expired token 401."],
+ [3,"Which resource represents a clinician acting in a particular role at a particular organisation?",
+  ["Practitioner","PractitionerRole","Organization","RelatedPerson"],1,
+  "Practitioner is the human. PractitionerRole binds that human to an organisation, specialty, location and period."],
+ [4,"In XML, where does the value of <code>birthDate</code> go?",
+  ["As text between the tags","In a <code>value</code> attribute","In a nested <code>&lt;value&gt;</code> element","In a CDATA block"],1,
+  "<code>&lt;birthDate value=\"1970-01-01\"/&gt;</code>. FHIR XML has no mixed content; primitive values are always attributes. Element order also matters in XML but not in JSON."],
+ [2,"You want to know whether a server supports conditional delete on Encounter. Where do you look?",
+  ["<code>GET [base]/$meta</code>","<code>GET [base]/metadata</code>","<code>GET [base]/Encounter/$validate</code>","The IG homepage"],1,
+  "The CapabilityStatement at <code>/metadata</code> carries <code>rest.resource.conditionalDelete</code> along with supported interactions, search parameters and operations. <code>$meta</code> is unrelated &mdash; it reads a resource's meta element."],
+ [3,"A CodeableConcept has two codings: a LOINC code and a SNOMED code. What does that mean?",
+  ["Two separate findings were recorded","The same concept expressed in two systems","The LOINC code supersedes the SNOMED one","The resource is invalid"],1,
+  "Codings within one CodeableConcept are translations of a single concept. Two distinct findings need two Observations or two components."],
+ [1,"An IG wants to make <code>Patient.gender</code> repeat. Is that allowed?",
+  ["Yes, IGs can change cardinality freely","Yes, if documented","No &mdash; profiles may only constrain","Only with a modifierExtension"],2,
+  "Profiles can raise <code>min</code> and lower <code>max</code>, never the reverse. Base FHIR's <code>0..1</code> can become <code>1..1</code> or <code>0..0</code>, never <code>0..*</code>."],
+ [2,"Which exchange paradigm best fits: 'produce an attested discharge summary that must remain readable and unchanged for years'?",
+  ["REST","Messaging","Documents","Bulk Data"],2,
+  "A Document Bundle with a Composition as its first entry gives attestation, a fixed narrative and immutability. Messaging is for event-driven push where the receiver must act."],
+ [5,"A request returns 403. What should the client do?",
+  ["Refresh the access token and retry the identical request","Request different or broader scopes","Retry with exponential backoff","Switch to XML"],1,
+  "403 means the identity is established but not permitted. Refreshing the same token changes nothing &mdash; that fix is for 401. 5xx is what backoff is for."],
+ [4,"Which is the correct simple extension?",
+  ["<code>{ \"url\": \"...birthPlace\", \"valueAddress\": {...} }</code>","<code>{ \"name\": \"birthPlace\", \"valueAddress\": {...} }</code>","<code>{ \"url\": \"...birthPlace\", \"value\": {...} }</code>","<code>{ \"url\": \"...birthPlace\", \"valueAddress\": {...}, \"extension\": [...] }</code>"],0,
+  "An extension needs a <code>url</code> and either <code>value[x]</code> <em>or</em> nested <code>extension[]</code> &mdash; never both, and never a bare <code>value</code>."],
+ [2,"What does <code>Patient?deceased:missing=true</code> return?",
+  ["Patients recorded as deceased","Patients with no value at all in the deceased element","An error &mdash; <code>:missing</code> is not valid","Patients whose deceased value is false"],1,
+  "The <code>:missing</code> modifier tests for the absence of the element. <code>deceased=false</code> would find those explicitly recorded as not deceased &mdash; a different set."],
+ [3,"When may a resource be placed in <code>contained[]</code>?",
+  ["Whenever it is convenient","When it has no independent existence and is referenced from the parent","When it is larger than 1KB","Only for Practitioner resources"],1,
+  "Contained resources cannot be searched, read or versioned independently, must be referenced from the parent (invariant <code>dom-3</code>), and cannot contain further resources."],
+ [5,"A validator reports <code>severity: warning</code> for an unrecognised display value. Must you fix it?",
+  ["Yes, warnings block acceptance","No &mdash; it is a judgement call, the resource is valid","Only in XML","Only if the binding is required"],1,
+  "Errors and fatals must be fixed. Warnings flag something questionable but valid; information is advisory only."],
+ [2,"You need every patient in a 50,000-member cohort exported for analytics. Which approach?",
+  ["Paged REST search with <code>_count=1000</code>","<code>Group/[id]/$export</code>","A transaction Bundle","A subscription with full-resource payload"],1,
+  "Bulk Data exists for population-scale extraction: async kick-off, 202 plus a polling URL, then NDJSON files. Paging through REST is the wrong tool at that scale."],
+ [4,"Which search finds HbA1c results after 1 Jan 2026, newest first?",
+  ["<code>?code=4548-4&amp;date&gt;2026-01-01&amp;sort=date</code>","<code>?code=http://loinc.org|4548-4&amp;date=ge2026-01-01&amp;_sort=-date</code>","<code>?code=http://loinc.org/4548-4&amp;date=gt2026-01-01&amp;_sort=date</code>","<code>?Observation.code=4548-4&amp;_sort=desc</code>"],1,
+  "Token values use <code>system|code</code> with a pipe. Date comparison uses prefixes, not operators. <code>_sort</code> takes a leading minus for descending, and search parameter names are not element paths."],
+ [3,"Which flag appears only in profiles, never in base FHIR?",
+  ["&Sigma;","?!","S (Must Support)","I"],2,
+  "Must Support has no meaning without an IG to define it. Summary, Is-Modifier and Constraint are all part of the base specification."],
+ [5,"An update fails with 409 after another client saved first. What is the mechanism you should have used?",
+  ["<code>If-None-Exist</code>","<code>If-Match</code> with the ETag","<code>Prefer: return=minimal</code>","<code>_summary=true</code>"],1,
+  "<code>If-Match</code> carrying the weak ETag (the <code>meta.versionId</code>) is FHIR's optimistic locking. The 409 is the system working correctly &mdash; re-read, merge, retry."],
+ [1,"You need US patient demographics for an ONC-certified EHR integration. Which IG?",
+  ["IPS","US Core","CARIN Blue Button","mCODE"],1,
+  "US Core is the US baseline underpinning ONC certification and USCDI. IPS is a cross-border summary, CARIN is payer claims for consumers, mCODE is oncology."],
+ [2,"What is the correct way to invoke <code>$validate</code> with a resource and a profile?",
+  ["GET with the resource in a query parameter","POST a <code>Parameters</code> resource containing <code>resource</code> and <code>profile</code>","PUT the resource to <code>/$validate</code>","POST the raw resource to <code>/metadata</code>"],1,
+  "Any operation with a resource parameter must be POSTed with a Parameters body. GET is only available for idempotent operations whose inputs are primitives that fit in a URL."],
+ [3,"Which pairing is correct?",
+  ["MedicationRequest = pharmacy handed the drug over","MedicationDispense = the nurse gave the dose","MedicationAdministration = the nurse gave the dose","MedicationStatement = the prescription was written"],2,
+  "Request = prescribed, Dispense = supplied by pharmacy, Administration = actually given, Statement = the patient reports taking it."]
+];
+
+/* ---------------- progress ---------------- */
+let mem = {};
+const KEY = 'fhir-guide-progress-v1';
+async function load(){
+  try{ const r = await window.storage.get(KEY); if(r && r.value) mem = JSON.parse(r.value); }
+  catch(e){ mem = {}; }
+}
+async function save(){
+  try{ await window.storage.set(KEY, JSON.stringify(mem)); }catch(e){}
+}
+
+function wireTicks(){
+  const ticks=[...document.querySelectorAll('.tick')];
+  ticks.forEach((t,i)=>{
+    t.id='t'+i;
+    const card=t.closest('.card');
+    const set=v=>{ t.checked=v; card.classList.toggle('done',v); };
+    set(!!mem['t'+i]);
+    t.addEventListener('change',()=>{ mem['t'+i]=t.checked; card.classList.toggle('done',t.checked); save(); ring(); });
+  });
+  ring();
+}
+function ring(){
+  const ticks=[...document.querySelectorAll('.tick')];
+  const done=ticks.filter(t=>t.checked).length, total=ticks.length;
+  const c=2*Math.PI*10.5;
+  const arc=document.getElementById('ringArc');
+  arc.setAttribute('stroke-dasharray',c.toFixed(1));
+  arc.setAttribute('stroke-dashoffset',(c*(1-(total?done/total:0))).toFixed(1));
+  document.getElementById('ringPct').textContent=done+' / '+total;
+}
+
+/* ---------------- flashcards ---------------- */
+function buildCards(){
+  const g=document.getElementById('fcgrid');
+  CARDS.forEach(([d,q,a])=>{
+    const b=document.createElement('button');
+    b.className='fc'; b.setAttribute('aria-label','Flashcard: '+q.replace(/<[^>]+>/g,''));
+    b.style.setProperty('--dc','var('+D[d]+')');
+    b.innerHTML='<div class="fc-in"><div class="fc-f"><div class="tagline">'+DN[d]+'</div><div class="q">'+q+'</div></div><div class="fc-b">'+a+'</div></div>';
+    b.addEventListener('click',()=>b.classList.toggle('flip'));
+    g.appendChild(b);
+  });
+}
+
+/* ---------------- quiz ---------------- */
+let answered=0, correct=0;
+function buildQuiz(){
+  const box=document.getElementById('quizbox'); box.innerHTML='';
+  answered=0; correct=0; updateScore();
+  QUIZ.forEach(([d,q,opts,ans,expl],i)=>{
+    const el=document.createElement('div');
+    el.className='q';
+    el.style.setProperty('--dc','var('+D[d]+')');
+    el.style.setProperty('--dcs','var('+DS[d]+')');
+    el.innerHTML='<div class="qh"><span class="qn">Q'+(i+1)+'</span><span class="qt">'+q+'</span></div>';
+    const wrap=document.createElement('div');
+    opts.forEach((o,j)=>{
+      const btn=document.createElement('button');
+      btn.className='opt'; btn.innerHTML=o;
+      btn.addEventListener('click',()=>{
+        if(el.dataset.done) return;
+        el.dataset.done='1'; answered++;
+        [...wrap.children].forEach((c,k)=>{
+          c.disabled=true;
+          if(k===ans) c.classList.add('right');
+          else if(k===j) c.classList.add('wrong');
+        });
+        if(j===ans) correct++;
+        el.querySelector('.expl').classList.add('show');
+        updateScore();
+      });
+      wrap.appendChild(btn);
+    });
+    el.appendChild(wrap);
+    const e=document.createElement('div');
+    e.className='expl'; e.innerHTML='<b>Why:</b> '+expl;
+    el.appendChild(e);
+    box.appendChild(el);
+  });
+}
+function updateScore(){
+  const s=document.getElementById('score');
+  if(!answered){ s.textContent=''; return; }
+  const pct=Math.round(correct/answered*100);
+  const verdict = pct>=80 ? 'comfortably above the bar' : pct>=60 ? 'just over the 60% pass mark' : 'below the pass mark — go back to the weakest domain';
+  s.textContent = correct+' / '+answered+' correct — '+pct+'%, '+verdict+'.';
+}
+
+/* ---------------- filter ---------------- */
+document.getElementById('filter').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase();
+  document.querySelectorAll('.domain .card, .fc').forEach(el=>{
+    el.classList.toggle('hidden', q.length>1 && !el.textContent.toLowerCase().includes(q));
+  });
+  document.querySelectorAll('.domain').forEach(sec=>{
+    const any=[...sec.querySelectorAll('.card')].some(c=>!c.classList.contains('hidden'));
+    sec.classList.toggle('hidden', q.length>1 && !any);
+  });
+});
+
+document.getElementById('expandAll').addEventListener('click',()=>{
+  mem={}; save();
+  document.querySelectorAll('.tick').forEach(t=>{ t.checked=false; t.closest('.card').classList.remove('done'); });
+  ring();
+});
+document.getElementById('toCards').addEventListener('click',()=>document.getElementById('cards').scrollIntoView());
+document.getElementById('resetQuiz').addEventListener('click',buildQuiz);
+
+/* ---------------- go ---------------- */
+(async function(){ await load(); wireTicks(); buildCards(); buildQuiz(); })();
+</script>
+
+
+<script src="switcher.js" defer></script>
+</body>
+</html>

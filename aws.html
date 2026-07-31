@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DVA-C02 Field Manual — AWS Certified Developer, Associate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ink:#131A26;
+  --ink-2:#1E2838;
+  --ink-3:#2C3849;
+  --paper:#E6EAEF;
+  --card:#FFFFFF;
+  --line:#D3DAE3;
+  --muted:#5C6879;
+  --d1:#0F6E8C;   /* Development  */
+  --d2:#A32A54;   /* Security     */
+  --d3:#B25309;   /* Deployment   */
+  --d4:#4A3AA0;   /* Troubleshoot */
+  --hazard:#F2C230;
+  --ok:#137A4E;
+  --display:'Archivo',system-ui,sans-serif;
+  --body:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --rad:3px;
+  --wrap:1180px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:15.5px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+
+/* ============ HEADER SLAB ============ */
+.slab{background:var(--ink);color:#fff;padding:44px 0 0;position:relative;overflow:hidden}
+.slab::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:1px;
+  background:linear-gradient(90deg,var(--d1) 0 32%,var(--d2) 32% 58%,var(--d3) 58% 82%,var(--d4) 82% 100%);
+}
+.arn{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.02em;color:#8FA3BC;
+  display:flex;flex-wrap:wrap;gap:.35em;align-items:center;margin-bottom:22px;
+}
+.arn b{color:var(--hazard);font-weight:500}
+h1{
+  font-family:var(--display);font-weight:900;
+  font-size:clamp(2.5rem,7.2vw,5.4rem);line-height:.92;letter-spacing:-.035em;
+  margin:0 0 6px;text-transform:uppercase;
+}
+h1 .thin{display:block;font-weight:500;font-size:.34em;letter-spacing:.04em;color:#9FB3CC;text-transform:none;margin-top:14px;line-height:1.4;max-width:56ch}
+.vitals{display:flex;flex-wrap:wrap;gap:0;margin:30px 0 0;border-top:1px solid #2C3849}
+.vital{padding:14px 26px 14px 0;margin-right:26px;border-right:1px solid #2C3849}
+.vital:last-child{border-right:0}
+.vital dt{font-family:var(--mono);font-size:.65rem;text-transform:uppercase;letter-spacing:.14em;color:#7D91AB;margin:0 0 3px}
+.vital dd{margin:0;font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:-.01em}
+
+/* ============ HERO: WEIGHT BAR ============ */
+.weightwrap{padding:34px 0 40px}
+.weightlabel{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.16em;color:#7D91AB;margin-bottom:10px}
+.weightbar{display:flex;width:100%;height:118px;gap:3px}
+.seg{
+  position:relative;border:0;cursor:pointer;text-align:left;
+  padding:12px 14px;color:#fff;font-family:var(--body);
+  display:flex;flex-direction:column;justify-content:space-between;
+  transition:filter .18s ease,transform .18s ease;
+  width:0;animation:grow .9s cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes grow{to{width:var(--w)}}
+.seg:hover,.seg:focus-visible{filter:brightness(1.22);transform:translateY(-3px)}
+.seg:focus-visible{outline:2px solid var(--hazard);outline-offset:2px}
+.seg:nth-child(1){--w:32%;background:var(--d1);animation-delay:.05s}
+.seg:nth-child(2){--w:26%;background:var(--d2);animation-delay:.15s}
+.seg:nth-child(3){--w:24%;background:var(--d3);animation-delay:.25s}
+.seg:nth-child(4){--w:18%;background:var(--d4);animation-delay:.35s}
+.seg .pct{font-family:var(--display);font-weight:900;font-size:clamp(1.4rem,3.4vw,2.4rem);letter-spacing:-.03em;line-height:1}
+.seg .nm{font-size:.78rem;font-weight:600;line-height:1.25;letter-spacing:.01em}
+.seg .no{font-family:var(--mono);font-size:.62rem;opacity:.75;letter-spacing:.1em}
+.weightnote{font-size:.82rem;color:#8FA3BC;margin-top:12px;max-width:62ch}
+.weightnote b{color:var(--hazard);font-weight:600}
+
+/* ============ STICKY NAV ============ */
+nav.sticky{
+  position:sticky;top:0;z-index:50;background:rgba(230,234,239,.93);
+  backdrop-filter:blur(9px);border-bottom:1px solid var(--line);
+}
+.navrow{display:flex;align-items:center;gap:8px;padding:9px 0;flex-wrap:wrap}
+.navrow a{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;
+  text-decoration:none;color:var(--ink);padding:5px 10px;border:1px solid var(--line);
+  border-radius:var(--rad);background:#fff;white-space:nowrap;
+}
+.navrow a:hover{border-color:var(--ink);}
+.navrow a.c1{border-left:3px solid var(--d1)}
+.navrow a.c2{border-left:3px solid var(--d2)}
+.navrow a.c3{border-left:3px solid var(--d3)}
+.navrow a.c4{border-left:3px solid var(--d4)}
+.meter{margin-left:auto;display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:.68rem;color:var(--muted)}
+.meterbar{width:110px;height:7px;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.meterfill{height:100%;width:0;background:var(--ok);transition:width .3s ease}
+.resetbtn{font-family:var(--mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;background:none;border:0;color:var(--muted);cursor:pointer;text-decoration:underline;padding:0}
+.resetbtn:hover{color:var(--d2)}
+
+/* ============ DOMAIN SECTIONS ============ */
+.domain{padding:0 0 8px}
+.dhead{color:#fff;padding:26px 0;margin-top:44px}
+.dhead .wrap{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}
+.dnum{font-family:var(--display);font-weight:900;font-size:3.6rem;line-height:.8;letter-spacing:-.05em;opacity:.4}
+.dtitle{flex:1;min-width:260px}
+.dtitle h2{font-family:var(--display);font-weight:900;font-size:clamp(1.5rem,3.6vw,2.3rem);letter-spacing:-.025em;margin:0 0 6px;text-transform:uppercase;line-height:1}
+.dtitle p{margin:0;font-size:.92rem;max-width:62ch;color:rgba(255,255,255,.86)}
+.dpct{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;background:rgba(255,255,255,.16);padding:5px 11px;border-radius:20px;white-space:nowrap;align-self:center}
+#d1 .dhead{background:var(--d1)} #d2 .dhead{background:var(--d2)}
+#d3 .dhead{background:var(--d3)} #d4 .dhead{background:var(--d4)}
+
+/* ============ TOPIC CARDS ============ */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px;margin:26px 0}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--rad);
+  padding:18px 20px 20px;position:relative;transition:box-shadow .18s ease,transform .18s ease;
+}
+.card:hover{box-shadow:0 5px 18px rgba(19,26,38,.09);transform:translateY(-2px)}
+.card.done{background:#F4F9F5;border-color:#B8DCC4}
+.kick{font-family:var(--mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.15em;margin:0 0 5px;font-weight:600}
+#d1 .kick{color:var(--d1)} #d2 .kick{color:var(--d2)}
+#d3 .kick{color:var(--d3)} #d4 .kick{color:var(--d4)}
+.card h3{font-family:var(--display);font-weight:700;font-size:1.08rem;letter-spacing:-.015em;margin:0 0 10px;padding-right:74px}
+.card ul{margin:0;padding-left:17px}
+.card li{margin-bottom:6px;font-size:.885rem;line-height:1.55}
+.card li::marker{color:var(--muted)}
+.card p{font-size:.885rem;margin:0 0 10px}
+code,.k{
+  font-family:var(--mono);font-size:.83em;background:#EDF1F6;padding:1px 5px;
+  border-radius:2px;border:1px solid #DDE4EC;white-space:nowrap;
+}
+.card.done code{background:#E4F0E8;border-color:#CBE3D3}
+
+/* checkbox */
+.chk{position:absolute;top:15px;right:16px;display:flex;align-items:center;gap:5px;cursor:pointer;user-select:none}
+.chk input{position:absolute;opacity:0;width:0;height:0}
+.chk span{
+  font-family:var(--mono);font-size:.58rem;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:3px 8px;background:#fff;
+}
+.chk input:checked + span{background:var(--ok);border-color:var(--ok);color:#fff}
+.chk input:focus-visible + span{outline:2px solid var(--ink);outline-offset:2px}
+
+/* number strip inside cards */
+.nums{list-style:none;margin:12px 0 0;padding:11px 0 0;border-top:1px dashed var(--line)}
+.nums li{
+  display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);
+  font-size:.755rem;padding:2.5px 0;margin:0;line-height:1.45;
+}
+.nums li b{font-weight:600;text-align:right;white-space:nowrap}
+.nums li span{color:var(--muted)}
+
+/* ============ HAZARD TRAP ============ */
+.trap{
+  background:var(--ink);color:#fff;border-radius:var(--rad);padding:17px 20px 18px;
+  margin:0 0 16px;position:relative;overflow:hidden;
+}
+.trap::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:6px;
+  background:repeating-linear-gradient(45deg,var(--hazard) 0 11px,var(--ink) 11px 22px);
+}
+.trap h4{
+  font-family:var(--mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.16em;
+  color:var(--hazard);margin:9px 0 8px;font-weight:600;
+}
+.trap p{margin:0 0 8px;font-size:.885rem;color:#DCE4EE}
+.trap p:last-child{margin-bottom:0}
+.trap b{color:#fff}
+.trap code{background:#2C3849;border-color:#3D4A5E;color:#E6EDF6}
+.trapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px;margin:26px 0}
+.trapgrid .trap{margin:0}
+
+/* ============ SECTION HEADS (reference etc) ============ */
+.sec{padding:52px 0 0}
+.eyebrow{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);margin:0 0 7px}
+.sec h2{font-family:var(--display);font-weight:900;font-size:clamp(1.5rem,3.6vw,2.3rem);letter-spacing:-.025em;margin:0 0 8px;text-transform:uppercase;line-height:1}
+.sec > .wrap > p.lede{font-size:.95rem;color:var(--muted);max-width:66ch;margin:0 0 6px}
+.rule{height:4px;background:var(--ink);width:52px;margin:14px 0 0}
+
+/* ============ TABLES ============ */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--rad);background:#fff;margin:22px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.86rem}
+th{
+  background:var(--ink);color:#fff;text-align:left;padding:10px 14px;
+  font-family:var(--mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.12em;font-weight:500;
+}
+td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#F7F9FB}
+td:first-child{font-weight:600}
+td .mono,.mono{font-family:var(--mono);font-size:.9em}
+.tag{font-family:var(--mono);font-size:.62rem;padding:2px 7px;border-radius:20px;color:#fff;letter-spacing:.06em;white-space:nowrap}
+.t1{background:var(--d1)} .t2{background:var(--d2)} .t3{background:var(--d3)} .t4{background:var(--d4)}
+
+/* ============ FLASHCARDS ============ */
+.fcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:13px;margin:24px 0}
+.fc{
+  background:transparent;border:0;padding:0;height:172px;perspective:900px;
+  cursor:pointer;font-family:inherit;text-align:left;
+}
+.fc:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:var(--rad)}
+.fcin{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.fc.flip .fcin{transform:rotateY(180deg)}
+.fcface{
+  position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--rad);
+  padding:16px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);
+}
+.fcfront{background:#fff}
+.fcback{background:var(--ink);color:#EEF3F9;transform:rotateY(180deg);border-color:var(--ink)}
+.fcfront .q{font-size:.93rem;font-weight:600;line-height:1.4}
+.fcback .a{font-size:.83rem;line-height:1.5;overflow-y:auto}
+.fcback .a code{background:#2C3849;border-color:#3D4A5E;color:#E6EDF6}
+.fchint{font-family:var(--mono);font-size:.58rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.fcback .fchint{color:#7D91AB}
+.fcdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
+
+/* ============ PLAN ============ */
+.week{
+  display:grid;grid-template-columns:88px 1fr;gap:0;background:#fff;
+  border:1px solid var(--line);border-radius:var(--rad);margin-bottom:11px;overflow:hidden;
+}
+.wknum{
+  background:var(--ink);color:#fff;padding:15px 12px;font-family:var(--display);
+  font-weight:900;font-size:1.5rem;line-height:1;letter-spacing:-.03em;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.wknum small{display:block;font-family:var(--mono);font-size:.55rem;font-weight:400;letter-spacing:.14em;opacity:.65;margin-top:5px;text-transform:uppercase}
+.wkbody{padding:14px 18px}
+.wkbody h4{font-family:var(--display);font-weight:700;font-size:1rem;margin:0 0 6px}
+.wkbody p{margin:0 0 7px;font-size:.87rem}
+.wkbody p:last-child{margin-bottom:0}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.chip{font-family:var(--mono);font-size:.6rem;letter-spacing:.06em;padding:3px 8px;border-radius:20px;background:#EDF1F6;border:1px solid var(--line);color:var(--muted)}
+
+/* ============ CHECKLIST ============ */
+.checklist{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:20px 24px;margin:22px 0}
+.checklist ul{list-style:none;margin:0;padding:0}
+.checklist li{padding:7px 0 7px 30px;border-bottom:1px solid #EDF1F6;position:relative;font-size:.9rem}
+.checklist li:last-child{border-bottom:0}
+.checklist li::before{
+  content:"";position:absolute;left:2px;top:12px;width:13px;height:13px;
+  border:1.5px solid var(--muted);border-radius:2px;
+}
+
+/* ============ FOOTER ============ */
+footer{background:var(--ink);color:#8FA3BC;margin-top:64px;padding:38px 0 44px;font-size:.85rem}
+footer .big{font-family:var(--display);font-weight:900;font-size:clamp(1.3rem,3vw,2rem);color:#fff;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 10px;line-height:1.05}
+footer a{color:var(--hazard)}
+footer p{max-width:66ch;margin:0 0 9px}
+
+/* ============ A11Y / MOTION / PRINT ============ */
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .seg{width:var(--w)}
+}
+@media (max-width:640px){
+  .weightbar{height:150px}
+  .seg{padding:9px 8px}
+  .seg .nm{font-size:.62rem}
+  .dnum{font-size:2.4rem}
+  .vital{padding-right:16px;margin-right:16px}
+}
+@media print{
+  nav.sticky,.chk,.fchint{display:none}
+  body{background:#fff;font-size:10.5pt}
+  .card,.trap,.tablewrap{break-inside:avoid;box-shadow:none}
+  .trap{background:#fff;color:#000;border:2px solid #000}
+  .trap p{color:#000} .trap h4{color:#000}
+  .fc{height:auto} .fcin{transform:none!important}
+  .fcface{position:static;transform:none!important;backface-visibility:visible}
+  .fcback{background:#fff;color:#000;border-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="slab">
+  <div class="wrap">
+    <div class="arn">arn:aws:certification:global::exam/<b>DVA-C02</b>&nbsp;·&nbsp;guide v2.1&nbsp;·&nbsp;<b>you</b>/candidate</div>
+    <h1>The Developer<br>Associate<br>Field Manual
+      <span class="thin">Everything on the DVA-C02 blueprint, sorted by how much of your score it actually controls. Colour-coded by domain, all the way down.</span>
+    </h1>
+
+    <dl class="vitals">
+      <div class="vital"><dt>Questions</dt><dd>65 <span style="font-weight:400;font-size:.72em;color:#8FA3BC">(50 scored)</span></dd></div>
+      <div class="vital"><dt>Time</dt><dd>130 min</dd></div>
+      <div class="vital"><dt>Pass mark</dt><dd>720 / 1000</dd></div>
+      <div class="vital"><dt>Cost</dt><dd>$150 USD</dd></div>
+      <div class="vital"><dt>Valid</dt><dd>3 years</dd></div>
+      <div class="vital"><dt>Retake wait</dt><dd>14 days</dd></div>
+    </dl>
+
+    <div class="weightwrap">
+      <div class="weightlabel">Where your score comes from — click a band to jump</div>
+      <div class="weightbar">
+        <button class="seg" onclick="location.hash='#d1'"><span class="no">DOMAIN 1</span><span><span class="pct">32%</span><br><span class="nm">Development with AWS Services</span></span></button>
+        <button class="seg" onclick="location.hash='#d2'"><span class="no">DOMAIN 2</span><span><span class="pct">26%</span><br><span class="nm">Security</span></span></button>
+        <button class="seg" onclick="location.hash='#d3'"><span class="no">DOMAIN 3</span><span><span class="pct">24%</span><br><span class="nm">Deployment</span></span></button>
+        <button class="seg" onclick="location.hash='#d4'"><span class="no">DOMAIN 4</span><span><span class="pct">18%</span><br><span class="nm">Troubleshooting &amp; Optimization</span></span></button>
+      </div>
+      <p class="weightnote">Scoring is <b>compensatory</b> — you need 720 overall, not a pass in each band. Nothing is deducted for a wrong answer, so <b>never leave a question blank</b>. Roughly 2 minutes per question.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="sticky">
+  <div class="wrap navrow">
+    <a class="c1" href="#d1">1 · Develop</a>
+    <a class="c2" href="#d2">2 · Security</a>
+    <a class="c3" href="#d3">3 · Deploy</a>
+    <a class="c4" href="#d4">4 · Debug</a>
+    <a href="#numbers">Numbers</a>
+    <a href="#picker">Pick a service</a>
+    <a href="#cards">Flashcards</a>
+    <a href="#plan">6-week plan</a>
+    <div class="meter">
+      <span id="mtext">0 / 0 covered</span>
+      <div class="meterbar"><div class="meterfill" id="mfill"></div></div>
+      <button class="resetbtn" id="reset" type="button">reset</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= DOMAIN 1 ================= -->
+<section class="domain" id="d1">
+  <div class="dhead"><div class="wrap">
+    <div class="dnum">01</div>
+    <div class="dtitle">
+      <h2>Development with AWS Services</h2>
+      <p>The largest band, and it is not a coding test. You get pseudocode, CLI snippets and SDK calls, and you are asked <em>which</em> API to call, with what parameters, and how it behaves when something fails. Lambda, DynamoDB and API Gateway carry most of it.</p>
+    </div>
+    <div class="dpct">32% OF SCORE</div>
+  </div></div>
+
+  <div class="wrap">
+  <div class="grid">
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="l1"><span>got it</span></label>
+      <p class="kick">AWS Lambda</p>
+      <h3>Execution model &amp; limits</h3>
+      <ul>
+        <li>You supply a <b>handler</b> <span class="k">file.function</span>; AWS supplies the <b>event</b> and <b>context</b> objects. Context exposes <span class="k">requestId</span>, <span class="k">functionName</span>, <span class="k">getRemainingTimeInMillis()</span>.</li>
+        <li>CPU and network scale <b>linearly with memory</b> — there is no separate CPU dial. More memory often makes a function both faster <em>and</em> cheaper.</li>
+        <li>Code outside the handler runs once per <b>execution environment</b> (init phase). Put SDK clients, DB pools and config there so warm invocations reuse them.</li>
+        <li><b>Cold start</b> = download code + start runtime + run init. Cut it with smaller packages, provisioned concurrency, or <b>SnapStart</b> (Java/.NET/Python — snapshots the initialised environment).</li>
+        <li>Execution role = what the function may do. Resource-based policy = who may invoke the function.</li>
+      </ul>
+      <ul class="nums">
+        <li><span>Memory</span><b>128 MB – 10,240 MB</b></li>
+        <li><span>Timeout</span><b>900 s (15 min) max</b></li>
+        <li><span>/tmp ephemeral storage</span><b>512 MB – 10,240 MB</b></li>
+        <li><span>Zip upload direct / via S3</span><b>50 MB / 250 MB unzipped</b></li>
+        <li><span>Container image</span><b>10 GB</b></li>
+        <li><span>Environment variables</span><b>4 KB total</b></li>
+        <li><span>Layers</span><b>5 per function</b></li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="l2"><span>got it</span></label>
+      <p class="kick">AWS Lambda</p>
+      <h3>Versions, aliases &amp; concurrency</h3>
+      <ul>
+        <li><span class="k">$LATEST</span> is mutable. <b>Publishing</b> creates an immutable numbered version. Aliases (<span class="k">prod</span>, <span class="k">dev</span>) point at a version and can be repointed.</li>
+        <li>An alias can <b>split weighted traffic</b> across two versions — that is how you canary a Lambda. Aliases cannot point at other aliases.</li>
+        <li><b>Reserved concurrency</b> caps a function <em>and</em> guarantees it that slice — it protects downstream systems and stops one function starving the others. Set to 0 to throttle a function off entirely.</li>
+        <li><b>Provisioned concurrency</b> pre-warms environments — it removes cold starts, costs money while idle, and is applied to a version or alias, not <span class="k">$LATEST</span>.</li>
+        <li>Exceeding concurrency returns <b>429 TooManyRequestsException</b>. Synchronous callers see the error; asynchronous events are retried.</li>
+      </ul>
+      <ul class="nums">
+        <li><span>Default account concurrency</span><b>1,000 (soft limit)</b></li>
+        <li><span>Unreserved floor kept by AWS</span><b>100</b></li>
+        <li><span>Sync payload in/out</span><b>6 MB</b></li>
+        <li><span>Async payload</span><b>256 KB</b></li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="l3"><span>got it</span></label>
+      <p class="kick">AWS Lambda</p>
+      <h3>Invocation &amp; event sources</h3>
+      <ul>
+        <li><b>Synchronous</b> (<span class="k">RequestResponse</span>): API Gateway, ALB, Function URLs, SDK calls. Caller handles errors; no built-in retry.</li>
+        <li><b>Asynchronous</b> (<span class="k">Event</span>): S3, SNS, EventBridge. Lambda retries twice with delays, then sends to a <b>DLQ</b> or an <b>on-failure destination</b>. Destinations are richer — they capture success too, and can target SQS, SNS, Lambda or EventBridge.</li>
+        <li><b>Poll-based / event source mapping</b>: SQS, Kinesis, DynamoDB Streams, MSK, MQ. Lambda polls on your behalf using the <em>execution role's</em> permissions.</li>
+        <li>Stream sources process one batch per shard in order; a failing batch blocks the shard until it succeeds or expires. Tune with <span class="k">BisectBatchOnFunctionError</span>, <span class="k">MaximumRetryAttempts</span>, <span class="k">MaximumRecordAgeInSeconds</span>.</li>
+        <li><b>ReportBatchItemFailures</b> returns only the failed sequence numbers so a good batch is not reprocessed wholesale.</li>
+        <li>For SQS, set the queue's visibility timeout to at least <b>6×</b> the function timeout.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="l4"><span>got it</span></label>
+      <p class="kick">Amazon API Gateway</p>
+      <h3>Types, stages &amp; integrations</h3>
+      <ul>
+        <li><b>REST API</b> — full feature set: API keys, usage plans, request validation, caching, WAF, mapping templates. <b>HTTP API</b> — cheaper, faster, fewer features (no caching, no usage plans). <b>WebSocket API</b> — bidirectional, routes by <span class="k">$connect</span>/<span class="k">$disconnect</span>/<span class="k">$default</span>.</li>
+        <li>Changes are invisible until you <b>deploy to a stage</b>. Stage variables act like environment variables and can select a Lambda alias: <span class="k">${stageVariables.lambdaAlias}</span>.</li>
+        <li><b>Lambda proxy integration</b> passes the whole request through and demands a specific response shape (<span class="k">statusCode</span>, <span class="k">headers</span>, <span class="k">body</span> as a string). Wrong shape ⇒ <b>502 Bad Gateway</b>.</li>
+        <li>Non-proxy integrations use <b>VTL mapping templates</b> to reshape request/response — that is where <span class="k">$input.json('$')</span> lives.</li>
+        <li>Endpoint types: <b>Edge-optimized</b> (via CloudFront), <b>Regional</b>, <b>Private</b> (VPC interface endpoint only).</li>
+        <li><b>CORS</b> is a browser problem: you need an <span class="k">OPTIONS</span> preflight response carrying <span class="k">Access-Control-Allow-Origin</span>. With proxy integration your Lambda must return it.</li>
+      </ul>
+      <ul class="nums">
+        <li><span>Integration timeout (REST)</span><b>29 s max</b></li>
+        <li><span>Default throttle</span><b>10,000 rps, 5,000 burst</b></li>
+        <li><span>Cache size</span><b>0.5 GB – 237 GB</b></li>
+        <li><span>Cache TTL default / max</span><b>300 s / 3600 s</b></li>
+        <li><span>Payload size</span><b>10 MB</b></li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="l5"><span>got it</span></label>
+      <p class="kick">Amazon DynamoDB</p>
+      <h3>Keys, capacity &amp; the RCU/WCU maths</h3>
+      <ul>
+        <li>Primary key is either a <b>partition key</b> alone or a <b>partition + sort key</b> pair. The partition key decides which physical partition an item lands on — pick one with high cardinality.</li>
+        <li><b>On-demand</b> for spiky or unknown traffic (pay per request, no capacity planning). <b>Provisioned</b> + auto scaling for predictable traffic and lower cost.</li>
+        <li>Reads and writes are metered in <em>rounded-up</em> units, so a 4.1 KB read costs the same as a 8 KB one.</li>
+        <li><b>Adaptive capacity</b> shifts throughput to hot partitions automatically, but a genuinely hot key still throttles — fix it by adding a random or calculated suffix to spread writes.</li>
+        <li>On throttling you get <b>ProvisionedThroughputExceededException</b>; the SDK already retries with exponential backoff.</li>
+      </ul>
+      <ul class="nums">
+        <li><span>1 RCU</span><b>1 strong read of 4 KB/s</b></li>
+        <li><span>1 RCU (eventually consistent)</span><b>2 reads of 4 KB/s</b></li>
+        <li><span>1 RCU (transactional)</span><b>½ read of 4 KB/s</b></li>
+        <li><span>1 WCU</span><b>1 write of 1 KB/s</b></li>
+        <li><span>1 WCU (transactional)</span><b>½ write of 1 KB/s</b></li>
+        <li><span>Max item size</span><b>400 KB</b></li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="l6"><span>got it</span></label>
+      <p class="kick">Amazon DynamoDB</p>
+      <h3>Indexes, queries &amp; writes</h3>
+      <ul>
+        <li><b>LSI</b> — same partition key, different sort key. Must be created <em>with the table</em>, shares the table's capacity, supports strongly consistent reads, and caps an item collection at 10 GB.</li>
+        <li><b>GSI</b> — any attributes as keys, added or dropped anytime, has its <em>own</em> capacity, eventually consistent only. If a GSI is throttled, <b>writes to the base table are throttled too</b>.</li>
+        <li><b>Query</b> uses the key; <b>Scan</b> reads everything. A <span class="k">FilterExpression</span> is applied <em>after</em> the read, so it saves bandwidth but not capacity. Speed a scan up with parallel segments; make it cheaper with <span class="k">ProjectionExpression</span>.</li>
+        <li><b>Optimistic locking</b> = a <span class="k">ConditionExpression</span> on a version attribute. A clash raises <b>ConditionalCheckFailedException</b>.</li>
+        <li><b>Transactions</b> give all-or-nothing across up to 100 items and cost double. <b>BatchWriteItem</b> is <em>not</em> transactional and can return <span class="k">UnprocessedItems</span> you must retry.</li>
+        <li><b>TTL</b> deletes expired items free of charge (within ~48 h) using an epoch-seconds attribute. <b>Streams</b> keep 24 h of changes; view types range from <span class="k">KEYS_ONLY</span> to <span class="k">NEW_AND_OLD_IMAGES</span>.</li>
+        <li><b>DAX</b> is the in-front cache: microsecond reads, item cache + query cache, and it is DynamoDB-API compatible so no code rewrite. Use ElastiCache instead only for non-DynamoDB or aggregate data.</li>
+      </ul>
+      <ul class="nums">
+        <li><span>BatchGetItem</span><b>100 items / 16 MB</b></li>
+        <li><span>BatchWriteItem</span><b>25 items / 16 MB</b></li>
+        <li><span>Transaction</span><b>100 items / 4 MB</b></li>
+        <li><span>Query/Scan page</span><b>1 MB, then LastEvaluatedKey</b></li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="l7"><span>got it</span></label>
+      <p class="kick">Amazon S3</p>
+      <h3>Objects, uploads &amp; access</h3>
+      <ul>
+        <li>Strong read-after-write consistency for all operations — no more eventual-consistency trick questions.</li>
+        <li><b>Multipart upload</b>: recommended above 100 MB, <em>required</em> above 5 GB. Parts upload in parallel and can be retried individually. Add a lifecycle rule to abort incomplete uploads so you stop paying for orphaned parts.</li>
+        <li><b>Presigned URLs</b> grant temporary GET or PUT rights using the creator's permissions — the standard way to let a browser upload straight to S3 without proxying through your app.</li>
+        <li><b>Byte-range fetches</b> parallelise downloads or grab just a file header. <b>S3 Select</b> runs SQL over a single object to pull back only matching rows.</li>
+        <li>Event notifications fire to SNS, SQS, Lambda or EventBridge on <span class="k">s3:ObjectCreated:*</span> and friends. EventBridge gives the richest filtering.</li>
+        <li>Versioning + MFA Delete protects against overwrites; lifecycle rules transition objects between storage classes.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="l8"><span>got it</span></label>
+      <p class="kick">Amazon SQS</p>
+      <h3>Queues, timeouts &amp; DLQs</h3>
+      <ul>
+        <li><b>Standard</b> — unlimited throughput, at-least-once delivery, best-effort ordering. <b>FIFO</b> — exact ordering and deduplication, name must end in <span class="k">.fifo</span>.</li>
+        <li>FIFO needs a <b>MessageGroupId</b> (ordering scope, and the unit of parallelism) and a <b>MessageDeduplicationId</b> (or content-based dedup, 5-minute window).</li>
+        <li><b>Visibility timeout</b> hides a message after receipt. Too short ⇒ duplicate processing; too long ⇒ slow retry of failures. Extend in-flight with <span class="k">ChangeMessageVisibility</span>.</li>
+        <li><b>Long polling</b> (<span class="k">ReceiveMessageWaitTimeSeconds</span> up to 20) cuts empty responses and cost — prefer it to short polling.</li>
+        <li><b>DLQ</b> = a redrive policy with <span class="k">maxReceiveCount</span>. Standard queues need a standard DLQ; FIFO needs FIFO.</li>
+        <li>For payloads over 256 KB, use the <b>Extended Client Library</b>: body goes to S3, a pointer goes on the queue.</li>
+      </ul>
+      <ul class="nums">
+        <li><span>Message size</span><b>256 KB</b></li>
+        <li><span>Retention default / max</span><b>4 days / 14 days</b></li>
+        <li><span>Visibility timeout default / max</span><b>30 s / 12 h</b></li>
+        <li><span>Delay queue max</span><b>15 min</b></li>
+        <li><span>FIFO throughput</span><b>300 tps (3,000 batched)</b></li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="l9"><span>got it</span></label>
+      <p class="kick">Amazon SNS &amp; EventBridge</p>
+      <h3>Pub/sub and the event bus</h3>
+      <ul>
+        <li><b>SNS</b> pushes one message to many subscribers (SQS, Lambda, HTTP/S, email, SMS, Firehose). Classic <b>fan-out</b>: SNS topic → several SQS queues, so each consumer gets its own durable copy.</li>
+        <li><b>Subscription filter policies</b> stop a subscriber receiving messages it does not care about, based on message attributes — cheaper than filtering in code.</li>
+        <li><b>EventBridge</b> routes on the <em>content</em> of the event with JSON pattern matching, supports a schema registry, archive and <b>replay</b>, and connects SaaS partners and custom buses.</li>
+        <li>EventBridge <b>Scheduler</b> replaces cron-on-a-server: rate or cron expressions firing at any target.</li>
+        <li>Rule of thumb: <b>SNS</b> for simple broadcast, <b>SQS</b> for durable decoupled work, <b>EventBridge</b> when routing depends on event content or you need many-to-many with filtering and replay.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="l10"><span>got it</span></label>
+      <p class="kick">AWS Step Functions</p>
+      <h3>Orchestrating workflows</h3>
+      <ul>
+        <li>Workflows are written in <b>Amazon States Language</b> (JSON). State types: <span class="k">Task</span>, <span class="k">Choice</span>, <span class="k">Parallel</span>, <span class="k">Map</span>, <span class="k">Wait</span>, <span class="k">Pass</span>, <span class="k">Succeed</span>, <span class="k">Fail</span>.</li>
+        <li><b>Standard</b> workflows: up to 1 year, exactly-once, full execution history — use for long-running or auditable processes. <b>Express</b>: up to 5 minutes, at-least-once, very high volume, billed per invocation — use for streaming and high-rate APIs.</li>
+        <li><b>Retry</b> and <b>Catch</b> blocks belong in the state machine, not your function code — that is the point of the service. Retry takes <span class="k">IntervalSeconds</span>, <span class="k">MaxAttempts</span>, <span class="k">BackoffRate</span>.</li>
+        <li><b>Task tokens</b> (<span class="k">.waitForTaskToken</span>) pause a workflow until an external system — or a human approval — calls <span class="k">SendTaskSuccess</span>.</li>
+        <li>Reach for Step Functions when you would otherwise chain Lambdas together manually or hand-roll retry and state tracking.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="l11"><span>got it</span></label>
+      <p class="kick">Amazon Kinesis</p>
+      <h3>Streaming data</h3>
+      <ul>
+        <li><b>Data Streams</b> — real-time, ordered per shard, you manage consumers and retention. Records are routed by <b>partition key</b>; a skewed key makes a hot shard.</li>
+        <li>Scale by <b>resharding</b>: split a shard to add capacity, merge to reduce. On-demand mode does it for you.</li>
+        <li>The <b>KCL</b> checkpoints progress in a DynamoDB table — one worker per shard. Insufficient DynamoDB capacity on that table is a classic cause of stalled consumers.</li>
+        <li><b>Enhanced fan-out</b> gives each consumer its own 2 MB/s per shard with push delivery instead of sharing the 2 MB/s poll limit.</li>
+        <li><b>Data Firehose</b> — fully managed near-real-time delivery to S3, Redshift, OpenSearch or Splunk with buffering and optional Lambda transform. No shards, no replay, no consumer code.</li>
+        <li>Kinesis vs SQS: Kinesis keeps a replayable ordered log read by many consumers; SQS deletes a message once one consumer handles it.</li>
+      </ul>
+      <ul class="nums">
+        <li><span>Write per shard</span><b>1 MB/s or 1,000 rec/s</b></li>
+        <li><span>Read per shard (shared)</span><b>2 MB/s, 5 tps</b></li>
+        <li><span>Retention</span><b>24 h default, up to 365 d</b></li>
+        <li><span>Record size</span><b>1 MB</b></li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="l12"><span>got it</span></label>
+      <p class="kick">ElastiCache · RDS · Aurora</p>
+      <h3>Data stores you sit in front of</h3>
+      <ul>
+        <li><b>Redis</b> — replication, Multi-AZ failover, persistence, sorted sets, pub/sub, transactions. <b>Memcached</b> — pure multi-threaded cache, sharded, no persistence, no failover.</li>
+        <li><b>Lazy loading</b>: only requested data is cached; first hit always misses and stale data can linger. <b>Write-through</b>: cache updated on every write; data is fresh but you cache things nobody reads. Combining both plus a TTL is the standard answer.</li>
+        <li>Redis <b>sorted sets</b> are the exam's go-to answer for a leaderboard.</li>
+        <li>Aurora gives you a cluster (writer) endpoint and a reader endpoint — send reads to the reader endpoint to scale out.</li>
+        <li>RDS Proxy pools connections — the fix for Lambda exhausting database connections at scale.</li>
+        <li>Store DB credentials in Secrets Manager and let it rotate them; never in code or environment variables.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="l13"><span>got it</span></label>
+      <p class="kick">SDKs &amp; AWS CLI</p>
+      <h3>Credentials, retries, pagination</h3>
+      <ul>
+        <li><b>Credential provider chain</b>, in order: command-line options → environment variables → CLI config/credentials files → container credentials (ECS task role) → instance profile (EC2 IMDS). First match wins.</li>
+        <li>On EC2, ECS or Lambda, use the <b>role</b>. Long-lived access keys in code is always the wrong answer.</li>
+        <li>SDKs retry throttling and 5xx automatically with <b>exponential backoff and jitter</b>. Retry mode is <span class="k">legacy</span>, <span class="k">standard</span> or <span class="k">adaptive</span>; you can tune <span class="k">maxAttempts</span>.</li>
+        <li>Paginated APIs return a token (<span class="k">NextToken</span>, <span class="k">LastEvaluatedKey</span>, <span class="k">Marker</span>) — always loop until it is absent.</li>
+        <li>Handy CLI: <span class="k">--query</span> (JMESPath filtering), <span class="k">--profile</span>, <span class="k">--dry-run</span>, <span class="k">--output</span>, <span class="k">aws sts get-caller-identity</span> to prove who you are.</li>
+        <li>Client-side <b>request IDs</b> appear in error responses and CloudTrail — quote them when raising support cases.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="l14"><span>got it</span></label>
+      <p class="kick">Resilience patterns · added Dec 2024</p>
+      <h3>Idempotency, backoff &amp; decoupling</h3>
+      <ul>
+        <li><b>Idempotency</b> means the same request twice has the same effect as once. Implement it with a client-supplied key stored in DynamoDB plus a conditional write, or with FIFO deduplication IDs.</li>
+        <li>At-least-once delivery (SQS standard, Lambda async retries, Kinesis) makes duplicates <em>normal</em>. Design for them rather than trying to prevent them.</li>
+        <li><b>Exponential backoff with jitter</b> avoids the thundering herd where every client retries on the same beat.</li>
+        <li><b>Circuit breaker</b>: stop calling a failing dependency for a cooling-off period instead of piling on retries.</li>
+        <li>Buffer bursts with a queue so a spike never hits your database directly; fail gracefully with cached or partial responses.</li>
+        <li>Isolate blast radius with reserved concurrency, per-tenant queues and separate DLQs.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="l15"><span>got it</span></label>
+      <p class="kick">AppSync · Amplify · AppConfig · Amazon Q</p>
+      <h3>The supporting cast</h3>
+      <ul>
+        <li><b>AppSync</b> — managed GraphQL. One query fetches from several sources; real-time subscriptions over WebSockets; authorisation via API key, IAM, Cognito user pools or OIDC.</li>
+        <li><b>Amplify</b> — front-end hosting plus CI/CD from a Git branch, with generated backends for auth, data and storage.</li>
+        <li><b>AppConfig</b> (part of Systems Manager) — deploy configuration and <b>feature flags</b> separately from code, with validators and gradual rollout that rolls back on a CloudWatch alarm.</li>
+        <li><b>Amazon Q Developer</b> — the AI coding assistant in your IDE and the console: generates code, explains and refactors it, writes unit tests, scans for security issues and suggests fixes. Expect one or two light questions.</li>
+        <li><b>CloudFront</b> — cache static and dynamic content at the edge, with origin access control for private S3 buckets and Lambda@Edge / CloudFront Functions for request manipulation.</li>
+      </ul>
+    </article>
+
+  </div>
+
+  <div class="trapgrid">
+    <div class="trap">
+      <h4>⚠ Exam trap · Lambda proxy responses</h4>
+      <p>With <b>Lambda proxy integration</b>, returning a bare object instead of <span class="k">{statusCode, headers, body}</span> — or a <span class="k">body</span> that is an object rather than a <b>JSON string</b> — produces a <b>502 Bad Gateway</b>. If a question shows a working Lambda but a 502 at the API, this is almost always the answer.</p>
+    </div>
+    <div class="trap">
+      <h4>⚠ Exam trap · FilterExpression</h4>
+      <p>A DynamoDB <span class="k">FilterExpression</span> runs <b>after</b> items are read, so it reduces the response size but <b>not</b> the consumed capacity. If the question asks how to reduce cost or throttling, the answer is a better key design or a GSI — never a filter.</p>
+    </div>
+    <div class="trap">
+      <h4>⚠ Exam trap · LSI timing</h4>
+      <p>An <b>LSI can only be created when the table is created</b> and can never be added or removed later. A <b>GSI</b> can be added any time. Any scenario about adding a new query pattern to a live table means GSI.</p>
+    </div>
+    <div class="trap">
+      <h4>⚠ Exam trap · Visibility timeout too short</h4>
+      <p>Messages being processed more than once, or reappearing mid-work, points at a <b>visibility timeout shorter than the processing time</b>. Fix it by raising the timeout or calling <span class="k">ChangeMessageVisibility</span> — not by deleting the message early.</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ================= DOMAIN 2 ================= -->
+<section class="domain" id="d2">
+  <div class="dhead"><div class="wrap">
+    <div class="dnum">02</div>
+    <div class="dtitle">
+      <h2>Security</h2>
+      <p>Bigger than Deployment, and the band people routinely under-study. Four things carry it: IAM policy evaluation, Cognito user pools vs identity pools, KMS envelope encryption, and Secrets Manager vs Parameter Store. Learn those four cold and this domain stops being scary.</p>
+    </div>
+    <div class="dpct">26% OF SCORE</div>
+  </div></div>
+
+  <div class="wrap">
+  <div class="grid">
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="s1"><span>got it</span></label>
+      <p class="kick">AWS IAM</p>
+      <h3>Anatomy of a policy</h3>
+      <ul>
+        <li>A statement has <b>Effect</b>, <b>Action</b>, <b>Resource</b>, and optionally <b>Principal</b> and <b>Condition</b>. Principal appears only in <em>resource-based</em> policies.</li>
+        <li><b>Identity-based</b> policies attach to a user, group or role. <b>Resource-based</b> policies attach to the resource itself (S3 bucket policy, SQS queue policy, Lambda function policy, KMS key policy).</li>
+        <li>Cross-account access without assuming a role requires a resource-based policy — identity-based policies alone cannot reach into another account.</li>
+        <li>Conditions are where the exam hides the detail: <span class="k">aws:SourceIp</span>, <span class="k">aws:SecureTransport</span>, <span class="k">aws:PrincipalTag</span>, <span class="k">aws:RequestedRegion</span>, <span class="k">s3:prefix</span>, <span class="k">dynamodb:LeadingKeys</span> (row-level access by partition key).</li>
+        <li>Policy variables such as <span class="k">${aws:username}</span> let one policy scope each user to their own folder or item.</li>
+        <li>ARN format: <span class="k">arn:partition:service:region:account-id:resource</span>. S3 and IAM ARNs omit region and account.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="s2"><span>got it</span></label>
+      <p class="kick">AWS IAM</p>
+      <h3>Evaluation logic &amp; guardrails</h3>
+      <ul>
+        <li>The order that decides everything: <b>explicit Deny → explicit Allow → implicit Deny</b>. One Deny anywhere wins, no matter how many Allows exist.</li>
+        <li><b>Permissions boundary</b> sets the <em>maximum</em> permissions an identity can have; effective access is the intersection of the boundary and the identity policy. It grants nothing on its own.</li>
+        <li><b>SCPs</b> (Organizations) do the same at account level and also grant nothing — they only filter.</li>
+        <li>A <b>role</b> has two policies: a <b>trust policy</b> (who may assume it) and a <b>permissions policy</b> (what it can do). "Not authorized to perform sts:AssumeRole" is a trust policy problem.</li>
+        <li>Use <b>IAM Access Analyzer</b> to find resources shared externally and to generate least-privilege policies from CloudTrail activity.</li>
+        <li>Prefer roles and temporary credentials everywhere. Access keys in code, in a repo, or baked into an AMI are always wrong answers.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="s3"><span>got it</span></label>
+      <p class="kick">AWS STS</p>
+      <h3>Temporary credentials</h3>
+      <ul>
+        <li>Every STS call returns the same trio: <b>AccessKeyId</b>, <b>SecretAccessKey</b>, <b>SessionToken</b>. All three must be sent — a missing session token is a common broken-code scenario.</li>
+        <li><b>AssumeRole</b> — cross-account access and privilege elevation within an account.</li>
+        <li><b>AssumeRoleWithWebIdentity</b> — federated login via Cognito, Google, Facebook, or an OIDC provider. (Cognito identity pools are the recommended route.)</li>
+        <li><b>AssumeRoleWithSAML</b> — enterprise identity providers such as Active Directory.</li>
+        <li><b>GetSessionToken</b> — MFA-protected calls for an IAM user.</li>
+        <li>Sessions last 15 minutes to 12 hours; role chaining caps at 1 hour. <span class="k">ExternalId</span> in a trust policy prevents the confused-deputy problem with third parties.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="s4"><span>got it</span></label>
+      <p class="kick">Amazon Cognito</p>
+      <h3>User pools vs identity pools</h3>
+      <ul>
+        <li><b>User pool = authentication.</b> A managed user directory: sign-up, sign-in, hosted UI, MFA, password policies, groups, social and SAML federation. It returns <b>JWTs</b>.</li>
+        <li><b>Identity pool = authorization.</b> It swaps a verified token for <b>temporary AWS credentials</b> via STS, so the app can call S3, DynamoDB and so on directly.</li>
+        <li>Three tokens from a user pool: <b>ID token</b> (identity claims), <b>access token</b> (authorising API calls, and what an API Gateway Cognito authorizer expects), <b>refresh token</b> (up to 10 years, gets new tokens without re-login).</li>
+        <li><b>Lambda triggers</b> customise the flow: pre-sign-up, pre-authentication, post-confirmation, pre-token-generation (add custom claims), custom message, migrate user.</li>
+        <li>Identity pools support <b>unauthenticated (guest) roles</b> and <b>role mapping</b> — different IAM roles by user pool group or token claim.</li>
+        <li>Question shorthand: "let users sign in / register" ⇒ user pool. "let the signed-in app touch AWS resources directly" ⇒ identity pool. Very often the answer is both, in that order.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="s5"><span>got it</span></label>
+      <p class="kick">AWS KMS</p>
+      <h3>Keys &amp; envelope encryption</h3>
+      <ul>
+        <li>Key types: <b>customer managed</b> (you control the policy, rotation and deletion), <b>AWS managed</b> (<span class="k">aws/s3</span> style, rotated yearly, free), <b>AWS owned</b> (invisible to you).</li>
+        <li><b>Envelope encryption</b>: <span class="k">GenerateDataKey</span> returns a plaintext data key <em>and</em> an encrypted copy. Encrypt your data locally with the plaintext key, wipe it from memory, and store the encrypted key alongside the data. Decrypt later by sending the encrypted key back to KMS.</li>
+        <li>You need envelope encryption because the direct <span class="k">Encrypt</span> API is capped at <b>4 KB</b>. Anything larger ⇒ GenerateDataKey. That is the single most-tested KMS fact.</li>
+        <li>Access needs <em>both</em> the <b>key policy</b> and an IAM policy to allow the call. A key policy that omits your principal blocks you even as an administrator — and a locked-out key needs AWS Support.</li>
+        <li><b>Grants</b> give temporary, programmatic, revocable permission — often used by services acting on your behalf.</li>
+        <li>Every KMS call is logged to <b>CloudTrail</b>, which is how you audit who decrypted what.</li>
+      </ul>
+      <ul class="nums">
+        <li><span>Direct Encrypt payload</span><b>4 KB</b></li>
+        <li><span>Automatic rotation</span><b>every 365 days</b></li>
+        <li><span>Deletion waiting period</span><b>7 – 30 days</b></li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="s6"><span>got it</span></label>
+      <p class="kick">Secrets Manager · Parameter Store</p>
+      <h3>Where configuration lives</h3>
+      <ul>
+        <li><b>Secrets Manager</b> — built-in <b>automatic rotation</b> via a Lambda function, native integration with RDS, Redshift and DocumentDB, cross-region replication. Costs per secret per month.</li>
+        <li><b>SSM Parameter Store</b> — free standard tier, hierarchical paths (<span class="k">/app/prod/db/host</span>), version history, <span class="k">SecureString</span> encrypted with KMS. No native rotation.</li>
+        <li>The deciding question is almost always <b>rotation</b>: needs automatic rotation ⇒ Secrets Manager. Just needs cheap encrypted config ⇒ Parameter Store.</li>
+        <li>Parameter Store can read a Secrets Manager secret through the <span class="k">/aws/reference/secretsmanager/</span> prefix, giving one API for both.</li>
+        <li>Advanced parameters add size, count and <b>parameter policies</b> (expiry, no-change notification).</li>
+        <li>Fetch secrets at <b>init</b> and cache them; fetching on every invocation costs money and adds latency. The Lambda Parameters and Secrets extension caches them for you.</li>
+      </ul>
+      <ul class="nums">
+        <li><span>Standard parameter</span><b>4 KB, 10,000 free</b></li>
+        <li><span>Advanced parameter</span><b>8 KB, paid, 100,000</b></li>
+        <li><span>Secrets Manager secret</span><b>64 KB</b></li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="s7"><span>got it</span></label>
+      <p class="kick">Encryption in practice</p>
+      <h3>At rest &amp; in transit</h3>
+      <ul>
+        <li>S3 options: <b>SSE-S3</b> (AES-256, AWS-managed, default), <b>SSE-KMS</b> (auditable, controllable, subject to KMS request quotas), <b>SSE-C</b> (you send the key with every request, HTTPS mandatory, AWS stores nothing), <b>client-side</b> (encrypt before upload).</li>
+        <li><b>S3 Bucket Keys</b> cut SSE-KMS costs and throttling dramatically on high-volume buckets — the fix when a data-heavy job hits KMS <span class="k">ThrottlingException</span>.</li>
+        <li>Force encryption in transit with a bucket policy denying <span class="k">aws:SecureTransport = false</span>; force a particular encryption header with a Deny on <span class="k">s3:x-amz-server-side-encryption</span>.</li>
+        <li><b>ACM</b> issues free public certificates and auto-renews them. A certificate for CloudFront must live in <b>us-east-1</b>; for an ALB or API Gateway regional endpoint it lives in that region.</li>
+        <li>DynamoDB, EBS, RDS, SQS, SNS and CloudWatch Logs all support encryption at rest with KMS — usually a one-line answer.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="s8"><span>got it</span></label>
+      <p class="kick">Audit &amp; network protection</p>
+      <h3>Who did what, and who can reach it</h3>
+      <ul>
+        <li><b>CloudTrail</b> records API activity. <b>Management events</b> are on by default with 90 days of Event history; <b>data events</b> (S3 object-level, Lambda invokes) are high volume and must be enabled explicitly. Turn on <b>log file validation</b> to prove logs were not tampered with.</li>
+        <li>CloudTrail answers "who called this API"; CloudWatch Logs answers "what did my application print". Do not mix them up.</li>
+        <li><b>WAF</b> filters HTTP at ALB, CloudFront, API Gateway and AppSync — SQL injection, cross-site scripting, rate-based rules. <b>Shield</b> handles DDoS. <b>GuardDuty</b> detects threats from logs. <b>Macie</b> finds sensitive data in S3.</li>
+        <li><b>VPC endpoints</b> keep traffic off the internet: <b>gateway</b> endpoints for S3 and DynamoDB (free, route-table based), <b>interface</b> endpoints (PrivateLink, ENI, hourly cost) for everything else.</li>
+        <li>Security groups are stateful and allow-only; NACLs are stateless and support Deny. A Lambda in a VPC needs a NAT gateway or VPC endpoint to reach AWS public APIs.</li>
+        <li>Prefer <b>IMDSv2</b> on EC2 — the session-token requirement blocks SSRF-style credential theft.</li>
+      </ul>
+    </article>
+
+  </div>
+
+  <div class="trapgrid">
+    <div class="trap">
+      <h4>⚠ Exam trap · Explicit Deny always wins</h4>
+      <p>If a question stacks an SCP, a permissions boundary, a bucket policy and an IAM policy, look for <b>any single Deny</b> and stop reading. It overrides every Allow — including an administrator's. Boundaries and SCPs never <em>grant</em> anything.</p>
+    </div>
+    <div class="trap">
+      <h4>⚠ Exam trap · 4 KB and KMS</h4>
+      <p>Encrypting a file larger than <b>4 KB</b> cannot be done with a direct <span class="k">Encrypt</span> call. The correct answer is <span class="k">GenerateDataKey</span> plus local encryption — envelope encryption. Answers that suggest splitting the file into 4 KB chunks are distractors.</p>
+    </div>
+    <div class="trap">
+      <h4>⚠ Exam trap · Which Cognito token?</h4>
+      <p>An API Gateway <b>Cognito user pool authorizer</b> expects the <b>ID token or access token</b> in the <span class="k">Authorization</span> header — not AWS credentials. If the scenario needs the app to call S3 or DynamoDB <em>directly</em>, you need an <b>identity pool</b> to exchange that token for STS credentials.</p>
+    </div>
+    <div class="trap">
+      <h4>⚠ Exam trap · Rotation decides the store</h4>
+      <p>Parameter Store <b>SecureString</b> and Secrets Manager both encrypt with KMS, so encryption is never the differentiator. Look for the words <b>rotate</b>, <b>rotation</b> or <b>RDS credentials</b> — those mean Secrets Manager. "Lowest cost" for plain config means Parameter Store.</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ================= DOMAIN 3 ================= -->
+<section class="domain" id="d3">
+  <div class="dhead"><div class="wrap">
+    <div class="dnum">03</div>
+    <div class="dtitle">
+      <h2>Deployment</h2>
+      <p>Infrastructure as code plus the CI/CD toolchain. The reliable points here are the <b>Elastic Beanstalk deployment policies</b>, the <b>appspec/buildspec file structures</b>, and CloudFormation intrinsic functions — all memorisable, all worth learning properly.</p>
+    </div>
+    <div class="dpct">24% OF SCORE</div>
+  </div></div>
+
+  <div class="wrap">
+  <div class="grid">
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="p1"><span>got it</span></label>
+      <p class="kick">AWS CloudFormation</p>
+      <h3>Template anatomy</h3>
+      <ul>
+        <li>Sections: <span class="k">AWSTemplateFormatVersion</span>, <span class="k">Description</span>, <span class="k">Metadata</span>, <span class="k">Parameters</span>, <span class="k">Mappings</span>, <span class="k">Conditions</span>, <span class="k">Transform</span>, <span class="k">Resources</span>, <span class="k">Outputs</span>. <b>Only Resources is required.</b></li>
+        <li><b>Parameters</b> take input at deploy time — use <span class="k">AllowedValues</span>, <span class="k">NoEcho</span> for secrets, and SSM parameter types to pull live values. <b>Mappings</b> are static lookups, typically region → AMI.</li>
+        <li><b>Conditions</b> create resources only in some environments, using <span class="k">Fn::If</span>, <span class="k">Fn::Equals</span>, <span class="k">Fn::Not</span>.</li>
+        <li><b>Outputs</b> expose values; add <span class="k">Export</span> to make them importable by another stack with <span class="k">Fn::ImportValue</span>. An exported value cannot be deleted or changed while another stack imports it.</li>
+        <li><b>Nested stacks</b> reuse components; <b>cross-stack exports</b> share values between separately owned stacks; <b>StackSets</b> deploy across accounts and regions.</li>
+        <li><b>Change sets</b> preview what an update will do — especially whether a resource will be <em>replaced</em>. <b>Drift detection</b> finds manual console edits.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="p2"><span>got it</span></label>
+      <p class="kick">AWS CloudFormation</p>
+      <h3>Functions &amp; lifecycle control</h3>
+      <ul>
+        <li><span class="k">!Ref</span> returns the physical ID (or the value, for a parameter). <span class="k">!GetAtt Resource.Attribute</span> returns something specific like an ARN or DNS name.</li>
+        <li><span class="k">!Sub</span> for string interpolation, <span class="k">!Join</span>, <span class="k">!Select</span>, <span class="k">!Split</span>, <span class="k">!FindInMap</span>, <span class="k">!Base64</span> (user data), <span class="k">!GetAZs</span>, <span class="k">!ImportValue</span>.</li>
+        <li>Pseudo parameters you get for free: <span class="k">AWS::Region</span>, <span class="k">AWS::AccountId</span>, <span class="k">AWS::StackName</span>, <span class="k">AWS::StackId</span>, <span class="k">AWS::NoValue</span> (removes a property), <span class="k">AWS::Partition</span>.</li>
+        <li><b>DeletionPolicy</b>: <span class="k">Retain</span>, <span class="k">Delete</span>, <span class="k">Snapshot</span> — the way to keep a database when the stack is torn down. <b>UpdateReplacePolicy</b> does the same when an update forces a replacement.</li>
+        <li><b>DependsOn</b> forces ordering CloudFormation cannot infer. <b>CreationPolicy</b> + <span class="k">cfn-signal</span> makes the stack wait for an instance to report that its software actually started.</li>
+        <li><b>Custom resources</b> (backed by Lambda or SNS) run your own logic during a stack operation — for example, emptying an S3 bucket before deletion.</li>
+        <li>A failed create rolls back and deletes by default; a failed update rolls back to the previous state. <span class="k">UPDATE_ROLLBACK_FAILED</span> needs <span class="k">ContinueUpdateRollback</span>, optionally skipping the stuck resource.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="p3"><span>got it</span></label>
+      <p class="kick">AWS SAM &amp; CDK</p>
+      <h3>Two shortcuts to CloudFormation</h3>
+      <ul>
+        <li><b>SAM</b> is CloudFormation with a serverless shorthand. The giveaway line is <span class="k">Transform: AWS::Serverless-2016-10-31</span> — without it, the template is invalid.</li>
+        <li>SAM resource types: <span class="k">AWS::Serverless::Function</span>, <span class="k">::Api</span>, <span class="k">::HttpApi</span>, <span class="k">::SimpleTable</span>, <span class="k">::StateMachine</span>, <span class="k">::LayerVersion</span>.</li>
+        <li>SAM CLI: <span class="k">sam init</span> → <span class="k">sam build</span> → <span class="k">sam deploy --guided</span>. Test locally with <span class="k">sam local invoke</span>, <span class="k">sam local start-api</span> and <span class="k">sam local generate-event</span> (Docker required).</li>
+        <li>Safe Lambda releases come from <span class="k">AutoPublishAlias</span> plus a <span class="k">DeploymentPreference</span> such as <span class="k">Canary10Percent5Minutes</span> or <span class="k">Linear10PercentEvery1Minute</span> — SAM wires up CodeDeploy and CloudWatch alarm rollback for you.</li>
+        <li><b>CDK</b> writes infrastructure in TypeScript, Python, Java, Go or C# and <b>synthesises a CloudFormation template</b>. Constructs come in three levels: L1 (<span class="k">Cfn*</span>, raw), L2 (sensible defaults), L3 (patterns).</li>
+        <li>CDK commands: <span class="k">cdk bootstrap</span> (once per account/region), <span class="k">cdk synth</span>, <span class="k">cdk diff</span>, <span class="k">cdk deploy</span>. CDK and SAM interoperate — you can <span class="k">sam local</span> against a synthesised template.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="p4"><span>got it</span></label>
+      <p class="kick">AWS Elastic Beanstalk</p>
+      <h3>Deployment policies — memorise this table</h3>
+      <ul>
+        <li><b>All at once</b> — fastest, <em>has downtime</em>, no extra cost. Only for dev.</li>
+        <li><b>Rolling</b> — updates in batches; reduced capacity during the update; no extra instances.</li>
+        <li><b>Rolling with additional batch</b> — spins up an extra batch first, so <b>full capacity is maintained</b>; small extra cost. Good for production.</li>
+        <li><b>Immutable</b> — launches a complete new set of instances in a new ASG, then swaps. <b>Safest rollback</b> (just terminate the new ASG), highest cost, longest deploy.</li>
+        <li><b>Traffic splitting</b> — a true canary: a share of live traffic goes to the new instances while CloudWatch watches health, then it shifts fully or rolls back.</li>
+        <li><b>Blue/green</b> is not a policy — you clone the environment, deploy to the clone, and <b>swap the CNAME</b>. This is the answer whenever the question mentions zero downtime <em>plus</em> instant rollback across versions.</li>
+        <li>Environment tiers: <b>web server</b> (serves HTTP) and <b>worker</b> (pulls from an SQS queue; periodic tasks defined in <span class="k">cron.yaml</span>).</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="p5"><span>got it</span></label>
+      <p class="kick">AWS Elastic Beanstalk</p>
+      <h3>Configuration &amp; state</h3>
+      <ul>
+        <li><span class="k">.ebextensions/</span> holds <span class="k">.config</span> files (YAML or JSON) at the <em>root</em> of your source bundle. Keys: <span class="k">option_settings</span>, <span class="k">packages</span>, <span class="k">files</span>, <span class="k">commands</span> (before app deploy), <span class="k">container_commands</span> (after, before the new version goes live), <span class="k">Resources</span> for raw CloudFormation.</li>
+        <li>Use <span class="k">container_commands</span> with <span class="k">leader_only: true</span> for one-time jobs such as database migrations.</li>
+        <li>An RDS instance created <em>inside</em> the environment is deleted with it. For production, create the database <b>separately</b> and pass the endpoint in as an environment property.</li>
+        <li><b>Saved configurations</b> and <b>environment cloning</b> replicate settings to a new environment.</li>
+        <li>Docker: <span class="k">Dockerfile</span> for single container, <span class="k">Dockerrun.aws.json</span> (v1 single / v3 Compose) to point at pre-built images in ECR.</li>
+        <li>Beanstalk provisions everything through CloudFormation and gives you full access to the resources underneath — it is not a black box.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="p6"><span>got it</span></label>
+      <p class="kick">AWS CodeBuild</p>
+      <h3>buildspec.yml</h3>
+      <ul>
+        <li>Lives at the <b>root of the source</b> and is named <span class="k">buildspec.yml</span> unless you override it.</li>
+        <li>Phases in order: <b>install</b> (runtime versions, dependencies) → <b>pre_build</b> (login to ECR, tests setup) → <b>build</b> (compile, test) → <b>post_build</b> (package, push image).</li>
+        <li><span class="k">artifacts</span> declares what to hand to the next pipeline stage; <span class="k">cache</span> (S3 or local) speeds up dependency downloads; <span class="k">reports</span> collects test results.</li>
+        <li><span class="k">env</span> supports plain <span class="k">variables</span>, <span class="k">parameter-store</span> and <span class="k">secrets-manager</span> — that is how credentials get in without being hard-coded.</li>
+        <li>Builds run in Docker containers; use a VPC configuration to reach private resources such as an RDS instance. Logs go to CloudWatch Logs and optionally S3.</li>
+        <li>Reproduce failures locally with the <b>CodeBuild local agent</b> instead of pushing commits to debug.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="p7"><span>got it</span></label>
+      <p class="kick">AWS CodeDeploy</p>
+      <h3>appspec.yml and its hooks</h3>
+      <ul>
+        <li><b>EC2 / on-premises</b>: <span class="k">appspec.yml</span> (YAML) with a <span class="k">files</span> section and lifecycle hooks — <span class="k">ApplicationStop</span> → <span class="k">BeforeInstall</span> → <span class="k">AfterInstall</span> → <span class="k">ApplicationStart</span> → <span class="k">ValidateService</span>. Requires the <b>CodeDeploy agent</b> on the instance.</li>
+        <li><b>Lambda</b>: <span class="k">appspec.yml</span> or <span class="k">.json</span> with just two hooks — <span class="k">BeforeAllowTraffic</span> and <span class="k">AfterAllowTraffic</span> — used for pre-flight and smoke tests.</li>
+        <li><b>ECS</b>: <span class="k">BeforeInstall</span> → <span class="k">AfterInstall</span> → <span class="k">AfterAllowTestTraffic</span> → <span class="k">BeforeAllowTraffic</span> → <span class="k">AfterAllowTraffic</span>.</li>
+        <li>Deployment configurations: <span class="k">AllAtOnce</span>, <span class="k">HalfAtATime</span>, <span class="k">OneAtATime</span>, <span class="k">Canary10Percent5Minutes</span>, <span class="k">Linear10PercentEvery1Minute</span>, or a custom one.</li>
+        <li><b>In-place</b> updates existing instances (EC2 only). <b>Blue/green</b> provisions replacements and shifts the load balancer — required for Lambda and ECS.</li>
+        <li>Automatic rollback triggers on deployment failure or on a <b>CloudWatch alarm</b>. Rollback is a fresh deployment of the last good revision, not an undo.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="p8"><span>got it</span></label>
+      <p class="kick">CodePipeline &amp; friends</p>
+      <h3>Wiring the pipeline together</h3>
+      <ul>
+        <li>A pipeline is <b>stages</b> containing <b>actions</b> (source, build, test, deploy, approval, invoke). Actions in a stage run in parallel unless you set <span class="k">runOrder</span>.</li>
+        <li>Artifacts move between stages through an <b>S3 artifact bucket</b>; each stage reads the input artifact and writes an output artifact. Missing artifact declarations are a common broken-pipeline scenario.</li>
+        <li>Source changes are detected by <b>EventBridge</b> (fast) rather than polling. A <b>manual approval</b> action pauses the pipeline and can notify via SNS.</li>
+        <li>Pipeline failures: check the failed action's <b>details link</b> first; permission errors mean the <b>CodePipeline service role</b> lacks a policy.</li>
+        <li><b>CodeArtifact</b> hosts private npm, pip, Maven and NuGet packages. <b>CodeGuru</b> reviews code and profiles running applications for performance hotspots.</li>
+        <li><b>CodePipeline → CodeBuild → CodeDeploy</b> is the canonical trio: build once, deploy the same artifact to each environment.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="p9"><span>got it</span></label>
+      <p class="kick">Containers</p>
+      <h3>ECR, ECS &amp; Fargate</h3>
+      <ul>
+        <li><b>ECR</b> is the private registry. Authenticate with <span class="k">aws ecr get-login-password | docker login --username AWS --password-stdin ...</span>, then tag and push.</li>
+        <li>ECR supports <b>image scanning</b> for vulnerabilities and <b>lifecycle policies</b> to expire old images automatically.</li>
+        <li>A <b>task definition</b> is the blueprint: image, CPU/memory, port mappings, environment, logging, and two roles — the <b>task execution role</b> (pulls images, writes logs) and the <b>task role</b> (what your code may call).</li>
+        <li><b>EC2 launch type</b> = you manage the instances. <b>Fargate</b> = serverless containers, no instances to patch. Fargate is the low-operational-overhead answer.</li>
+        <li>Pass secrets into containers with the task definition's <span class="k">secrets</span> block referencing Secrets Manager or Parameter Store — not with plaintext environment variables.</li>
+        <li>ECS deployment types: <b>rolling update</b> (controlled by minimum healthy percent and maximum percent) or <b>blue/green via CodeDeploy</b>.</li>
+      </ul>
+    </article>
+
+  </div>
+
+  <div class="trapgrid">
+    <div class="trap">
+      <h4>⚠ Exam trap · "Zero downtime and instant rollback"</h4>
+      <p>Those exact words point at <b>Immutable</b> or <b>Blue/Green</b>, never Rolling. Rolling runs at reduced capacity and rolls back by redeploying — slow. If cost is also called out as a constraint, <b>Rolling with additional batch</b> is the compromise answer.</p>
+    </div>
+    <div class="trap">
+      <h4>⚠ Exam trap · Two files, two names</h4>
+      <p><span class="k">buildspec.yml</span> belongs to <b>CodeBuild</b>; <span class="k">appspec.yml</span> belongs to <b>CodeDeploy</b>. Both must sit at the <b>root</b> of the source bundle. A deployment that "does nothing" is often a file in the wrong place or with the wrong name.</p>
+    </div>
+    <div class="trap">
+      <h4>⚠ Exam trap · Ref vs GetAtt</h4>
+      <p><span class="k">!Ref</span> on an EC2 instance gives the <b>instance ID</b>; you need <span class="k">!GetAtt Instance.PublicDnsName</span> for the address. When an answer needs an <b>ARN</b>, it is nearly always <span class="k">!GetAtt</span> — the exception being resources whose Ref <em>is</em> the ARN, such as SNS topics.</p>
+    </div>
+    <div class="trap">
+      <h4>⚠ Exam trap · Beanstalk deletes your database</h4>
+      <p>An RDS instance provisioned <em>inside</em> a Beanstalk environment shares its lifecycle and <b>is destroyed when the environment is terminated</b>. The production answer is always to create the database outside the environment and inject the endpoint as an environment property.</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ================= DOMAIN 4 ================= -->
+<section class="domain" id="d4">
+  <div class="dhead"><div class="wrap">
+    <div class="dnum">04</div>
+    <div class="dtitle">
+      <h2>Troubleshooting &amp; Optimization</h2>
+      <p>The smallest band but the easiest to bank. Questions read like incident reports: here is a symptom, here is a log line, what is the cause or the fix. Know CloudWatch, X-Ray, and the error codes, and these become free points.</p>
+    </div>
+    <div class="dpct">18% OF SCORE</div>
+  </div></div>
+
+  <div class="wrap">
+  <div class="grid">
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="t1"><span>got it</span></label>
+      <p class="kick">Amazon CloudWatch</p>
+      <h3>Metrics &amp; alarms</h3>
+      <ul>
+        <li>A metric belongs to a <b>namespace</b> (<span class="k">AWS/Lambda</span>) and is sliced by <b>dimensions</b> (FunctionName). Custom metrics go up with <span class="k">PutMetricData</span>.</li>
+        <li><b>Basic monitoring</b> is 5-minute granularity and free; <b>detailed monitoring</b> is 1-minute and paid. <b>High-resolution</b> custom metrics go down to 1 second.</li>
+        <li>Memory and disk usage on EC2 are <b>not</b> collected by default — you must install the <b>CloudWatch agent</b>. This is a guaranteed question.</li>
+        <li>Alarm states: <span class="k">OK</span>, <span class="k">ALARM</span>, <span class="k">INSUFFICIENT_DATA</span>. Alarms can notify SNS, trigger Auto Scaling, stop or reboot an instance, or roll back a deployment.</li>
+        <li>Use <b>composite alarms</b> to combine conditions and cut noise, and <b>anomaly detection</b> when a static threshold does not fit the traffic shape.</li>
+        <li><b>Embedded Metric Format</b> lets a Lambda emit structured logs that CloudWatch turns into metrics — cheaper and faster than a synchronous <span class="k">PutMetricData</span> call in the request path.</li>
+      </ul>
+      <ul class="nums">
+        <li><span>Lambda metrics to know</span><b>Throttles, Errors, Duration</b></li>
+        <li><span>Also</span><b>ConcurrentExecutions, IteratorAge</b></li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="t2"><span>got it</span></label>
+      <p class="kick">CloudWatch Logs</p>
+      <h3>Getting at the evidence</h3>
+      <ul>
+        <li>Structure is <b>log group</b> → <b>log stream</b> → events. Lambda creates them automatically <em>if the execution role allows it</em> — missing logs usually means a missing <span class="k">logs:CreateLogStream</span>/<span class="k">logs:PutLogEvents</span> permission.</li>
+        <li>Retention defaults to <b>Never expire</b>. Setting a retention period is the standard cost-reduction answer for log spend.</li>
+        <li><b>Metric filters</b> turn a log pattern (say, the word ERROR) into a CloudWatch metric you can alarm on. They only apply to events <em>after</em> the filter is created.</li>
+        <li><b>Subscription filters</b> stream logs in real time to Lambda, Kinesis Data Streams, Firehose or OpenSearch for centralised analysis.</li>
+        <li><b>Logs Insights</b> queries with <span class="k">fields</span>, <span class="k">filter</span>, <span class="k">stats</span>, <span class="k">sort</span>, <span class="k">limit</span> and <span class="k">parse</span> — the fastest way to answer "how many 500s in the last hour, grouped by path".</li>
+        <li><b>Synthetics canaries</b> catch outages before users do; <b>RUM</b> reports what real browsers experienced; <b>Container Insights</b> and <b>Lambda Insights</b> add per-workload dashboards.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="t3"><span>got it</span></label>
+      <p class="kick">AWS X-Ray</p>
+      <h3>Tracing distributed calls</h3>
+      <ul>
+        <li>A <b>trace</b> follows one request across services; each service contributes a <b>segment</b>, and work inside it becomes <b>subsegments</b>. The <b>service map</b> draws the result.</li>
+        <li><b>Annotations</b> are indexed key-value pairs you can <em>filter and search</em> on. <b>Metadata</b> is stored with the trace but not indexed. That distinction is the most-asked X-Ray fact.</li>
+        <li><b>Sampling rules</b> control cost: a reservoir (fixed number per second) plus a percentage of the rest. Increase sampling to catch a rare error.</li>
+        <li>On <b>Lambda</b>: enable Active Tracing and attach <span class="k">AWSXRayDaemonWriteAccess</span>. On <b>EC2, ECS or Beanstalk</b>: run the <b>X-Ray daemon</b>, which listens on <b>UDP port 2000</b>. On <b>API Gateway</b>: enable tracing on the stage.</li>
+        <li>Context flows in the <span class="k">X-Amzn-Trace-Id</span> header — that is what stitches segments into one trace.</li>
+        <li>X-Ray is the right answer for "which component is causing the latency" across a microservice chain; CloudWatch alone tells you a service is slow but not why.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="t4"><span>got it</span></label>
+      <p class="kick">Root cause analysis</p>
+      <h3>Reading the symptom</h3>
+      <ul>
+        <li><b>4xx = the caller's fault, 5xx = the service's fault.</b> That single rule resolves a surprising number of questions.</li>
+        <li><b>403</b> from API Gateway: missing or invalid API key, a failed authorizer, or WAF blocking. <b>429</b>: throttling or a usage-plan limit.</li>
+        <li><b>502</b> from API Gateway: the Lambda returned a malformed proxy response. <b>504</b>: the integration exceeded the 29-second limit.</li>
+        <li><b>Task timed out after N seconds</b> in Lambda: increase the timeout, or find the downstream call that is hanging — often a VPC-attached function with no route to the internet or a missing VPC endpoint.</li>
+        <li><b>Runtime.ImportModuleError</b>: wrong handler path, or dependencies not bundled in the deployment package or a layer.</li>
+        <li>Rising Kinesis or DynamoDB Streams <b>IteratorAge</b> means the consumer is falling behind — add shards, raise concurrency, or shorten the function's duration.</li>
+        <li>Enable CloudTrail to answer "who changed this"; check the resource's own metrics for "when did it start".</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="t5"><span>got it</span></label>
+      <p class="kick">Optimization</p>
+      <h3>Making Lambda faster and cheaper</h3>
+      <ul>
+        <li>Tune <b>memory</b> first. Because CPU scales with it, raising memory often cuts duration enough to reduce total cost. <b>Lambda Power Tuning</b> finds the sweet spot empirically.</li>
+        <li>Initialise SDK clients, database connections and config <b>outside the handler</b> so they survive between warm invocations.</li>
+        <li>Set <span class="k">AWS_NODEJS_CONNECTION_REUSE_ENABLED=1</span> to keep TCP connections alive between invocations (default in newer SDK versions).</li>
+        <li><b>Provisioned concurrency</b> for predictable latency; <b>SnapStart</b> for JVM-style slow initialisation; <b>reserved concurrency</b> to protect a downstream database.</li>
+        <li>Trim the deployment package — fewer files means a faster cold start. Move shared dependencies into a layer.</li>
+        <li>Batch where you can: <span class="k">BatchWriteItem</span>, SQS batch receive, EventBridge batching. Fewer, larger calls beat many small ones.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <label class="chk"><input type="checkbox" data-id="t6"><span>got it</span></label>
+      <p class="kick">Optimization</p>
+      <h3>Cutting latency and spend elsewhere</h3>
+      <ul>
+        <li>Caching layers in order of cheapness: <b>CloudFront</b> at the edge → <b>API Gateway cache</b> → <b>DAX</b> or <b>ElastiCache</b> in front of the database. Each one removes load from everything behind it.</li>
+        <li>DynamoDB: replace scans with queries, add a <b>sparse GSI</b> for a narrow access pattern, project only the attributes you need, and switch to on-demand if traffic is unpredictable.</li>
+        <li>S3: lifecycle rules to Infrequent Access or Glacier, S3 Select to avoid downloading whole objects, Transfer Acceleration for long-distance uploads.</li>
+        <li>Move heavy work off the request path into SQS plus a worker, so the user gets a fast response and the queue absorbs the spike.</li>
+        <li>Use <b>Cost Explorer</b>, resource tags and <b>budgets with alarms</b> to attribute and cap spend.</li>
+        <li>Compress payloads, use HTTP APIs instead of REST APIs where the extra features are not needed, and delete unused provisioned concurrency.</li>
+      </ul>
+    </article>
+
+  </div>
+
+  <div class="trapgrid">
+    <div class="trap">
+      <h4>⚠ Exam trap · Annotations vs metadata</h4>
+      <p>If a question asks how to <b>search or filter</b> traces by a business value such as customer ID, the answer is an <b>annotation</b>. Metadata is attached to the trace but is <b>not indexed</b> and cannot be filtered on.</p>
+    </div>
+    <div class="trap">
+      <h4>⚠ Exam trap · Memory and disk on EC2</h4>
+      <p>CloudWatch does not see inside the instance. <b>Memory utilisation and disk space are custom metrics</b> that require the <b>CloudWatch agent</b>. Any answer claiming they are available by default is wrong.</p>
+    </div>
+    <div class="trap">
+      <h4>⚠ Exam trap · Throttled ≠ Errored</h4>
+      <p>In CloudWatch, Lambda <b>Throttles</b> and <b>Errors</b> are separate metrics. A function returning 429 with zero Errors is being throttled — raise concurrency or reserved concurrency, do not go looking for bugs in the code.</p>
+    </div>
+    <div class="trap">
+      <h4>⚠ Exam trap · More memory can cost less</h4>
+      <p>The intuitive answer — reduce memory to save money — is usually the distractor. Since CPU scales with memory, <b>increasing</b> memory can shorten duration enough that the total GB-second bill drops. Reach for Lambda Power Tuning.</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ================= NUMBERS ================= -->
+<section class="sec" id="numbers">
+  <div class="wrap">
+    <p class="eyebrow">Reference 01</p>
+    <h2>Numbers you have to know cold</h2>
+    <p class="lede">If you memorise one page the night before, make it this one. Every row has shown up as a distractor.</p>
+    <div class="rule"></div>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Service</th><th>Limit or default</th><th>Value</th><th>Why it matters</th></tr></thead>
+        <tbody>
+          <tr><td>Lambda</td><td>Maximum timeout</td><td class="mono">900 s / 15 min</td><td>Longer work needs Step Functions, ECS or Batch</td></tr>
+          <tr><td>Lambda</td><td>Memory range</td><td class="mono">128 MB – 10,240 MB</td><td>CPU scales with it</td></tr>
+          <tr><td>Lambda</td><td>Deployment package</td><td class="mono">50 MB zip / 250 MB unzipped</td><td>Larger ⇒ container image (10 GB)</td></tr>
+          <tr><td>Lambda</td><td>/tmp storage</td><td class="mono">512 MB – 10,240 MB</td><td>Configurable ephemeral disk</td></tr>
+          <tr><td>Lambda</td><td>Env vars total</td><td class="mono">4 KB</td><td>Bigger config ⇒ Parameter Store / AppConfig</td></tr>
+          <tr><td>Lambda</td><td>Default concurrency</td><td class="mono">1,000</td><td>Soft limit, raise via support</td></tr>
+          <tr><td>Lambda</td><td>Sync / async payload</td><td class="mono">6 MB / 256 KB</td><td>Larger ⇒ pass an S3 pointer</td></tr>
+          <tr><td>API Gateway</td><td>Integration timeout</td><td class="mono">29 s</td><td>Exceeded ⇒ 504</td></tr>
+          <tr><td>API Gateway</td><td>Throttle default</td><td class="mono">10,000 rps / 5,000 burst</td><td>Per account, per region</td></tr>
+          <tr><td>API Gateway</td><td>Cache TTL</td><td class="mono">300 s default, 3600 s max</td><td>0 disables caching</td></tr>
+          <tr><td>DynamoDB</td><td>Max item size</td><td class="mono">400 KB</td><td>Larger ⇒ store in S3, keep pointer</td></tr>
+          <tr><td>DynamoDB</td><td>Query / Scan page</td><td class="mono">1 MB</td><td>Then paginate with LastEvaluatedKey</td></tr>
+          <tr><td>DynamoDB</td><td>Batch write / read</td><td class="mono">25 items / 100 items</td><td>Both capped at 16 MB</td></tr>
+          <tr><td>DynamoDB</td><td>Transaction</td><td class="mono">100 items / 4 MB</td><td>Costs 2× capacity</td></tr>
+          <tr><td>DynamoDB</td><td>Stream retention</td><td class="mono">24 hours</td><td>Not a long-term log</td></tr>
+          <tr><td>DynamoDB</td><td>LSI item collection</td><td class="mono">10 GB per partition key</td><td>GSI has no such limit</td></tr>
+          <tr><td>SQS</td><td>Message size</td><td class="mono">256 KB</td><td>Extended client for larger</td></tr>
+          <tr><td>SQS</td><td>Retention</td><td class="mono">4 days default, 14 max</td><td>Minimum 60 seconds</td></tr>
+          <tr><td>SQS</td><td>Visibility timeout</td><td class="mono">30 s default, 12 h max</td><td>Set to ≥ 6× Lambda timeout</td></tr>
+          <tr><td>SQS</td><td>Long polling</td><td class="mono">up to 20 s</td><td>Reduces empty receives and cost</td></tr>
+          <tr><td>SQS FIFO</td><td>Throughput</td><td class="mono">300 tps, 3,000 batched</td><td>High throughput mode lifts this</td></tr>
+          <tr><td>Kinesis</td><td>Shard write / read</td><td class="mono">1 MB/s in, 2 MB/s out</td><td>Enhanced fan-out: 2 MB/s each</td></tr>
+          <tr><td>Kinesis</td><td>Retention</td><td class="mono">24 h default, 365 d max</td><td>Replayable, unlike SQS</td></tr>
+          <tr><td>KMS</td><td>Direct Encrypt payload</td><td class="mono">4 KB</td><td>Larger ⇒ envelope encryption</td></tr>
+          <tr><td>KMS</td><td>Key deletion window</td><td class="mono">7 – 30 days</td><td>Cannot be shortened below 7</td></tr>
+          <tr><td>KMS</td><td>Automatic rotation</td><td class="mono">365 days</td><td>Customer-managed keys only</td></tr>
+          <tr><td>STS</td><td>Session duration</td><td class="mono">15 min – 12 h</td><td>Role chaining caps at 1 h</td></tr>
+          <tr><td>S3</td><td>Object size</td><td class="mono">5 TB max, 5 GB per PUT</td><td>Multipart required above 5 GB</td></tr>
+          <tr><td>S3</td><td>Multipart part size</td><td class="mono">5 MB min (except last)</td><td>Up to 10,000 parts</td></tr>
+          <tr><td>Parameter Store</td><td>Standard / advanced</td><td class="mono">4 KB / 8 KB</td><td>10,000 free standard parameters</td></tr>
+          <tr><td>Step Functions</td><td>Standard / Express</td><td class="mono">1 year / 5 minutes</td><td>Exactly-once vs at-least-once</td></tr>
+          <tr><td>CloudFormation</td><td>Template size</td><td class="mono">51,200 B inline, 1 MB via S3</td><td>Larger ⇒ nested stacks</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICE PICKER ================= -->
+<section class="sec" id="picker">
+  <div class="wrap">
+    <p class="eyebrow">Reference 02</p>
+    <h2>Pick the right service</h2>
+    <p class="lede">Most scenario questions are a disguised version of one of these choices. Learn the deciding word in the middle column.</p>
+    <div class="rule"></div>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>The choice</th><th>Deciding signal in the question</th><th>Answer</th><th>Domain</th></tr></thead>
+        <tbody>
+          <tr><td>SQS vs SNS vs EventBridge</td><td>Durable work queue, one consumer per message</td><td>SQS</td><td><span class="tag t1">1</span></td></tr>
+          <tr><td></td><td>Broadcast the same message to many subscribers</td><td>SNS (fan-out to SQS)</td><td><span class="tag t1">1</span></td></tr>
+          <tr><td></td><td>Route on event content, SaaS sources, replay</td><td>EventBridge</td><td><span class="tag t1">1</span></td></tr>
+          <tr><td>SQS vs Kinesis</td><td>Ordered, replayable, many independent readers</td><td>Kinesis Data Streams</td><td><span class="tag t1">1</span></td></tr>
+          <tr><td>Kinesis vs Firehose</td><td>Just land it in S3/OpenSearch, no code</td><td>Data Firehose</td><td><span class="tag t1">1</span></td></tr>
+          <tr><td>Lambda vs ECS/Fargate</td><td>Runs longer than 15 minutes, or needs a persistent process</td><td>ECS on Fargate</td><td><span class="tag t1">1</span></td></tr>
+          <tr><td>Chained Lambdas vs Step Functions</td><td>Multi-step workflow, retries, branching, human approval</td><td>Step Functions</td><td><span class="tag t1">1</span></td></tr>
+          <tr><td>DAX vs ElastiCache</td><td>Caching DynamoDB with no code change</td><td>DAX</td><td><span class="tag t1">1</span></td></tr>
+          <tr><td></td><td>Session store, leaderboard, aggregate or non-DynamoDB data</td><td>ElastiCache for Redis</td><td><span class="tag t1">1</span></td></tr>
+          <tr><td>Redis vs Memcached</td><td>Needs failover, persistence, sorted sets, pub/sub</td><td>Redis</td><td><span class="tag t1">1</span></td></tr>
+          <tr><td>LSI vs GSI</td><td>New access pattern on an existing table</td><td>GSI</td><td><span class="tag t1">1</span></td></tr>
+          <tr><td></td><td>Strongly consistent alternate sort key, decided up front</td><td>LSI</td><td><span class="tag t1">1</span></td></tr>
+          <tr><td>REST API vs HTTP API</td><td>API keys, usage plans, caching, request validation</td><td>REST API</td><td><span class="tag t1">1</span></td></tr>
+          <tr><td></td><td>Lowest cost and latency, simple JWT auth</td><td>HTTP API</td><td><span class="tag t1">1</span></td></tr>
+          <tr><td>User pool vs identity pool</td><td>Sign-up, sign-in, hosted UI, MFA</td><td>Cognito user pool</td><td><span class="tag t2">2</span></td></tr>
+          <tr><td></td><td>App calls S3 or DynamoDB directly with temporary credentials</td><td>Cognito identity pool</td><td><span class="tag t2">2</span></td></tr>
+          <tr><td>Secrets Manager vs Parameter Store</td><td>Automatic rotation, RDS credentials</td><td>Secrets Manager</td><td><span class="tag t2">2</span></td></tr>
+          <tr><td></td><td>Cheap encrypted config, hierarchy, no rotation needed</td><td>Parameter Store SecureString</td><td><span class="tag t2">2</span></td></tr>
+          <tr><td>Encrypt vs GenerateDataKey</td><td>Payload larger than 4 KB</td><td>GenerateDataKey (envelope)</td><td><span class="tag t2">2</span></td></tr>
+          <tr><td>Authorizer type</td><td>Custom logic, third-party token, bearer header</td><td>Lambda authorizer</td><td><span class="tag t2">2</span></td></tr>
+          <tr><td></td><td>Callers are AWS principals with SigV4</td><td>IAM authorization</td><td><span class="tag t2">2</span></td></tr>
+          <tr><td>CloudTrail vs CloudWatch Logs</td><td>Who called which API</td><td>CloudTrail</td><td><span class="tag t2">2</span></td></tr>
+          <tr><td>Beanstalk policy</td><td>Zero downtime, safest rollback, cost no object</td><td>Immutable</td><td><span class="tag t3">3</span></td></tr>
+          <tr><td></td><td>Full capacity kept, modest extra cost</td><td>Rolling with additional batch</td><td><span class="tag t3">3</span></td></tr>
+          <tr><td></td><td>Shift a percentage of live traffic and watch health</td><td>Traffic splitting (canary)</td><td><span class="tag t3">3</span></td></tr>
+          <tr><td></td><td>Instant switch and instant rollback between versions</td><td>Blue/green with CNAME swap</td><td><span class="tag t3">3</span></td></tr>
+          <tr><td>SAM vs CDK</td><td>Serverless app, YAML, local testing</td><td>SAM</td><td><span class="tag t3">3</span></td></tr>
+          <tr><td></td><td>Infrastructure in a real programming language, reusable constructs</td><td>CDK</td><td><span class="tag t3">3</span></td></tr>
+          <tr><td>Keep a resource on stack delete</td><td>Database must survive teardown</td><td>DeletionPolicy: Retain</td><td><span class="tag t3">3</span></td></tr>
+          <tr><td>X-Ray vs CloudWatch</td><td>Which service in the chain is slow</td><td>X-Ray service map</td><td><span class="tag t4">4</span></td></tr>
+          <tr><td>Filter traces by a value</td><td>Search by customer or order ID</td><td>X-Ray annotation</td><td><span class="tag t4">4</span></td></tr>
+          <tr><td>Alarm on a log pattern</td><td>Count occurrences of ERROR in logs</td><td>CloudWatch metric filter</td><td><span class="tag t4">4</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ERROR DECODER ================= -->
+<section class="sec" id="errors">
+  <div class="wrap">
+    <p class="eyebrow">Reference 03</p>
+    <h2>Error decoder</h2>
+    <p class="lede">Troubleshooting questions usually quote one of these strings. Recognise it and the answer picks itself.</p>
+    <div class="rule"></div>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>What you see</th><th>What it means</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">400 Bad Request</td><td>Malformed request or failed validation</td><td>Check request body, headers and the model schema</td></tr>
+          <tr><td class="mono">403 Forbidden</td><td>Missing API key, failed authorizer, WAF block, or an IAM Deny</td><td>Check the authorizer, usage plan and policy — look for an explicit Deny</td></tr>
+          <tr><td class="mono">429 Too Many Requests</td><td>Throttled by API Gateway, Lambda concurrency, or a usage plan</td><td>Raise limits, add reserved concurrency, retry with backoff</td></tr>
+          <tr><td class="mono">502 Bad Gateway</td><td>Lambda returned a response the proxy integration cannot parse</td><td>Return <span class="k">{statusCode, headers, body}</span> with body as a JSON string</td></tr>
+          <tr><td class="mono">504 Gateway Timeout</td><td>Integration ran past API Gateway's 29-second ceiling</td><td>Make it async: return 202 and process via SQS or Step Functions</td></tr>
+          <tr><td class="mono">503 SlowDown</td><td>S3 or KMS request rate exceeded</td><td>Exponential backoff; add S3 Bucket Keys or spread key prefixes</td></tr>
+          <tr><td class="mono">ProvisionedThroughputExceededException</td><td>DynamoDB capacity exhausted, often a hot partition</td><td>Backoff, switch to on-demand, or redesign the partition key</td></tr>
+          <tr><td class="mono">ConditionalCheckFailedException</td><td>A ConditionExpression was not satisfied</td><td>Expected with optimistic locking — re-read the item and retry</td></tr>
+          <tr><td class="mono">ItemCollectionSizeLimitExceeded</td><td>An LSI item collection passed 10 GB</td><td>Redesign; LSIs cannot be removed after table creation</td></tr>
+          <tr><td class="mono">ValidationException</td><td>Bad parameters — wrong types, missing key attributes</td><td>Check attribute names and the expression syntax</td></tr>
+          <tr><td class="mono">Task timed out after N seconds</td><td>Lambda hit its configured timeout</td><td>Raise the timeout, or fix the hanging downstream call</td></tr>
+          <tr><td class="mono">Runtime.ImportModuleError</td><td>Handler path wrong or dependency not bundled</td><td>Fix <span class="k">file.function</span>, bundle node_modules or use a layer</td></tr>
+          <tr><td class="mono">TooManyRequestsException</td><td>Lambda concurrency limit reached</td><td>Reserved concurrency, request a quota increase, batch the work</td></tr>
+          <tr><td class="mono">AccessDeniedException</td><td>The calling principal lacks permission</td><td>Check the execution role, the resource policy and the KMS key policy</td></tr>
+          <tr><td class="mono">Rising IteratorAge</td><td>Stream consumer is falling behind producers</td><td>Add shards, raise batch size or concurrency, shorten duration</td></tr>
+          <tr><td class="mono">UPDATE_ROLLBACK_FAILED</td><td>CloudFormation could not undo a failed update</td><td>ContinueUpdateRollback, skipping the stuck resource if needed</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FLASHCARDS ================= -->
+<section class="sec" id="cards">
+  <div class="wrap">
+    <p class="eyebrow">Reference 04</p>
+    <h2>Flashcards</h2>
+    <p class="lede">Click a card to flip it. The dot shows which domain it belongs to. Shuffle when the order starts feeling familiar — recognising a card's position is not the same as knowing the answer.</p>
+    <div class="rule"></div>
+    <p style="margin-top:18px"><button class="resetbtn" id="shuffle" type="button" style="font-size:.72rem">↻ shuffle the deck</button></p>
+    <div class="fcgrid" id="fcgrid"></div>
+  </div>
+</section>
+
+<!-- ================= PLAN ================= -->
+<section class="sec" id="plan">
+  <div class="wrap">
+    <p class="eyebrow">Reference 05</p>
+    <h2>A six-week plan</h2>
+    <p class="lede">Built around the domain weights, with hands-on work every week. Stretch it to ten weeks if you are new to AWS, or compress to three if you build on AWS daily. The non-negotiable rule: do not book the exam until you are scoring 80%+ on practice tests you have not seen before.</p>
+    <div class="rule"></div>
+
+    <div style="margin-top:26px">
+      <div class="week"><div class="wknum">1<small>week</small></div><div class="wkbody">
+        <h4>Serverless core</h4>
+        <p>Lambda end to end — handler signature, context, memory and timeout, versions and aliases, concurrency, cold starts. Then API Gateway: stages, proxy vs non-proxy, authorizers, CORS.</p>
+        <p><b>Build:</b> a Lambda behind an API Gateway REST API that reads a query string, returns JSON, and is deployed to a <span class="k">dev</span> and a <span class="k">prod</span> stage using a stage variable to select the alias.</p>
+        <div class="chips"><span class="chip">Lambda</span><span class="chip">API Gateway</span><span class="chip">IAM roles</span></div>
+      </div></div>
+
+      <div class="week"><div class="wknum">2<small>week</small></div><div class="wkbody">
+        <h4>Data</h4>
+        <p>DynamoDB properly: key design, RCU/WCU arithmetic, LSI vs GSI, query vs scan, conditional writes, transactions, TTL, Streams, DAX. Then S3 — multipart, presigned URLs, events, storage classes.</p>
+        <p><b>Build:</b> a table with a composite key and a GSI. Write items with a condition expression, force a <span class="k">ConditionalCheckFailedException</span> on purpose, and hook a Stream up to a Lambda.</p>
+        <div class="chips"><span class="chip">DynamoDB</span><span class="chip">S3</span><span class="chip">DAX</span><span class="chip">ElastiCache</span></div>
+      </div></div>
+
+      <div class="week"><div class="wknum">3<small>week</small></div><div class="wkbody">
+        <h4>Integration &amp; event-driven patterns</h4>
+        <p>SQS (visibility timeout, DLQs, FIFO), SNS fan-out, EventBridge rules and patterns, Step Functions states and error handling, Kinesis shards and consumers. Add the December 2024 resilience material: idempotency, backoff with jitter, circuit breakers.</p>
+        <p><b>Build:</b> an SNS topic fanning out to two SQS queues, one draining into a Lambda with a DLQ. Break the Lambda deliberately and watch messages land in the DLQ.</p>
+        <div class="chips"><span class="chip">SQS</span><span class="chip">SNS</span><span class="chip">EventBridge</span><span class="chip">Step Functions</span><span class="chip">Kinesis</span></div>
+      </div></div>
+
+      <div class="week"><div class="wknum">4<small>week</small></div><div class="wkbody">
+        <h4>Security — the whole 26%</h4>
+        <p>IAM policy structure and evaluation logic, STS, permissions boundaries. Cognito user pools vs identity pools until the distinction is automatic. KMS envelope encryption. Secrets Manager vs Parameter Store. S3 encryption options.</p>
+        <p><b>Build:</b> a Cognito user pool with a hosted UI, then an identity pool that exchanges the token for credentials to read one S3 prefix. Write the IAM policy that scopes it with <span class="k">${aws:username}</span>.</p>
+        <div class="chips"><span class="chip">IAM</span><span class="chip">STS</span><span class="chip">Cognito</span><span class="chip">KMS</span><span class="chip">Secrets Manager</span></div>
+      </div></div>
+
+      <div class="week"><div class="wknum">5<small>week</small></div><div class="wkbody">
+        <h4>Deployment &amp; CI/CD</h4>
+        <p>CloudFormation sections and intrinsic functions, SAM, CDK basics. Memorise the Beanstalk deployment policies and the appspec hook order for EC2, Lambda and ECS. Walk a CodePipeline through CodeBuild and CodeDeploy.</p>
+        <p><b>Build:</b> deploy a SAM application with <span class="k">AutoPublishAlias</span> and a <span class="k">Canary10Percent5Minutes</span> deployment preference, then watch CodeDeploy shift traffic.</p>
+        <div class="chips"><span class="chip">CloudFormation</span><span class="chip">SAM</span><span class="chip">Beanstalk</span><span class="chip">CodeBuild</span><span class="chip">CodeDeploy</span><span class="chip">ECS/ECR</span></div>
+      </div></div>
+
+      <div class="week"><div class="wknum">6<small>week</small></div><div class="wkbody">
+        <h4>Observability, then drill</h4>
+        <p>CloudWatch metrics, alarms, Logs Insights, metric and subscription filters. X-Ray segments, annotations vs metadata, sampling. Then switch modes entirely: full-length timed practice exams, and review <em>every</em> question — including the ones you got right for the wrong reason.</p>
+        <p><b>Build:</b> turn on X-Ray active tracing across the API from week 1, add an annotation, and find that trace by filtering on it. Then set a metric filter alarm on the word ERROR.</p>
+        <div class="chips"><span class="chip">CloudWatch</span><span class="chip">X-Ray</span><span class="chip">Practice exams</span><span class="chip">Weak-area review</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXAM DAY ================= -->
+<section class="sec" id="examday">
+  <div class="wrap">
+    <p class="eyebrow">Reference 06</p>
+    <h2>Exam day</h2>
+    <div class="rule"></div>
+
+    <div class="grid" style="margin-top:26px">
+      <div class="checklist">
+        <h4 style="font-family:var(--display);margin:0 0 12px;font-size:1.05rem">Strategy in the room</h4>
+        <ul>
+          <li><b>Two minutes per question.</b> At 65 minutes you should be near question 33.</li>
+          <li>Read the <b>last sentence first</b> — it tells you what is actually being optimised for: cost, latency, least effort, or security.</li>
+          <li>Eliminate two options before choosing between the remaining two. Wrong answers usually name a service that cannot do the thing at all.</li>
+          <li>Flag and move on. Never burn five minutes on one question.</li>
+          <li>Words like <b>"least operational overhead"</b> almost always favour the managed or serverless option.</li>
+          <li><b>"Most cost-effective"</b> favours on-demand, HTTP APIs, Parameter Store, and shorter retention.</li>
+          <li><b>Answer every single question.</b> There is no penalty for a wrong guess, and a blank is scored as wrong.</li>
+          <li>Trust your first instinct on recall questions; only change an answer if you find a concrete reason.</li>
+        </ul>
+      </div>
+
+      <div class="checklist">
+        <h4 style="font-family:var(--display);margin:0 0 12px;font-size:1.05rem">Before you sit down</h4>
+        <ul>
+          <li>Government-issued photo ID that matches your certification account name exactly.</li>
+          <li>Online proctored: clear desk, clear walls, a quiet room, and a working webcam. Check in 30 minutes early.</li>
+          <li>Request the <b>30-minute ESL accommodation</b> in advance if English is not your first language — it is granted on request and must be applied before booking.</li>
+          <li>Do not learn anything new on the last day. Re-read the numbers table and the traps instead.</li>
+          <li>Fifteen unscored questions are mixed in and are not marked. A question that feels impossibly obscure may simply not count.</li>
+          <li>You get a pass/fail result on screen, with the full score report within about five business days.</li>
+          <li>Failed? Fourteen days before a retake, and no cap on attempts in a year.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Go build the thing,<br>then go pass the exam.</p>
+    <p>Everything here maps to the published DVA-C02 exam guide (version 2.1, December 2024) — four domains weighted 32 / 26 / 24 / 18, 65 questions in 130 minutes, 720 to pass. AWS revises the blueprint periodically, so check the official exam guide before you book.</p>
+    <p>Service limits are the published defaults at the time of writing; several are soft limits that can be raised, and AWS changes them without much fanfare. Verify anything you plan to rely on in production against the current documentation.</p>
+    <p style="margin-top:20px;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;color:#5C6879">Tip: your browser's print dialog turns this whole page into a PDF, traps and all.</p>
+  </div>
+</footer>
+
+<script>
+/* ---------- storage with graceful fallback ---------- */
+const mem = {};
+async function put(k,v){ try{ await window.storage.set(k,v);}catch(e){ mem[k]=v; } }
+async function pull(k){ try{ const r=await window.storage.get(k); return r? r.value : (mem[k]??null);}catch(e){ return mem[k]??null; } }
+
+/* ---------- progress meter ---------- */
+const boxes = Array.from(document.querySelectorAll('.chk input'));
+const fill  = document.getElementById('mfill');
+const mtext = document.getElementById('mtext');
+
+function paint(){
+  let done = 0;
+  boxes.forEach(b=>{
+    b.closest('.card').classList.toggle('done', b.checked);
+    if(b.checked) done++;
+  });
+  const pct = boxes.length ? Math.round(done/boxes.length*100) : 0;
+  fill.style.width = pct + '%';
+  mtext.textContent = done + ' / ' + boxes.length + ' covered';
+}
+function save(){
+  put('dva_progress', JSON.stringify(boxes.filter(b=>b.checked).map(b=>b.dataset.id)));
+}
+boxes.forEach(b=>b.addEventListener('change', ()=>{ paint(); save(); }));
+
+document.getElementById('reset').addEventListener('click', ()=>{
+  boxes.forEach(b=>b.checked=false); paint(); save();
+});
+
+(async ()=>{
+  const raw = await pull('dva_progress');
+  if(raw){
+    try{
+      const ids = new Set(JSON.parse(raw));
+      boxes.forEach(b=>{ if(ids.has(b.dataset.id)) b.checked = true; });
+    }catch(e){}
+  }
+  paint();
+})();
+
+/* ---------- flashcards ---------- */
+const DECK = [
+  [1,'What does 1 RCU actually buy you?','One <b>strongly consistent</b> read of up to 4 KB per second — or <b>two</b> eventually consistent reads. Transactional reads cost double, so 1 RCU = half a transactional read.'],
+  [1,'Maximum Lambda timeout, and what to do when you need longer?','<b>15 minutes (900 s).</b> Longer work goes to Step Functions, ECS/Fargate, or AWS Batch.'],
+  [1,'You need a new query pattern on a live DynamoDB table. LSI or GSI?','<b>GSI.</b> An LSI can only be created at table creation and can never be added afterwards.'],
+  [1,'Does a FilterExpression save read capacity?','<b>No.</b> It is applied after the items are read. It shrinks the response, not the bill. Fix cost with key design or a GSI.'],
+  [1,'SQS visibility timeout for a Lambda consumer — what is the rule?','Set it to at least <b>6× the function timeout</b>. Too short and messages get processed more than once.'],
+  [1,'Standard vs FIFO queue — what do you give up?','FIFO gives exact ordering and deduplication but caps at <b>300 tps</b> (3,000 batched). Standard is unlimited but only best-effort ordering.'],
+  [1,'Async Lambda invocation fails. What happens?','Lambda retries <b>twice</b> with delays, then sends the event to a <b>DLQ</b> or an <b>on-failure destination</b>. Destinations also capture successes.'],
+  [1,'Which Kinesis feature gives each consumer its own 2 MB/s?','<b>Enhanced fan-out</b> — dedicated throughput per consumer with push delivery, instead of sharing the 2 MB/s poll limit.'],
+  [1,'Leaderboard with real-time ranking. Which service?','<b>ElastiCache for Redis</b>, using sorted sets. Memcached cannot do it.'],
+  [1,'Canary a Lambda without a full cutover?','Publish a version, point an <b>alias</b> at it, and use <b>weighted routing</b> to split traffic between two versions.'],
+  [2,'A user has an Allow in their IAM policy and a Deny in the bucket policy. Result?','<b>Denied.</b> Explicit Deny beats every Allow, everywhere, always.'],
+  [2,'You need to encrypt a 2 GB file with KMS. How?','<b>Envelope encryption.</b> Call <span class="k">GenerateDataKey</span>, encrypt locally with the plaintext key, store the encrypted key with the data. Direct Encrypt caps at 4 KB.'],
+  [2,'User pool or identity pool for calling S3 directly from a mobile app?','<b>Identity pool</b> — it exchanges the verified token for temporary STS credentials. The user pool only authenticates.'],
+  [2,'Which Cognito token does an API Gateway Cognito authorizer expect?','The <b>ID or access token</b> in the <span class="k">Authorization</span> header — not AWS credentials.'],
+  [2,'RDS credentials that must rotate automatically. Where do they live?','<b>Secrets Manager</b> — it has native rotation via Lambda. Parameter Store has no rotation.'],
+  [2,'What does a permissions boundary grant?','<b>Nothing.</b> It only caps the maximum. Effective permissions are the intersection of the boundary and the identity policy.'],
+  [2,'Where must an ACM certificate live for CloudFront?','<b>us-east-1</b>, regardless of where your origin is.'],
+  [2,'S3 job is hitting KMS ThrottlingException. Fix?','Enable <b>S3 Bucket Keys</b> — it dramatically reduces the number of KMS requests.'],
+  [3,'Zero downtime, safest rollback, cost is not a concern. Which Beanstalk policy?','<b>Immutable</b> — a whole new set of instances in a new ASG. Rollback is just terminating them.'],
+  [3,'Which file does CodeDeploy read, and where does it go?','<span class="k">appspec.yml</span> at the <b>root</b> of the deployment bundle. CodeBuild reads <span class="k">buildspec.yml</span>, also at the root.'],
+  [3,'Lambda deployment hooks in CodeDeploy?','Only two: <b>BeforeAllowTraffic</b> and <b>AfterAllowTraffic</b>.'],
+  [3,'Keep the database when the CloudFormation stack is deleted?','Set <span class="k">DeletionPolicy: Retain</span> (or <span class="k">Snapshot</span>) on the resource.'],
+  [3,'What single line makes a template a SAM template?','<span class="k">Transform: AWS::Serverless-2016-10-31</span>. Without it, the serverless resource types are invalid.'],
+  [3,'Ref vs GetAtt on an EC2 instance?','<span class="k">!Ref</span> returns the <b>instance ID</b>. <span class="k">!GetAtt Instance.PublicDnsName</span> returns the address.'],
+  [4,'You need to search traces by customer ID. Annotation or metadata?','<b>Annotation</b> — annotations are indexed and filterable. Metadata is stored but not searchable.'],
+  [4,'Why is EC2 memory utilisation missing from CloudWatch?','It is a <b>custom metric</b>. Install the <b>CloudWatch agent</b> — the hypervisor cannot see inside the instance.'],
+  [4,'API returns 502 but the Lambda logs look fine. Cause?','The <b>proxy integration response shape</b> is wrong. Return <span class="k">{statusCode, headers, body}</span> with <span class="k">body</span> as a JSON <b>string</b>.'],
+  [4,'API returns 504 on a long-running request. Fix?','The 29-second integration limit was exceeded. Make it <b>asynchronous</b> — return 202 and process via SQS or Step Functions.'],
+  [4,'IteratorAge on a Kinesis consumer is climbing. Meaning?','The consumer is <b>falling behind</b>. Add shards, raise concurrency or batch size, or make the function faster.'],
+  [4,'Lambda costs are high and duration is long. Counter-intuitive fix?','<b>Increase the memory.</b> CPU scales with it, so the function often finishes fast enough to cost less overall. Use Lambda Power Tuning to find the point.']
+];
+const COL = {1:'var(--d1)',2:'var(--d2)',3:'var(--d3)',4:'var(--d4)'};
+const NAME = {1:'Development',2:'Security',3:'Deployment',4:'Troubleshooting'};
+const grid = document.getElementById('fcgrid');
+
+function render(deck){
+  grid.innerHTML = '';
+  deck.forEach(([d,q,a])=>{
+    const btn = document.createElement('button');
+    btn.className = 'fc'; btn.type = 'button';
+    btn.setAttribute('aria-label', q + ' — click to reveal the answer');
+    btn.innerHTML =
+      '<div class="fcin">' +
+        '<div class="fcface fcfront">' +
+          '<div class="q">' + q + '</div>' +
+          '<div class="fchint"><span class="fcdot" style="background:' + COL[d] + '"></span>' + NAME[d] + ' · tap to flip</div>' +
+        '</div>' +
+        '<div class="fcface fcback">' +
+          '<div class="a">' + a + '</div>' +
+          '<div class="fchint">tap to flip back</div>' +
+        '</div>' +
+      '</div>';
+    btn.addEventListener('click', ()=>btn.classList.toggle('flip'));
+    grid.appendChild(btn);
+  });
+}
+render(DECK);
+
+document.getElementById('shuffle').addEventListener('click', ()=>{
+  const d = DECK.slice();
+  for(let i=d.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [d[i],d[j]]=[d[j],d[i]]; }
+  render(d);
+});
+</script>
+<script src="switcher.js" defer></script>
+</body>
+</html>

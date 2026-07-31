@@ -1,15 +1,29 @@
 # studySite
 
-Static study pages. No build step — open the HTML files directly, or serve the
-folder:
+Static study pages. No build step — serve the folder and open the hub:
 
 ```bash
-python3 -m http.server 8080
+python3 -m http.server 8080   # then http://localhost:8080/
 ```
 
 ## Pages
 
 | File | Contents |
 |---|---|
-| `dva-c02.html` | AWS Certified Developer Associate (DVA-C02) field manual |
-| _(second page pending)_ | |
+| `index.html` | Study Hub — landing page linking to both guides |
+| `aws.html` | AWS Certified Developer Associate (DVA-C02) field manual |
+| `hl7fhir.html` | HL7 FHIR Foundational Implementer field guide |
+| `switcher.js` | Shared pill that switches between the hub and both guides |
+
+Progress meters and quiz state live in each page's `localStorage`, per browser.
+
+## Hosting (GitHub Pages)
+
+The folder deploys as-is — `.nojekyll` keeps Pages from post-processing it.
+
+```bash
+gh repo create studySite --public --source=. --push
+```
+
+Then **Settings → Pages → Deploy from branch → `master` / `(root)`**. The site
+lands at `https://<user>.github.io/studySite/`.
