@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Girls Trip Europe Cruise — Visual Comparison</title>
+</head>
+<body style="margin:0;">
+<style>
+  .cruise-report {
+    --deep: #065A82;
+    --teal: #1C7293;
+    --midnight: #21295C;
+    --sand: #F7F4EE;
+    --ink: #1B1B1F;
+    --muted: #6B7280;
+    --accent: #F2A65A;
+    --line: #E4DFD3;
+
+    --c-rome: #B85042;
+    --c-athens: #2E6F95;
+    --c-santorini: #1A5276;
+    --c-mykonos: #17A2A0;
+    --c-bodrum: #D4A574;
+    --c-chania: #5B8C5A;
+    --c-katakolon: #8A9A5B;
+    --c-kusadasi: #7D5BA6;
+    --c-messina: #9E4244;
+    --c-salerno: #C97B84;
+    --c-naples: #12877F;
+    --c-florence: #C8963E;
+    --c-sea: #D6D9DE;
+
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--sand);
+    line-height: 1.5;
+  }
+  .cruise-report * { box-sizing: border-box; }
+  .cruise-report h1, .cruise-report h2, .cruise-report h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    margin: 0;
+    color: var(--midnight);
+  }
+  .cr-section { max-width: 1180px; margin: 0 auto; padding: 72px 28px; }
+  .cr-eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 10px;
+  }
+  .cr-eyebrow.on-dark { color: var(--accent); }
+  .cr-lede { color: var(--muted); font-size: 15px; max-width: 720px; margin-top: 10px; }
+
+  /* ---------- Photo w/ graceful fallback ---------- */
+  .cr-photo {
+    position: relative; overflow: hidden; background: linear-gradient(135deg, var(--deep), var(--midnight));
+  }
+  .cr-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cr-photo img.cr-failed { display: none; }
+  .cr-photo .cr-fallback {
+    position: absolute; inset: 0; display: none; align-items: flex-end; justify-content: center;
+    background: linear-gradient(135deg, var(--fb-a, var(--deep)), var(--fb-b, var(--midnight)));
+    color: #fff; text-align: center; padding-bottom: 18px; font-weight: 600; font-size: 14px;
+  }
+  .cr-photo:has(img.cr-failed) .cr-fallback { display: flex; }
+  .cr-photo .cr-cap {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px;
+    background: linear-gradient(to top, rgba(10,18,40,.75), transparent);
+    color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .3px;
+  }
+
+  /* ---------- Hero ---------- */
+  .cr-hero { position: relative; height: 78vh; min-height: 480px; color: #fff; display: flex; align-items: flex-end; }
+  .cr-hero .cr-photo { position: absolute; inset: 0; }
+  .cr-hero .cr-photo::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(15,25,55,.35) 0%, rgba(15,25,55,.55) 55%, rgba(10,15,35,.92) 100%);
+  }
+  .cr-hero-inner { position: relative; z-index: 2; padding: 0 28px 56px; max-width: 1180px; margin: 0 auto; width: 100%; }
+  .cr-hero h1 { color: #fff; font-size: clamp(32px, 5.2vw, 58px); line-height: 1.05; margin-bottom: 14px; }
+  .cr-hero p.cr-sub { font-size: 18px; color: #D8E3F2; max-width: 640px; }
+  .cr-hero-badges { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+  .cr-badge { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); color: #fff;
+    padding: 7px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; backdrop-filter: blur(2px); }
+
+  /* ---------- Top 3 cards ---------- */
+  .cr-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 34px; }
+  .cr-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 18px rgba(15,25,55,.08); }
+  .cr-card .cr-photo { height: 190px; }
+  .cr-card-body { padding: 18px 20px 22px; }
+  .cr-card h3 { font-size: 19px; }
+  .cr-card .cr-line { font-size: 12.5px; color: var(--muted); font-style: italic; margin-top: 2px; }
+  .cr-tag { display: inline-block; background: var(--accent); color: var(--midnight); font-weight: 700;
+    font-size: 11.5px; padding: 5px 12px; border-radius: 20px; margin: 14px 0 12px; }
+  .cr-stat-row { display: flex; align-items: center; gap: 8px; font-size: 13.5px; padding: 5px 0; color: var(--ink); }
+  .cr-stat-row .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+  .cr-price-block { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
+  .cr-price-label { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
+  .cr-price { font-family: Georgia, serif; font-size: 26px; font-weight: 700; color: var(--deep); }
+
+  /* ---------- Timeline (Gantt) ---------- */
+  .cr-timeline-row { margin-bottom: 30px; }
+  .cr-timeline-label { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .cr-timeline-label h4 { font-family: Georgia, serif; font-size: 16px; color: var(--midnight); margin: 0; }
+  .cr-timeline-label span { font-size: 12.5px; color: var(--muted); }
+  .cr-timeline-track { display: flex; gap: 3px; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+  .cr-day-cell {
+    flex: 0 0 92px; height: 58px; border-radius: 6px; color: #fff; font-size: 10.5px; font-weight: 700;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    padding: 4px; line-height: 1.15;
+  }
+  .cr-day-cell .n { position: absolute; }
+  .cr-day-cell.sea { color: #4B5157; }
+  .cr-legend { display: flex; flex-wrap: wrap; gap: 14px 22px; margin-top: 22px; font-size: 12.5px; color: var(--ink); }
+  .cr-legend .item { display: flex; align-items: center; gap: 7px; }
+  .cr-legend .sw { width: 13px; height: 13px; border-radius: 3px; }
+
+  /* ---------- Port spotlight (photos + things to do) ---------- */
+  .cr-port-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 28px; }
+  .cr-port-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 3px 14px rgba(15,25,55,.08); }
+  .cr-port-card .cr-photo { height: 150px; }
+  .cr-port-body { padding: 14px 16px 16px; }
+  .cr-port-day { display: inline-block; font-size: 10.5px; font-weight: 700; color: #fff; padding: 3px 10px; border-radius: 12px; margin-bottom: 9px; }
+  .cr-port-card h4 { font-size: 14.5px; margin-bottom: 2px; }
+  .cr-port-sub { font-size: 10.5px; color: var(--muted); font-style: italic; margin-bottom: 9px; display: block; }
+  .cr-port-card ul { margin: 0; padding-left: 15px; font-size: 11.5px; color: var(--ink); line-height: 1.5; }
+  .cr-port-card li { margin-bottom: 4px; }
+  .cr-solo-timeline { margin: 20px 0 8px; }
+  .cr-solo-timeline .cr-timeline-track { flex-wrap: wrap; }
+  .cr-solo-timeline .cr-day-cell { flex: 0 0 108px; height: 56px; font-size: 10.5px; }
+  @media (max-width: 1000px) { .cr-port-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .cr-port-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- Cabins ---------- */
+  .cr-cabin-note { background: #FFF4E5; border: 1px solid #F0D9A8; border-radius: 10px; padding: 14px 18px; margin: 22px 0 30px; font-size: 13px; color: #7A5A1E; }
+  .cr-cabin-note b { color: #5C4315; }
+  .cr-cabin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .cr-cabin-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 18px rgba(15,25,55,.08); }
+  .cr-cabin-card .cr-photo { height: 170px; }
+  .cr-cabin-body { padding: 18px 20px 20px; }
+  .cr-cabin-body h4 { font-size: 15.5px; margin-bottom: 2px; }
+  .cr-cabin-sub { font-size: 11.5px; color: var(--muted); font-style: italic; }
+  .cr-cabin-specs { margin: 12px 0; }
+  .cr-cabin-specs div { font-size: 12.5px; padding: 4px 0; border-bottom: 1px dashed var(--line); color: var(--ink); }
+  .cr-cabin-specs div:last-child { border-bottom: none; }
+  .cr-cabin-specs b { color: var(--midnight); }
+  .cr-cabin-price { margin-top: 10px; background: var(--sand); border-radius: 8px; padding: 10px 14px; }
+  .cr-cabin-price .l { font-size: 10px; font-weight: 700; letter-spacing: .5px; color: var(--muted); text-transform: uppercase; }
+  .cr-cabin-price .v { font-family: Georgia, serif; font-size: 18px; font-weight: 700; color: var(--deep); }
+  .cr-cabin-link { display: inline-block; margin-top: 10px; font-size: 12px; color: var(--teal); text-decoration: none; font-weight: 600; }
+  .cr-cabin-link:hover { text-decoration: underline; }
+  @media (max-width: 900px) { .cr-cabin-grid { grid-template-columns: 1fr; } }
+
+  .cr-cost-wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; margin-top: 30px; align-items: start; }
+  .cr-bar-group { margin-bottom: 26px; }
+  .cr-bar-group .name { font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+  .cr-bar-track { background: var(--line); border-radius: 6px; overflow: hidden; height: 30px; position: relative; margin-bottom: 6px; }
+  .cr-bar-fill { height: 100%; display: flex; align-items: center; padding-left: 10px; color: #fff; font-size: 12.5px; font-weight: 700; border-radius: 6px; }
+  .cr-note-card { background: #fff; border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(15,25,55,.06); }
+  .cr-note-card .t { font-family: Georgia, serif; font-weight: 700; color: var(--deep); font-size: 16px; margin-bottom: 4px; }
+  .cr-note-card .d { font-size: 12.5px; color: var(--ink); }
+
+  /* ---------- Deep dive ---------- */
+  .cr-deepdive { background: #fff; border-radius: 16px; overflow: hidden; margin-bottom: 40px; box-shadow: 0 4px 20px rgba(15,25,55,.08); }
+  .cr-deepdive .cr-photo { height: 300px; }
+  .cr-dd-grid { display: grid; grid-template-columns: 280px 1fr; }
+  .cr-dd-side { padding: 22px 24px; background: var(--sand); border-right: 1px solid var(--line); }
+  .cr-dd-side h4 { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--teal); text-transform: uppercase; margin-bottom: 12px; }
+  .cr-dd-side .spec { font-size: 13px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  .cr-dd-best { margin-top: 18px; background: var(--deep); color: #fff; padding: 14px 16px; border-radius: 10px; font-size: 12.5px; }
+  .cr-dd-best b { display: block; font-size: 11px; letter-spacing: 1px; color: var(--accent); margin-bottom: 4px; text-transform: uppercase; }
+  .cr-dd-main { padding: 24px 26px; }
+  .cr-day-row { display: flex; align-items: center; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .cr-day-row:last-child { border-bottom: none; }
+  .cr-day-num { flex: 0 0 26px; height: 26px; border-radius: 50%; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .cr-day-port { flex: 0 0 190px; font-weight: 700; color: var(--midnight); }
+  .cr-day-note { color: var(--muted); font-size: 12.5px; }
+  .cr-dd-costs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 20px; max-width: 480px; }
+  .cr-cost-box { background: var(--sand); border-radius: 10px; padding: 12px 14px; }
+  .cr-cost-box .l { font-size: 10px; font-weight: 700; letter-spacing: .5px; color: var(--muted); text-transform: uppercase; }
+  .cr-cost-box .v { font-family: Georgia, serif; font-size: 20px; font-weight: 700; color: var(--deep); }
+  .cr-footnote { font-size: 11px; color: var(--muted); font-style: italic; margin-top: 10px; }
+
+  /* ---------- Onboard activities ---------- */
+  .cr-onboard { margin-top: 22px; }
+  .cr-onboard-title { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
+  .cr-onboard-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .cr-ob-card { background: var(--sand); border-radius: 10px; padding: 13px 15px; }
+  .cr-ob-card .h { font-weight: 700; font-size: 12.5px; color: var(--midnight); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+  .cr-ob-card .h .ico { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .cr-ob-card p { margin: 0; font-size: 12px; color: var(--ink); line-height: 1.45; }
+  @media (max-width: 700px) { .cr-onboard-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- Decision matrix ---------- */
+  .cr-matrix { margin-top: 30px; overflow-x: auto; border-radius: 12px; box-shadow: 0 3px 14px rgba(15,25,55,.07); }
+  .cr-matrix table { border-collapse: collapse; width: 100%; min-width: 620px; background: #fff; }
+  .cr-matrix th, .cr-matrix td { padding: 12px 16px; text-align: left; font-size: 13px; border-bottom: 1px solid var(--line); }
+  .cr-matrix thead th { background: var(--midnight); color: #fff; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; }
+  .cr-matrix thead th:first-child { border-top-left-radius: 12px; }
+  .cr-matrix thead th:last-child { border-top-right-radius: 12px; }
+  .cr-matrix tbody tr:nth-child(even) { background: var(--sand); }
+  .cr-matrix td.q { font-weight: 700; color: var(--midnight); }
+  .cr-matrix td.win { color: var(--deep); font-weight: 700; }
+  .cr-matrix td .chk { color: #3E7D5A; font-weight: 700; }
+
+  /* ---------- Gallery ---------- */
+  .cr-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
+  .cr-gallery .cr-photo { height: 210px; border-radius: 12px; }
+
+  /* ---------- Package cards ---------- */
+  .cr-pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 30px; }
+  .cr-pkg-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 3px 14px rgba(15,25,55,.07); }
+  .cr-pkg-card .cr-photo { height: 140px; }
+  .cr-pkg-head { padding: 18px 20px; color: #fff; }
+  .cr-pkg-head h4 { color: #fff; font-size: 16px; }
+  .cr-pkg-head .s { font-size: 11.5px; opacity: .85; font-style: italic; }
+  .cr-pkg-body { padding: 16px 20px 20px; }
+  .cr-pkg-body h5 { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; margin: 12px 0 8px; }
+  .cr-pkg-body h5:first-child { margin-top: 0; }
+  .cr-pkg-body ul { margin: 0; padding-left: 18px; font-size: 13px; }
+  .cr-pkg-body li { margin-bottom: 5px; }
+
+  /* ---------- Recommendation ---------- */
+  .cr-close { background: var(--midnight); color: #fff; }
+  .cr-close h2 { color: #fff; }
+  .cr-recap { display: flex; gap: 14px; margin: 26px 0; flex-wrap: wrap; }
+  .cr-recap .box { background: var(--deep); border-radius: 10px; padding: 14px 18px; flex: 1; min-width: 170px; }
+  .cr-recap .box .n { font-family: Georgia, serif; font-weight: 700; font-size: 15px; }
+  .cr-recap .box .p { font-size: 12px; color: #CADCFC; margin-top: 2px; }
+  .cr-recap .box .g { font-size: 11.5px; color: var(--accent); font-style: italic; margin-top: 4px; }
+  .cr-pick { background: var(--deep); border-radius: 12px; padding: 22px 26px; margin: 20px 0 32px; }
+  .cr-pick h3 { color: #fff; font-size: 18px; margin-bottom: 8px; }
+  .cr-pick p { color: #D8E3F2; font-size: 13.5px; margin: 0; }
+  .cr-steps { counter-reset: step; margin-top: 10px; }
+  .cr-step { display: flex; gap: 14px; align-items: flex-start; padding: 10px 0; }
+  .cr-step .num { counter-increment: step; content: counter(step); flex: 0 0 28px; height: 28px; border-radius: 50%;
+    background: var(--accent); color: var(--midnight); font-weight: 700; font-size: 12.5px;
+    display: flex; align-items: center; justify-content: center; }
+  .cr-step .num::before { content: counter(step); }
+  .cr-step .txt { font-size: 14px; padding-top: 3px; }
+  .cr-fine { font-size: 11px; color: #9FB4D8; font-style: italic; margin-top: 30px; }
+
+  .cr-rating-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.4); color: #fff; padding: 4px 11px; border-radius: 16px; font-size: 12px; font-weight: 700; }
+  .cr-rating-badge .star { color: var(--accent); }
+
+  /* ---------- Reviews panel ---------- */
+  .cr-reviews { margin-top: 22px; background: var(--sand); border-radius: 12px; padding: 20px 22px; }
+  .cr-reviews-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .cr-reviews-head h4 { font-size: 15px; color: var(--midnight); }
+  .cr-reviews-score { display: flex; align-items: baseline; gap: 6px; }
+  .cr-reviews-score .num { font-family: Georgia, serif; font-size: 22px; font-weight: 700; color: var(--deep); }
+  .cr-reviews-score .of5 { font-size: 12px; color: var(--muted); }
+  .cr-reviews-score .count { font-size: 11.5px; color: var(--muted); margin-left: 4px; }
+  .cr-reviews-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .cr-reviews-cols h5 { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+  .cr-reviews-cols h5.pos { color: #3E7D5A; }
+  .cr-reviews-cols h5.neg { color: #B0533F; }
+  .cr-reviews-cols ul { margin: 0; padding-left: 16px; font-size: 12.5px; }
+  .cr-reviews-cols li { margin-bottom: 6px; }
+  .cr-review-quote { margin-top: 14px; padding: 12px 14px; background: #fff; border-radius: 8px; font-size: 12.5px; font-style: italic; color: var(--ink); }
+  .cr-review-quote cite { display: block; margin-top: 6px; font-size: 11px; font-style: normal; color: var(--muted); }
+  .cr-review-quote cite a { color: var(--teal); text-decoration: none; }
+  @media (max-width: 700px) { .cr-reviews-cols { grid-template-columns: 1fr; } }
+
+  /* ---------- Option section (grouped layout) ---------- */
+  .cr-option-section { padding: 70px 0; }
+  .cr-option-section.alt { background: var(--sand); }
+  .cr-option-head { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+  .cr-option-num { flex: 0 0 44px; height: 44px; border-radius: 50%; background: var(--midnight); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; font-size: 19px; font-weight: 700; }
+  .cr-option-hero { display: grid; grid-template-columns: 380px 1fr; gap: 26px; margin-top: 28px; }
+  .cr-option-hero .cr-photo { height: 100%; min-height: 260px; border-radius: 14px; }
+  .cr-option-specs { background: #fff; border-radius: 14px; padding: 22px 24px; box-shadow: 0 3px 14px rgba(15,25,55,.07); }
+  .cr-option-specs .row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 13px; }
+  .cr-option-specs .row:last-of-type { border-bottom: none; }
+  .cr-option-best { margin-top: 14px; background: var(--deep); color: #fff; padding: 14px 16px; border-radius: 10px; font-size: 12.5px; }
+  .cr-option-best b { display: block; font-size: 10.5px; letter-spacing: 1px; color: var(--accent); margin-bottom: 4px; text-transform: uppercase; }
+  .cr-sub-head { font-family: Georgia, serif; font-size: 19px; color: var(--midnight); margin: 40px 0 6px; }
+  .cr-sub-lede { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  @media (max-width: 860px) { .cr-option-hero { grid-template-columns: 1fr; } }
+</style>
+
+
+
+<div class="cruise-report">
+
+  <!-- HERO -->
+  <section class="cr-hero">
+    <div class="cr-photo">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Acropolis_Of_Athens_Greece_02.jpg"
+           onerror="this.classList.add('cr-failed')" alt="Acropolis, Athens">
+      <div class="cr-fallback">Athens, Greece</div>
+    </div>
+    <div class="cr-hero-inner">
+      <div class="cr-eyebrow on-dark">Visual Trip Comparison</div>
+      <h1>Girls Trip Europe Cruise</h1>
+      <p class="cr-sub">Comparing 3 real sailings — where they port, how long, and what each really costs.</p>
+      <div class="cr-hero-badges">
+        <div class="cr-badge">Italy &amp; Greece</div>
+        <div class="cr-badge">Rome + Athens guaranteed</div>
+        <div class="cr-badge">2027–2028</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOP 3 AT A GLANCE -->
+  <section class="cr-section">
+    <div class="cr-eyebrow">Head-to-Head</div>
+    <h2>Our Top 3 Options, At a Glance</h2>
+    <p class="cr-lede">Three real, bookable Royal Caribbean itineraries that all call at both Rome and Athens. Full detail on each — ports, food, activities, cost, reviews — is grouped below, one option at a time.</p>
+
+    <div class="cr-grid3">
+      <div class="cr-card">
+        <div class="cr-photo" style="--fb-a:#065A82;--fb-b:#21295C;">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Brilliance_of_the_Seas_Boston_2014_05.JPG"
+               onerror="this.classList.add('cr-failed')" alt="Brilliance of the Seas">
+          <div class="cr-fallback">Brilliance of the Seas</div>
+          <div class="cr-cap">Brilliance of the Seas · Royal Caribbean</div>
+        </div>
+        <div class="cr-card-body">
+          <h3>Brilliance of the Seas</h3>
+          <div class="cr-line">Royal Caribbean · Radiance Class</div>
+          <span class="cr-tag">Most direct route</span>
+          <div style="margin:8px 0;"><span class="cr-rating-badge" style="background:#EFF3F6;border-color:#DCE4EA;color:#065A82;"><span class="star">★</span> 4.0/5 · 1,807 reviews</span></div>
+          <div class="cr-stat-row"><span class="dot"></span>7 nights</div>
+          <div class="cr-stat-row"><span class="dot"></span>Athens → Rome (one-way)</div>
+          <div class="cr-stat-row"><span class="dot"></span>6 ports + 1 sea day</div>
+          <div class="cr-stat-row"><span class="dot"></span>2,112 guests</div>
+          <div class="cr-price-block">
+            <div class="cr-price-label">From (pp, interior, CAD)</div>
+            <div class="cr-price">~$1,740</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cr-card">
+        <div class="cr-photo" style="--fb-a:#1C7293;--fb-b:#21295C;">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Voyager_of_the_seas.JPG"
+               onerror="this.classList.add('cr-failed')" alt="Voyager of the Seas">
+          <div class="cr-fallback">Voyager of the Seas</div>
+          <div class="cr-cap">Voyager of the Seas · Royal Caribbean</div>
+        </div>
+        <div class="cr-card-body">
+          <h3>Voyager of the Seas</h3>
+          <div class="cr-line">Royal Caribbean · Voyager Class</div>
+          <span class="cr-tag">Simplest flights</span>
+          <div style="margin:8px 0;"><span class="cr-rating-badge" style="background:#EFF3F6;border-color:#DCE4EA;color:#065A82;"><span class="star">★</span> 4.2/5 · 1,175 reviews</span></div>
+          <div class="cr-stat-row"><span class="dot"></span>7 nights</div>
+          <div class="cr-stat-row"><span class="dot"></span>Athens round-trip</div>
+          <div class="cr-stat-row"><span class="dot"></span>6 ports + 1 sea day</div>
+          <div class="cr-stat-row"><span class="dot"></span>3,602 guests</div>
+          <div class="cr-price-block">
+            <div class="cr-price-label">From (pp, interior, CAD)</div>
+            <div class="cr-price">~$1,640</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cr-card">
+        <div class="cr-photo" style="--fb-a:#065A82;--fb-b:#0E2A3C;">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Brilliance_of_the_Seas_Boston_2014_05.JPG"
+               onerror="this.classList.add('cr-failed')" alt="Brilliance of the Seas">
+          <div class="cr-fallback">Brilliance of the Seas</div>
+          <div class="cr-cap">Brilliance of the Seas · Royal Caribbean</div>
+        </div>
+        <div class="cr-card-body">
+          <h3>Brilliance of the Seas</h3>
+          <div class="cr-line">Royal Caribbean · Radiance Class</div>
+          <span class="cr-tag">Round-trip Rome</span>
+          <div style="margin:8px 0;"><span class="cr-rating-badge" style="background:#EFF3F6;border-color:#DCE4EA;color:#065A82;"><span class="star">★</span> 4.0/5 · 1,807 reviews</span></div>
+          <div class="cr-stat-row"><span class="dot"></span>7 nights</div>
+          <div class="cr-stat-row"><span class="dot"></span>Rome round-trip</div>
+          <div class="cr-stat-row"><span class="dot"></span>6 ports, 0 sea days</div>
+          <div class="cr-stat-row"><span class="dot"></span>2,112 guests</div>
+          <div class="cr-price-block">
+            <div class="cr-price-label">From (pp, interior, CAD)</div>
+            <div class="cr-price">~$1,690</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="cr-footnote" style="margin-top:22px;">After checking Celebrity, Norwegian, and MSC, none currently run a 7-night-or-shorter sailing that calls at both Rome and Athens — that combination is exclusive to Royal Caribbean right now. Options 1 and 3 share the same ship on two different sailing patterns.</p>
+  </section>
+
+  <!-- ============ OPTION 1 ============ -->
+  <section class="cr-option-section">
+    <div class="cr-section" style="max-width:1180px;">
+      <div class="cr-option-head">
+        <div class="cr-option-num">1</div>
+        <div>
+          <div class="cr-eyebrow" style="margin-bottom:2px;">Option 1 of 3</div>
+          <h2 style="margin:0;">Brilliance of the Seas — Athens → Rome</h2>
+        </div>
+      </div>
+      <p class="cr-lede">7 nights, one-way, Royal Caribbean · Radiance Class</p>
+
+      <div class="cr-option-hero">
+        <div class="cr-photo" style="--fb-a:#065A82;--fb-b:#21295C;">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Brilliance_of_the_Seas_Boston_2014_05.JPG" onerror="this.classList.add('cr-failed')" alt="Brilliance of the Seas">
+          <div class="cr-fallback">Brilliance of the Seas</div>
+        </div>
+        <div class="cr-option-specs">
+          <div class="row"><b>Ship:</b>&nbsp;2,112 guests · 858 crew · 962 ft · refurbished 2018</div>
+          <div class="row"><b>Rating:</b>&nbsp;★ 4.0/5 (1,807 reviews, Cruiseline.com / U.S. News)</div>
+          <div class="row"><b>Onboard:</b>&nbsp;Solarium, rock climbing wall, mini-golf, Vintages wine bar &amp; casino</div>
+          <div class="row"><b>Cabins:</b>&nbsp;Interior through 2-Bedroom Grand Suite (sleeps 8)</div>
+          <div class="cr-option-best"><b>Best for</b>A girls' trip that wants the most direct hit of both required ports without backtracking — fly into Athens, home from Rome.</div>
+        </div>
+      </div>
+
+      <h3 class="cr-sub-head">Port by Port</h3>
+      <p class="cr-sub-lede">Each block = one day. Real photo + what's worth doing at every stop.</p>
+      <div class="cr-port-grid">
+        <div class="cr-port-card">
+          <div class="cr-photo" style="--fb-a:var(--c-athens);--fb-b:#0E2A3C;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Acropolis_Of_Athens_Greece_02.jpg" onerror="this.classList.add('cr-failed')" alt="Acropolis, Athens">
+            <div class="cr-fallback">Athens</div>
+          </div>
+          <div class="cr-port-body">
+            <span class="cr-port-day" style="background:var(--c-athens)">DAY 1 · EMBARK</span>
+            <h4>Athens (Piraeus)</h4>
+            <span class="cr-port-sub">Greece</span>
+            <ul><li>Climb the Acropolis &amp; Parthenon</li><li>Wander the Plaka old town</li><li>Acropolis Museum</li></ul>
+          </div>
+        </div>
+        <div class="cr-port-card">
+          <div class="cr-photo" style="--fb-a:var(--c-mykonos);--fb-b:#0C5E5C;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_four_windmills_in_Mykonos.JPG" onerror="this.classList.add('cr-failed')" alt="Mykonos windmills">
+            <div class="cr-fallback">Mykonos</div>
+          </div>
+          <div class="cr-port-body">
+            <span class="cr-port-day" style="background:var(--c-mykonos)">DAY 2</span>
+            <h4>Mykonos</h4>
+            <span class="cr-port-sub">Greece</span>
+            <ul><li>Windmills &amp; Little Venice</li><li>Paradise / Super Paradise beach clubs</li><li>Chora's white-washed alleys</li></ul>
+          </div>
+        </div>
+        <div class="cr-port-card">
+          <div class="cr-photo" style="--fb-a:var(--c-bodrum);--fb-b:#8A6E4D;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Castle_of_St._Peter_in_Bodrum,_Turkey.jpg" onerror="this.classList.add('cr-failed')" alt="Bodrum Castle">
+            <div class="cr-fallback">Bodrum</div>
+          </div>
+          <div class="cr-port-body">
+            <span class="cr-port-day" style="background:var(--c-bodrum)">DAY 3</span>
+            <h4>Bodrum</h4>
+            <span class="cr-port-sub">Turkey</span>
+            <ul><li>Bodrum Castle &amp; Underwater Archaeology Museum</li><li>Marina &amp; bazaar shopping</li><li>Ancient Theatre of Halicarnassus</li></ul>
+          </div>
+        </div>
+        <div class="cr-port-card">
+          <div class="cr-photo" style="--fb-a:var(--c-santorini);--fb-b:#0E3450;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Panoramic_view_of_Oia,_Santorini_island_(Thira),_Greece.jpg" onerror="this.classList.add('cr-failed')" alt="Oia, Santorini">
+            <div class="cr-fallback">Santorini</div>
+          </div>
+          <div class="cr-port-body">
+            <span class="cr-port-day" style="background:var(--c-santorini)">DAY 4</span>
+            <h4>Santorini</h4>
+            <span class="cr-port-sub">Greece</span>
+            <ul><li>Oia's blue domes &amp; sunset views</li><li>Cable car up to Fira</li><li>Akrotiri excavated ruins</li></ul>
+          </div>
+        </div>
+        <div class="cr-port-card">
+          <div class="cr-photo" style="--fb-a:var(--c-chania);--fb-b:#33502F;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_view_of_the_Old_Venetian_Harbour_in_Chania,_Greece.jpg" onerror="this.classList.add('cr-failed')" alt="Venetian Harbour, Chania">
+            <div class="cr-fallback">Chania, Crete</div>
+          </div>
+          <div class="cr-port-body">
+            <span class="cr-port-day" style="background:var(--c-chania)">DAY 5</span>
+            <h4>Chania, Crete</h4>
+            <span class="cr-port-sub">Greece</span>
+            <ul><li>Venetian Harbour &amp; lighthouse</li><li>Old town markets &amp; tavernas</li><li>Day trips to Samaria Gorge</li></ul>
+          </div>
+        </div>
+        <div class="cr-port-card">
+          <div class="cr-photo" style="--fb-a:var(--c-katakolon);--fb-b:#5C6438;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Olympia_-_Hera_Temple.jpg" onerror="this.classList.add('cr-failed')" alt="Ancient Olympia">
+            <div class="cr-fallback">Katakolon (Olympia)</div>
+          </div>
+          <div class="cr-port-body">
+            <span class="cr-port-day" style="background:var(--c-katakolon)">DAY 6</span>
+            <h4>Katakolon (Olympia)</h4>
+            <span class="cr-port-sub">Greece</span>
+            <ul><li>Ancient Olympia &amp; Temple of Zeus</li><li>Museum of the Olympic Games</li><li>Stroll the seaside village</li></ul>
+          </div>
+        </div>
+        <div class="cr-port-card">
+          <div class="cr-photo" style="--fb-a:#9AA0A6;--fb-b:#6B7076;">
+            <img src="" class="cr-failed" alt="Day at sea">
+            <div class="cr-fallback">Day at Sea</div>
+          </div>
+          <div class="cr-port-body">
+            <span class="cr-port-day" style="background:#9AA0A6">DAY 7</span>
+            <h4>Day at Sea</h4>
+            <span class="cr-port-sub">En route to Rome</span>
+            <ul><li>Pools, rock wall, downtime</li><li>Spa treatments with no port rush</li></ul>
+          </div>
+        </div>
+        <div class="cr-port-card">
+          <div class="cr-photo" style="--fb-a:var(--c-rome);--fb-b:#6E2F26;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rome_Colosseum_exterior_panorama.jpg" onerror="this.classList.add('cr-failed')" alt="Colosseum, Rome">
+            <div class="cr-fallback">Rome</div>
+          </div>
+          <div class="cr-port-body">
+            <span class="cr-port-day" style="background:var(--c-rome)">DAY 8 · DISEMBARK</span>
+            <h4>Rome (Civitavecchia)</h4>
+            <span class="cr-port-sub">Italy</span>
+            <ul><li>Colosseum &amp; Roman Forum</li><li>Vatican Museums &amp; Sistine Chapel</li><li>Trevi Fountain &amp; Spanish Steps</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="cr-sub-head">Onboard: Food &amp; Fun</h3>
+      <p class="cr-sub-lede">Real photos of the type of dining and activities on this ship — see the footnote on captions.</p>
+      <div class="cr-gallery">
+        <div class="cr-photo" style="--fb-a:#7D5BA6;--fb-b:#4E3A6E;">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sushi_platter.jpg" onerror="this.classList.add('cr-failed')" alt="Sushi platter">
+          <div class="cr-fallback">Sushi</div>
+          <div class="cr-cap">Izumi — sushi bar</div>
+        </div>
+        <div class="cr-photo" style="--fb-a:#9E4244;--fb-b:#5C2426;">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Steak_dinner.jpg" onerror="this.classList.add('cr-failed')" alt="Steak dinner">
+          <div class="cr-fallback">Steak</div>
+          <div class="cr-cap">Chops Grille — steakhouse</div>
+        </div>
+        <div class="cr-photo" style="--fb-a:#12877F;--fb-b:#0A544F;">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Breakfast_buffet.jpg" onerror="this.classList.add('cr-failed')" alt="Breakfast buffet">
+          <div class="cr-fallback">Buffet</div>
+          <div class="cr-cap">Windjammer — buffet</div>
+        </div>
+        <div class="cr-photo" style="--fb-a:#1C7293;--fb-b:#0C5E5C;">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Explorer_of_the_Seas_pool_deck.jpg" onerror="this.classList.add('cr-failed')" alt="Pool deck, Royal Caribbean sister ship">
+          <div class="cr-fallback">Pool Deck</div>
+          <div class="cr-cap">Pool deck — shown: RC sister ship</div>
+        </div>
+        <div class="cr-photo" style="--fb-a:#84B59F;--fb-b:#50808E;">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Massage_Massage_Massage_(15242416223).jpg" onerror="this.classList.add('cr-failed')" alt="Spa massage">
+          <div class="cr-fallback">Spa</div>
+          <div class="cr-cap">Vitality Spa</div>
+        </div>
+        <div class="cr-photo" style="--fb-a:#21295C;--fb-b:#0E1230;">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Roulette_casino.JPG" onerror="this.classList.add('cr-failed')" alt="Casino roulette table">
+          <div class="cr-fallback">Casino</div>
+          <div class="cr-cap">Onboard casino</div>
+        </div>
+      </div>
+
+      <div class="cr-dd-costs" style="margin-top:30px;">
+        <div class="cr-cost-box"><div class="l">Cruise only (pp)</div><div class="v">~$1,740</div></div>
+        <div class="cr-cost-box"><div class="l">+ Package &amp; gratuities</div><div class="v">~$970</div></div>
+        <div class="cr-cost-box"><div class="l">Group of 4 total*</div><div class="v">~$16,400</div></div>
+      </div>
+      <p class="cr-footnote">All figures in CAD. *Cruise fare + drink/wifi package + gratuities for 4 travelers; excludes flights &amp; port taxes.</p>
+
+      <div class="cr-reviews">
+        <div class="cr-reviews-head">
+          <h4>What Reviewers Say</h4>
+          <div class="cr-reviews-score"><span class="num">4.0</span><span class="of5">/5</span><span class="count">· 1,807 reviews (Cruiseline.com / U.S. News)</span></div>
+        </div>
+        <div class="cr-reviews-cols">
+          <div>
+            <h5 class="pos">Travelers liked</h5>
+            <ul>
+              <li>Friendly, attentive service comes up again and again, even from first-time cruisers</li>
+              <li>The smaller, Radiance-class size feels more intimate than Royal Caribbean's mega-ships</li>
+              <li>Embarkation is frequently called smooth and efficient, especially for European ports</li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="neg">Travelers flagged</h5>
+            <ul>
+              <li>Cabins and bathrooms read as dated and tight to some — the ship debuted in 2002</li>
+              <li>A few reviewers found noise from the central atrium carries into nearby hallways</li>
+              <li>Dining hours and specialty-restaurant availability get mixed marks</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cr-review-quote">
+          "This ship is really past its sell by date," though the reviewer added the trip was still enjoyable overall.
+          <cite>— Cruise Critic member review · <a href="https://www.cruisecritic.com/cruise/royal-caribbean/brilliance-of-the-seas/reviews" target="_blank" rel="noopener">cruisecritic.com</a></cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OPTION 2 ============ -->
+  <section class="cr-option-section alt">
+    <div class="cr-section" style="max-width:1180px;">
+      <div class="cr-option-head">
+        <div class="cr-option-num">2</div>
+        <div>
+          <div class="cr-eyebrow" style="margin-bottom:2px;">Option 2 of 3</div>
+          <h2 style="margin:0;">Voyager of the Seas — Athens Round-Trip</h2>
+        </div>
+      </div>
+      <p class="cr-lede">7 nights, round-trip from Athens, Royal Caribbean · Voyager Class</p>
+
+      <div class="cr-option-hero">
+        <div class="cr-photo" style="--fb-a:#1C7293;--fb-b:#21295C;">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Voyager_of_the_seas.JPG" onerror="this.classList.add('cr-failed')" alt="Voyager of the Seas">
+          <div class="cr-fallback">Voyager of the Seas</div>
+        </div>
+        <div class="cr-option-specs">
+          <div class="row"><b>Ship:</b>&nbsp;3,602 guests · 1,200 crew · 1,020 ft · amplified 2019/2024</div>
+          <div class="row"><b>Rating:</b>&nbsp;★ 4.2/5 (1,175 reviews, Cruiseline.com / U.S. News)</div>
+          <div class="row"><b>Onboard:</b>&nbsp;Ice rink, FlowRider, rock climbing wall, laser tag, mini-golf</div>
+          <div class="row"><b>Cabins:</b>&nbsp;Interior through 2-Bedroom Grand Suite (sleeps 8)</div>
+          <div class="cr-option-best"><b>Best for</b>A girls' trip that wants one simple airport (fly into Athens, home from Athens) and the most high-energy onboard activities.</div>
+        </div>
+      </div>
+
+      <h3 class="cr-sub-head">Port by Port</h3>
+      <p class="cr-sub-lede">Each block = one day. Real photo + what's worth doing at every stop.</p>
+      <div class="cr-port-grid">
+        <div class="cr-port-card">
+          <div class="cr-photo" style="--fb-a:var(--c-athens);--fb-b:#0E2A3C;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Acropolis_Of_Athens_Greece_02.jpg" onerror="this.classList.add('cr-failed')" alt="Acropolis, Athens">
+            <div class="cr-fallback">Athens</div>
+          </div>
+          <div class="cr-port-body">
+            <span class="cr-port-day" style="background:var(--c-athens)">DAY 1 · EMBARK</span>
+            <h4>Athens (Piraeus)</h4>
+            <span class="cr-port-sub">Greece</span>
+            <ul><li>Climb the Acropolis &amp; Parthenon</li><li>Wander the Plaka old town</li><li>Acropolis Museum</li></ul>
+          </div>
+        </div>
+        <div class="cr-port-card">
+          <div class="cr-photo" style="--fb-a:var(--c-mykonos);--fb-b:#0C5E5C;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_four_windmills_in_Mykonos.JPG" onerror="this.classList.add('cr-failed')" alt="Mykonos windmills">
+            <div class="cr-fallback">Mykonos</div>
+          </div>
+          <div class="cr-port-body">
+            <span class="cr-port-day" style="background:var(--c-mykonos)">DAY 2</span>
+            <h4>Mykonos</h4>
+            <span class="cr-port-sub">Greece</span>
+            <ul><li>Windmills &amp; Little Venice</li><li>Paradise / Super Paradise beach clubs</li><li>Chora's white-washed alleys</li></ul>
+          </div>
+        </div>
+        <div class="cr-port-card">
+          <div class="cr-photo" style="--fb-a:var(--c-kusadasi);--fb-b:#4E3A6E;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ephesus_Library_of_Celsus.jpg" onerror="this.classList.add('cr-failed')" alt="Library of Celsus, Ephesus">
+            <div class="cr-fallback">Kusadasi</div>
+          </div>
+          <div class="cr-port-body">
+            <span class="cr-port-day" style="background:var(--c-kusadasi)">DAY 3</span>
+            <h4>Kusadasi</h4>
+            <span class="cr-port-sub">Turkey</span>
+            <ul><li>Library of Celsus &amp; ancient Ephesus</li><li>House of the Virgin Mary</li><li>Kusadasi grand bazaar</li></ul>
+          </div>
+        </div>
+        <div class="cr-port-card">
+          <div class="cr-photo" style="--fb-a:var(--c-santorini);--fb-b:#0E3450;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Panoramic_view_of_Oia,_Santorini_island_(Thira),_Greece.jpg" onerror="this.classList.add('cr-failed')" alt="Oia, Santorini">
+            <div class="cr-fallback">Santorini</div>
+          </div>
+          <div class="cr-port-body">
+            <span class="cr-port-day" style="background:var(--c-santorini)">DAY 4</span>
+            <h4>Santorini</h4>
+            <span class="cr-port-sub">Greece</span>
+            <ul><li>Oia's blue domes &amp; sunset views</li><li>Cable car up to Fira</li><li>Akrotiri excavated ruins</li></ul>
+          </div>
+        </div>
+        <div class="cr-port-card">
+          <div class="cr-photo" style="--fb-a:var(--c-messina);--fb-b:#5C2426;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Taormina-Teatro_Greco01.JPG" onerror="this.classList.add('cr-failed')" alt="Greek Theatre, Taormina">
+            <div class="cr-fallback">Messina, Sicily</div>
+          </div>
+          <div class="cr-port-body">
+            <span class="cr-port-day" style="background:var(--c-messina)">DAY 5</span>
+            <h4>Messina, Sicily</h4>
+            <span class="cr-port-sub">Italy</span>
+            <ul><li>Taormina's Greek Theatre with Etna views</li><li>Corso Umberto shopping street</li><li>Isola Bella nature reserve</li></ul>
+          </div>
+        </div>
+        <div class="cr-port-card">
+          <div class="cr-photo" style="--fb-a:var(--c-salerno);--fb-b:#7A4750;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Positano-Amalfi_Coast-Italy.jpg" onerror="this.classList.add('cr-failed')" alt="Positano, Amalfi Coast">
+            <div class="cr-fallback">Salerno (Amalfi Coast)</div>
+          </div>
+          <div class="cr-port-body">
+            <span class="cr-port-day" style="background:var(--c-salerno)">DAY 6</span>
+            <h4>Salerno (Amalfi Coast)</h4>
+            <span class="cr-port-sub">Italy</span>
+            <ul><li>Positano's cliffside streets &amp; beach</li><li>The Amalfi Coast drive</li><li>Ravello's clifftop gardens</li></ul>
+          </div>
+        </div>
+        <div class="cr-port-card">
+          <div class="cr-photo" style="--fb-a:var(--c-rome);--fb-b:#6E2F26;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rome_Colosseum_exterior_panorama.jpg" onerror="this.classList.add('cr-failed')" alt="Colosseum, Rome">
+            <div class="cr-fallback">Rome</div>
+          </div>
+          <div class="cr-port-body">
+            <span class="cr-port-day" style="background:var(--c-rome)">DAY 7</span>
+            <h4>Rome (Civitavecchia)</h4>
+            <span class="cr-port-sub">Italy</span>
+            <ul><li>Colosseum &amp; Roman Forum</li><li>Vatican Museums &amp; Sistine Chapel</li><li>Trevi Fountain &amp; Spanish Steps</li></ul>
+          </div>
+        </div>
+        <div class="cr-port-card">
+          <div class="cr-photo" style="--fb-a:#9AA0A6;--fb-b:#6B7076;">
+            <img src="" class="cr-failed" alt="Day at sea">
+            <div class="cr-fallback">Day at Sea</div>
+          </div>
+          <div class="cr-port-body">
+            <span class="cr-port-day" style="background:#9AA0A6">DAY 8 · DISEMBARK</span>
+            <h4>Day at Sea</h4>
+            <span class="cr-port-sub">Cruising back to Athens</span>
+            <ul><li>Pack up &amp; enjoy last pool time</li><li>Disembark in Athens next morning</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="cr-sub-head">Onboard: Food &amp; Fun</h3>
+      <p class="cr-sub-lede">Real photos of the type of dining and activities on this ship — see the footnote on captions.</p>
+      <div class="cr-gallery">
+        <div class="cr-photo" style="--fb-a:#C8963E;--fb-b:#8A6425;">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Espaguetis_carbonara.jpg" onerror="this.classList.add('cr-failed')" alt="Pasta carbonara">
+          <div class="cr-fallback">Pasta</div>
+          <div class="cr-cap">Giovanni's Table — Italian</div>
+        </div>
+        <div class="cr-photo" style="--fb-a:#D4A574;--fb-b:#8A6E4D;">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Slice_of_pizza.jpg" onerror="this.classList.add('cr-failed')" alt="Pizza slice">
+          <div class="cr-fallback">Pizza</div>
+          <div class="cr-cap">Sorrento's — casual pizza</div>
+        </div>
+        <div class="cr-photo" style="--fb-a:#12877F;--fb-b:#0A544F;">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Breakfast_buffet.jpg" onerror="this.classList.add('cr-failed')" alt="Breakfast buffet">
+          <div class="cr-fallback">Buffet</div>
+          <div class="cr-cap">Windjammer — buffet</div>
+        </div>
+        <div class="cr-photo" style="--fb-a:#0B3D5C;--fb-b:#21295C;">
+          <img src="" class="cr-failed" alt="Ice skating rink">
+          <div class="cr-fallback">Ice Skating Rink</div>
+          <div class="cr-cap">Studio B — the first ice rink at sea</div>
+        </div>
+        <div class="cr-photo" style="--fb-a:#7D5BA6;--fb-b:#4E3A6E;">
+          <img src="" class="cr-failed" alt="FlowRider surf simulator">
+          <div class="cr-fallback">FlowRider</div>
+          <div class="cr-cap">FlowRider surf simulator</div>
+        </div>
+        <div class="cr-photo" style="--fb-a:#21295C;--fb-b:#0E1230;">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Roulette_casino.JPG" onerror="this.classList.add('cr-failed')" alt="Casino roulette table">
+          <div class="cr-fallback">Casino</div>
+          <div class="cr-cap">Onboard casino</div>
+        </div>
+      </div>
+
+      <div class="cr-dd-costs" style="margin-top:30px;">
+        <div class="cr-cost-box"><div class="l">Cruise only (pp)</div><div class="v">~$1,640</div></div>
+        <div class="cr-cost-box"><div class="l">+ Package &amp; gratuities</div><div class="v">~$945</div></div>
+        <div class="cr-cost-box"><div class="l">Group of 4 total*</div><div class="v">~$15,630</div></div>
+      </div>
+      <p class="cr-footnote">All figures in CAD. *Cruise fare + drink/wifi package + gratuities for 4 travelers; excludes flights &amp; port taxes.</p>
+
+      <div class="cr-reviews">
+        <div class="cr-reviews-head">
+          <h4>What Reviewers Say</h4>
+          <div class="cr-reviews-score"><span class="num">4.2</span><span class="of5">/5</span><span class="count">· 1,175 reviews (Cruiseline.com / U.S. News)</span></div>
+        </div>
+        <div class="cr-reviews-cols">
+          <div>
+            <h5 class="pos">Travelers liked</h5>
+            <ul>
+              <li>The FlowRider, ice rink, and rock wall from the 2019 refurb are consistent crowd-pleasers</li>
+              <li>Groups highlight strong activities and easy on-ship navigation despite the size</li>
+              <li>Staff and service draw praise even from repeat Royal Caribbean cruisers comparing ships</li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="neg">Travelers flagged</h5>
+            <ul>
+              <li>Visible wear (rust stains, worn carpet) shows up in several recent reviews — the ship debuted in 1999</li>
+              <li>A few guests reported inconsistent water temperature or pressure in showers</li>
+              <li>Some first-timers found the large layout confusing for the first day or two</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cr-review-quote">
+          "This ship is really showing its age," from a longtime Voyager-class fan reviewing a 2026 sailing.
+          <cite>— Cruiseline.com member review · <a href="https://cruiseline.com/ship/voyager-of-the-seas/reviews" target="_blank" rel="noopener">cruiseline.com</a></cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OPTION 3 ============ -->
+  <section class="cr-option-section">
+    <div class="cr-section" style="max-width:1180px;">
+      <div class="cr-option-head">
+        <div class="cr-option-num">3</div>
+        <div>
+          <div class="cr-eyebrow" style="margin-bottom:2px;">Option 3 of 3</div>
+          <h2 style="margin:0;">Brilliance of the Seas — Rome Round-Trip</h2>
+        </div>
+      </div>
+      <p class="cr-lede">7 nights, round-trip from Rome, Royal Caribbean · Radiance Class — same ship as Option 1, different weekly sailing</p>
+
+      <div class="cr-option-hero">
+        <div class="cr-photo" style="--fb-a:#065A82;--fb-b:#21295C;">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Brilliance_of_the_Seas_Boston_2014_05.JPG" onerror="this.classList.add('cr-failed')" alt="Brilliance of the Seas">
+          <div class="cr-fallback">Brilliance of the Seas</div>
+        </div>
+        <div class="cr-option-specs">
+          <div class="row"><b>Ship:</b>&nbsp;2,112 guests · 858 crew · 962 ft · refurbished 2018</div>
+          <div class="row"><b>Rating:</b>&nbsp;★ 4.0/5 (1,807 reviews, Cruiseline.com / U.S. News)</div>
+          <div class="row"><b>Onboard:</b>&nbsp;Solarium, rock climbing wall, mini-golf, Vintages wine bar &amp; casino</div>
+          <div class="row"><b>Cabins:</b>&nbsp;Interior through 2-Bedroom Grand Suite (sleeps 8)</div>
+          <div class="cr-option-best"><b>Best for</b>A girls' trip that wants one round-trip flight to Rome — no open-jaw booking — while still spending a full day in Athens midweek.</div>
+        </div>
+      </div>
+
+      <h3 class="cr-sub-head">Port by Port</h3>
+      <p class="cr-sub-lede">Each block = one day. Real photo + what's worth doing at every stop.</p>
+      <div class="cr-port-grid">
+        <div class="cr-port-card">
+          <div class="cr-photo" style="--fb-a:var(--c-rome);--fb-b:#6E2F26;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rome_Colosseum_exterior_panorama.jpg" onerror="this.classList.add('cr-failed')" alt="Colosseum, Rome">
+            <div class="cr-fallback">Rome</div>
+          </div>
+          <div class="cr-port-body">
+            <span class="cr-port-day" style="background:var(--c-rome)">DAY 1 · EMBARK</span>
+            <h4>Rome (Civitavecchia)</h4>
+            <span class="cr-port-sub">Italy</span>
+            <ul><li>Colosseum &amp; Roman Forum</li><li>Vatican Museums &amp; Sistine Chapel</li><li>Trevi Fountain &amp; Spanish Steps</li></ul>
+          </div>
+        </div>
+        <div class="cr-port-card">
+          <div class="cr-photo" style="--fb-a:var(--c-naples);--fb-b:#0A544F;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/CapriFaraglioni.JPG" onerror="this.classList.add('cr-failed')" alt="Faraglioni, Capri">
+            <div class="cr-fallback">Naples / Capri</div>
+          </div>
+          <div class="cr-port-body">
+            <span class="cr-port-day" style="background:var(--c-naples)">DAY 2</span>
+            <h4>Naples / Capri</h4>
+            <span class="cr-port-sub">Italy</span>
+            <ul><li>Capri's Faraglioni &amp; chairlift to Monte Solaro</li><li>Blue Grotto boat tour</li><li>Pompeii ruins (from Naples)</li></ul>
+          </div>
+        </div>
+        <div class="cr-port-card">
+          <div class="cr-photo" style="--fb-a:var(--c-messina);--fb-b:#5C2426;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Taormina-Teatro_Greco01.JPG" onerror="this.classList.add('cr-failed')" alt="Greek Theatre, Taormina">
+            <div class="cr-fallback">Messina, Sicily</div>
+          </div>
+          <div class="cr-port-body">
+            <span class="cr-port-day" style="background:var(--c-messina)">DAY 3</span>
+            <h4>Messina, Sicily</h4>
+            <span class="cr-port-sub">Italy</span>
+            <ul><li>Taormina's Greek Theatre with Etna views</li><li>Corso Umberto shopping street</li><li>Isola Bella nature reserve</li></ul>
+          </div>
+        </div>
+        <div class="cr-port-card">
+          <div class="cr-photo" style="--fb-a:var(--c-santorini);--fb-b:#0E3450;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Panoramic_view_of_Oia,_Santorini_island_(Thira),_Greece.jpg" onerror="this.classList.add('cr-failed')" alt="Oia, Santorini">
+            <div class="cr-fallback">Santorini</div>
+          </div>
+          <div class="cr-port-body">
+            <span class="cr-port-day" style="background:var(--c-santorini)">DAY 4</span>
+            <h4>Santorini</h4>
+            <span class="cr-port-sub">Greece</span>
+            <ul><li>Oia's blue domes &amp; sunset views</li><li>Cable car up to Fira</li><li>Akrotiri excavated ruins</li></ul>
+          </div>
+        </div>
+        <div class="cr-port-card">
+          <div class="cr-photo" style="--fb-a:var(--c-kusadasi);--fb-b:#4E3A6E;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ephesus_Library_of_Celsus.jpg" onerror="this.classList.add('cr-failed')" alt="Library of Celsus, Ephesus">
+            <div class="cr-fallback">Kusadasi</div>
+          </div>
+          <div class="cr-port-body">
+            <span class="cr-port-day" style="background:var(--c-kusadasi)">DAY 5</span>
+            <h4>Kusadasi</h4>
+            <span class="cr-port-sub">Turkey</span>
+            <ul><li>Library of Celsus &amp; ancient Ephesus</li><li>House of the Virgin Mary</li><li>Kusadasi grand bazaar</li></ul>
+          </div>
+        </div>
+        <div class="cr-port-card">
+          <div class="cr-photo" style="--fb-a:var(--c-mykonos);--fb-b:#0C5E5C;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_four_windmills_in_Mykonos.JPG" onerror="this.classList.add('cr-failed')" alt="Mykonos windmills">
+            <div class="cr-fallback">Mykonos</div>
+          </div>
+          <div class="cr-port-body">
+            <span class="cr-port-day" style="background:var(--c-mykonos)">DAY 6</span>
+            <h4>Mykonos</h4>
+            <span class="cr-port-sub">Greece</span>
+            <ul><li>Windmills &amp; Little Venice</li><li>Paradise / Super Paradise beach clubs</li><li>Chora's white-washed alleys</li></ul>
+          </div>
+        </div>
+        <div class="cr-port-card">
+          <div class="cr-photo" style="--fb-a:var(--c-athens);--fb-b:#0E2A3C;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Acropolis_Of_Athens_Greece_02.jpg" onerror="this.classList.add('cr-failed')" alt="Acropolis, Athens">
+            <div class="cr-fallback">Athens</div>
+          </div>
+          <div class="cr-port-body">
+            <span class="cr-port-day" style="background:var(--c-athens)">DAY 7</span>
+            <h4>Athens (Piraeus)</h4>
+            <span class="cr-port-sub">Greece</span>
+            <ul><li>Climb the Acropolis &amp; Parthenon</li><li>Wander the Plaka old town</li><li>Acropolis Museum</li></ul>
+          </div>
+        </div>
+        <div class="cr-port-card">
+          <div class="cr-photo" style="--fb-a:var(--c-rome);--fb-b:#6E2F26;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rome_Colosseum_exterior_panorama.jpg" onerror="this.classList.add('cr-failed')" alt="Colosseum, Rome">
+            <div class="cr-fallback">Rome</div>
+          </div>
+          <div class="cr-port-body">
+            <span class="cr-port-day" style="background:var(--c-rome)">DAY 8 · DISEMBARK</span>
+            <h4>Rome (Civitavecchia)</h4>
+            <span class="cr-port-sub">Italy</span>
+            <ul><li>Extend your stay for more of Rome</li><li>Or head straight to the airport</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="cr-sub-head">Onboard: Food &amp; Fun</h3>
+      <p class="cr-sub-lede">Same ship as Option 1, so the same onboard experience — a quick recap below.</p>
+      <div class="cr-gallery">
+        <div class="cr-photo" style="--fb-a:#7D5BA6;--fb-b:#4E3A6E;">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sushi_platter.jpg" onerror="this.classList.add('cr-failed')" alt="Sushi platter">
+          <div class="cr-fallback">Sushi</div>
+          <div class="cr-cap">Izumi — sushi bar</div>
+        </div>
+        <div class="cr-photo" style="--fb-a:#9E4244;--fb-b:#5C2426;">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Steak_dinner.jpg" onerror="this.classList.add('cr-failed')" alt="Steak dinner">
+          <div class="cr-fallback">Steak</div>
+          <div class="cr-cap">Chops Grille — steakhouse</div>
+        </div>
+        <div class="cr-photo" style="--fb-a:#84B59F;--fb-b:#50808E;">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Massage_Massage_Massage_(15242416223).jpg" onerror="this.classList.add('cr-failed')" alt="Spa massage">
+          <div class="cr-fallback">Spa</div>
+          <div class="cr-cap">Vitality Spa</div>
+        </div>
+      </div>
+
+      <div class="cr-dd-costs" style="margin-top:30px;">
+        <div class="cr-cost-box"><div class="l">Cruise only (pp)</div><div class="v">~$1,690</div></div>
+        <div class="cr-cost-box"><div class="l">+ Package &amp; gratuities</div><div class="v">~$690</div></div>
+        <div class="cr-cost-box"><div class="l">Group of 4 total*</div><div class="v">~$16,320</div></div>
+      </div>
+      <p class="cr-footnote">All figures in CAD. *Cruise fare + drink/wifi package + gratuities for 4 travelers; excludes flights &amp; port taxes. Reviews and ship rating are identical to Option 1 — same vessel, different weekly itinerary.</p>
+    </div>
+  </section>
+  <!-- SUMMARY DIVIDER -->
+  <section class="cr-section" style="text-align:center; padding-bottom:0;">
+    <div class="cr-eyebrow">Now That You've Seen All Three</div>
+    <h2>Side-By-Side Tools</h2>
+    <p class="cr-lede" style="margin-left:auto;margin-right:auto;">Cost, cabins, packages, and the final call — all three options compared at once.</p>
+  </section>
+
+  <!-- COST COMPARISON -->
+  <section class="cr-section">
+    <div class="cr-eyebrow">The Real Cost</div>
+    <h2>Cruise-Only vs. Fully-Inclusive, Per Person</h2>
+    <p class="cr-lede">Interior cabin, per person, CAD. "Inclusive" adds a drink+wifi package and gratuities.</p>
+
+    <div class="cr-cost-wrap">
+      <div>
+        <div class="cr-bar-group">
+          <div class="name">Brilliance — Athens → Rome</div>
+          <div class="cr-bar-track"><div class="cr-bar-fill" style="width:63%;background:var(--teal)">$1,740 cruise-only</div></div>
+          <div class="cr-bar-track"><div class="cr-bar-fill" style="width:98%;background:var(--midnight)">$2,710 fully inclusive</div></div>
+        </div>
+        <div class="cr-bar-group">
+          <div class="name">Voyager — Athens round-trip</div>
+          <div class="cr-bar-track"><div class="cr-bar-fill" style="width:60%;background:var(--teal)">$1,640 cruise-only</div></div>
+          <div class="cr-bar-track"><div class="cr-bar-fill" style="width:94%;background:var(--midnight)">$2,600 fully inclusive</div></div>
+        </div>
+        <div class="cr-bar-group">
+          <div class="name">Brilliance — Rome round-trip</div>
+          <div class="cr-bar-track"><div class="cr-bar-fill" style="width:61%;background:var(--teal)">$1,690 cruise-only</div></div>
+          <div class="cr-bar-track"><div class="cr-bar-fill" style="width:95%;background:var(--midnight)">$2,660 fully inclusive</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="cr-note-card"><div class="t">$960/person</div><div class="d">Approx. gap between cruise-only and fully-inclusive pricing across all three — remarkably consistent.</div></div>
+        <div class="cr-note-card"><div class="t">All 7 nights, all Royal Caribbean</div><div class="d">No other line currently runs a ≤7-night Rome + Athens sailing, so all three real options come from the same cruise line.</div></div>
+        <div class="cr-note-card"><div class="t">Rome round-trip = simplest flights</div><div class="d">Option 3 lets you fly into and out of one city (Rome) while still reaching Athens midweek — no open-jaw booking needed.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CABINS -->
+  <section class="cr-section">
+    <div class="cr-eyebrow">A Place To Sleep</div>
+    <h2>Cabins With 2 Bedrooms &amp; a Sofa Bed</h2>
+    <p class="cr-lede">Since Options 1 and 3 share the same ship, this suite category applies to both — it's a real 2-bedroom-plus-sofa-bed layout, but it's a suite category, not a standard cabin, and the price jump is significant.</p>
+
+    <div class="cr-cabin-note">
+      <b>Heads up on photos:</b> unlike the ship and destination shots elsewhere in this page, cruise-line cabin interiors are marketing photography the lines own outright — they're not available under a free license I can pull in here. The cards below use real specs and layouts instead of a photo, with a link straight to each line's own suite gallery so you can see the actual room.
+    </div>
+
+    <div class="cr-cabin-grid" style="grid-template-columns: repeat(2, 1fr); max-width: 800px; margin: 0 auto;">
+      <div class="cr-cabin-card">
+        <div class="cr-photo" style="--fb-a:#065A82;--fb-b:#21295C;">
+          <img src="" class="cr-failed" alt="Grand Suite, Brilliance of the Seas">
+          <div class="cr-fallback">Grand Suite · 2 Bedroom</div>
+        </div>
+        <div class="cr-cabin-body">
+          <h4>Grand Suite — 2 Bedroom</h4>
+          <span class="cr-cabin-sub">Brilliance of the Seas · Category GT (Options 1 &amp; 3)</span>
+          <div class="cr-cabin-specs">
+            <div><b>Sleeps:</b> up to 8</div>
+            <div><b>Size:</b> ~548 sq ft + 86 sq ft balcony</div>
+            <div><b>Beds:</b> 2 bedrooms (twins convert to king) + a double sofa bed in the living area, plus 2 Pullman beds</div>
+            <div><b>Bathrooms:</b> 2</div>
+          </div>
+          <div class="cr-cabin-price">
+            <div class="l">Typical starting price, pp (CAD)</div>
+            <div class="v">~$3,600+</div>
+          </div>
+          <a class="cr-cabin-link" href="https://www.royalcaribbean.com/cruise-ships/brilliance-of-the-seas/rooms" target="_blank" rel="noopener">See real photos on royalcaribbean.com →</a>
+        </div>
+      </div>
+
+      <div class="cr-cabin-card">
+        <div class="cr-photo" style="--fb-a:#1C7293;--fb-b:#21295C;">
+          <img src="" class="cr-failed" alt="Grand Suite, Voyager of the Seas">
+          <div class="cr-fallback">Grand Suite · 2 Bedroom</div>
+        </div>
+        <div class="cr-cabin-body">
+          <h4>Grand Suite — 2 Bedroom</h4>
+          <span class="cr-cabin-sub">Voyager of the Seas · Category GT (Option 2)</span>
+          <div class="cr-cabin-specs">
+            <div><b>Sleeps:</b> up to 8</div>
+            <div><b>Size:</b> ~610 sq ft + 234 sq ft balcony</div>
+            <div><b>Beds:</b> 2 bedrooms (twins convert to king) + a double sofa bed in the living area, plus 2 Pullman beds</div>
+            <div><b>Bathrooms:</b> 2</div>
+          </div>
+          <div class="cr-cabin-price">
+            <div class="l">Typical starting price, pp (CAD)</div>
+            <div class="v">~$3,500+</div>
+          </div>
+          <a class="cr-cabin-link" href="https://www.royalcaribbean.com/cruise-ships/voyager-of-the-seas/rooms" target="_blank" rel="noopener">See real photos on royalcaribbean.com →</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="cr-footnote" style="margin-top:20px;">All figures in CAD, converted from USD at ~1.39, and shown per person. These are rough "starting from" estimates pieced together from comparable sailings, not live quotes for our specific dates — suite pricing swings a lot with demand and season, so treat this as a ballpark for budgeting, not a number to book against. Worth noting: this pushes the per-person cost well above the interior-cabin figures used everywhere else in this page, before packages, flights, or port taxes.</p>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="cr-section">
+    <div class="cr-eyebrow">Reading the Fare</div>
+    <h2>What "Inclusive" Covers, Standard vs. Suite</h2>
+    <div class="cr-pkg-grid">
+      <div class="cr-pkg-card">
+        <div class="cr-photo" style="--fb-a:#065A82;--fb-b:#21295C;">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dining_Room_Voyager_of_the_Seas_2023.jpg" onerror="this.classList.add('cr-failed')" alt="Royal Caribbean main dining room">
+          <div class="cr-fallback">Main Dining Room</div>
+          <div class="cr-cap">Main Dining Room · Voyager of the Seas</div>
+        </div>
+        <div class="cr-pkg-head" style="background:var(--deep);">
+          <h4>Royal Caribbean</h4>
+          <div class="s">Brilliance &amp; Voyager</div>
+        </div>
+        <div class="cr-pkg-body">
+          <h5>Base fare includes</h5>
+          <ul><li>Cabin, main dining, entertainment</li><li>Solarium &amp; casino</li><li>Pools, rock wall, sports deck</li></ul>
+          <h5>Packages &amp; add-ons</h5>
+          <ul><li>Drinks pkg: ~$120–155/day/pp</li><li>Wifi: ~$28/day/pp</li><li>Gratuities: ~$25–28/day/pp</li></ul>
+        </div>
+      </div>
+      <div class="cr-pkg-card">
+        <div class="cr-photo" style="--fb-a:#0B3D5C;--fb-b:#21295C;">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grilled_Fresh_Salmon_(15874762512).jpg" onerror="this.classList.add('cr-failed')" alt="Onboard dining plate">
+          <div class="cr-fallback">Onboard Dining</div>
+          <div class="cr-cap">Complimentary dining · onboard</div>
+        </div>
+        <div class="cr-pkg-head" style="background:#0B3D5C;">
+          <h4>Royal Caribbean</h4>
+          <div class="s">Grand Suite (2BR) tier</div>
+        </div>
+        <div class="cr-pkg-body">
+          <h5>Suite fare adds</h5>
+          <ul><li>Complimentary dining at Coastal Kitchen</li><li>Unlimited wifi (VOOM) included</li><li>Priority boarding &amp; departure</li></ul>
+          <h5>Still extra</h5>
+          <ul><li>Alcoholic drinks package</li><li>Specialty restaurants beyond Coastal Kitchen</li></ul>
+        </div>
+      </div>
+      <div class="cr-pkg-card">
+        <div class="cr-photo" style="--fb-a:#21295C;--fb-b:#0E1230;">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chocolate-covered_strawberries_and_drinks_on_a_cruise_ship.jpg" onerror="this.classList.add('cr-failed')" alt="Drinks and dessert included">
+          <div class="cr-fallback">Drinks &amp; Dessert</div>
+          <div class="cr-cap">Drinks &amp; dining included</div>
+        </div>
+        <div class="cr-pkg-head" style="background:var(--midnight);">
+          <h4>Typical "Always Included"</h4>
+          <div class="s">e.g. Celebrity, for reference</div>
+        </div>
+        <div class="cr-pkg-body">
+          <h5>Base fare includes</h5>
+          <ul><li>Everything above, bundled in</li><li>Gratuities included</li><li>1–2 specialty dinners</li></ul>
+          <h5>Trade-offs</h5>
+          <ul><li>Higher base fare upfront</li><li>Simplest budgeting — fewer surprises</li><li>Premium spirits still extra</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DECISION MATRIX -->
+  <section class="cr-section">
+    <div class="cr-eyebrow">The Quick Answer</div>
+    <h2>Which One Fits Us?</h2>
+    <p class="cr-lede">Everything above distilled into the questions that usually decide it. All three are 7-night Royal Caribbean sailings — the difference is which ship and which flight pattern.</p>
+    <div class="cr-matrix">
+      <table>
+        <thead>
+          <tr><th>If you care most about…</th><th>Brilliance — Athens → Rome</th><th>Voyager — Athens RT</th><th>Brilliance — Rome RT</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="q">Lowest cost per person</td><td>Good</td><td class="win">✓ Best — ~$1,640 pp cruise-only</td><td>Good — ~$1,690 pp</td></tr>
+          <tr><td class="q">One airport, no open-jaw flights</td><td>Open-jaw (Athens in, Rome out)</td><td class="win">✓ Round-trip Athens</td><td class="win">✓ Round-trip Rome</td></tr>
+          <tr><td class="q">Most ports along the way</td><td class="win">✓ 6 distinct ports</td><td class="win">✓ 6 distinct ports</td><td class="win">✓ 6 distinct ports</td></tr>
+          <tr><td class="q">Most onboard activities for teens</td><td>Good, calmer pace</td><td class="win">✓ FlowRider, laser tag, ice rink</td><td>Good, calmer pace</td></tr>
+          <tr><td class="q">Best-reviewed ship</td><td>4.0/5</td><td class="win">✓ 4.2/5</td><td>4.0/5</td></tr>
+          <tr><td class="q">Widest dining variety</td><td>5 venues</td><td class="win">✓ 5 venues + Johnny Rockets</td><td>5 venues</td></tr>
+          <tr><td class="q">Smaller, quieter ship</td><td class="win">✓ 2,112 guests</td><td>3,602 guests</td><td class="win">✓ 2,112 guests</td></tr>
+          <tr><td class="q">Full day (not evening) in Rome</td><td class="win">✓ Disembark day, full day</td><td>Full day, mid-cruise</td><td>Embark + disembark days</td></tr>
+          <tr><td class="q">Full day (not evening) in Athens</td><td>Embark evening only</td><td class="win">✓ Embark day, full day</td><td class="win">✓ Full day, mid-cruise</td></tr>
+          <tr><td class="q">Adults-only space to unwind</td><td>Solarium</td><td>Solarium</td><td>Solarium</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- RECOMMENDATION -->
+  <section class="cr-section cr-close">
+    <div class="cr-eyebrow on-dark">Where We Land</div>
+    <h2>Recommendation &amp; Next Steps</h2>
+
+    <div class="cr-recap">
+      <div class="box"><div class="n">Brilliance</div><div class="p">7 nt · ~$1,740</div><div class="g">Most direct</div></div>
+      <div class="box"><div class="n">Voyager</div><div class="p">7 nt · ~$1,640</div><div class="g">Simplest flights</div></div>
+      <div class="box"><div class="n">Brilliance RT</div><div class="p">7 nt · ~$1,690</div><div class="g">Rome-only flights</div></div>
+    </div>
+
+    <div class="cr-pick">
+      <h3>✓ Best starting point: Royal Caribbean, Brilliance of the Seas (Athens → Rome)</h3>
+      <p>Hits both required ports directly on the shortest, lowest-cost sailing of the three. If the group would rather skip an open-jaw flight and fly into Athens only, Voyager's Athens round-trip is the easiest swap; if you'd rather fly into Rome only, Brilliance's Rome round-trip sailing does the same job in reverse.</p>
+    </div>
+
+    <div class="cr-eyebrow on-dark">Next Steps</div>
+    <div class="cr-steps">
+      <div class="cr-step"><div class="num"></div><div class="txt">Pick a flight pattern: open-jaw (cheapest, most direct) vs. round-trip from one city (simpler booking)</div></div>
+      <div class="cr-step"><div class="num"></div><div class="txt">Target 2–3 shoulder-season months (May, Sep, Oct) across 2027–28</div></div>
+      <div class="cr-step"><div class="num"></div><div class="txt">Get live quotes — confirm exact port order for your chosen sail date</div></div>
+      <div class="cr-step"><div class="num"></div><div class="txt">Decide: pay-as-you-go on drinks, or bundle a package upfront</div></div>
+      <div class="cr-step"><div class="num"></div><div class="txt">Lock a refundable deposit ($35–$140 pp) once a sailing looks right</div></div>
+    </div>
+
+    <p class="cr-fine">Prices are shown in CAD (converted from cruise-line USD fares at approximately 1 USD = 1.39 CAD) and are indicative lead-in fares as of publication — always reconfirm directly with the cruise line or a travel agent before booking, since both fares and exchange rates move. Ship and destination photos courtesy of Wikimedia Commons contributors.</p>
+  </section>
+
+</div>
+
+<script src="switcher.js" defer></script>
+
+</body>
+</html>

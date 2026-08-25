@@ -3,7 +3,8 @@
   var PAGES = [
     { href: 'index.html', label: '⌂', title: 'Study Hub' },
     { href: 'aws.html', label: 'AWS', title: 'AWS Developer Associate' },
-    { href: 'hl7fhir.html', label: 'FHIR', title: 'FHIR Foundational' }
+    { href: 'hl7fhir.html', label: 'FHIR', title: 'FHIR Foundational' },
+    { href: 'Cruise.html', label: 'Cruise', title: 'Girls Trip Europe Cruise' }
   ];
 
   var css = '' +

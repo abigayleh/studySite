@@ -17,6 +17,7 @@
   --hazard:#F2C230;
   --aws:#0F6E8C;
   --fhir:#0F766E;
+  --cruise:#065A82;
   --display:'Archivo',system-ui,sans-serif;
   --body:'IBM Plex Sans',system-ui,sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,monospace;
@@ -33,7 +34,7 @@ body{
 .slab{background:var(--ink);color:#fff;padding:52px 0 46px;position:relative;overflow:hidden}
 .slab::after{
   content:"";position:absolute;inset:auto 0 0 0;height:1px;
-  background:linear-gradient(90deg,var(--aws) 0 50%,var(--fhir) 50% 100%);
+  background:linear-gradient(90deg,var(--aws) 0 33.33%,var(--fhir) 33.33% 66.66%,var(--cruise) 66.66% 100%);
 }
 .eyebrow{
   font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
@@ -91,9 +92,9 @@ footer{
 
 <header class="slab">
   <div class="wrap">
-    <div class="eyebrow">study hub · <b>2</b> field guides · pick one</div>
+    <div class="eyebrow">study hub · <b>3</b> field guides · pick one</div>
     <h1>Study<br>Hub</h1>
-    <p class="lede">Two certification field guides, each colour-coded by how much of your score the material actually controls. Everything runs offline in the browser and remembers your progress.</p>
+    <p class="lede">Two certification field guides plus one trip comparison, each colour-coded and built the same way. Everything runs offline in the browser and remembers your progress.</p>
   </div>
 </header>
 
@@ -121,6 +122,18 @@ footer{
         <div class="vital"><dt>Pass mark</dt><dd>60%</dd></div>
       </dl>
       <span class="go">Open field guide</span>
+    </a>
+
+    <a class="card" href="Cruise.html" style="--accent:var(--cruise)">
+      <span class="tag">Royal Caribbean · Mediterranean</span>
+      <h2>Girls Trip Europe Cruise</h2>
+      <p>Three 7-night sailings compared side by side — ports, cabins, what "inclusive" actually covers, and where the numbers land.</p>
+      <dl class="vitals">
+        <div class="vital"><dt>Options</dt><dd>3</dd></div>
+        <div class="vital"><dt>Length</dt><dd>7 nights</dd></div>
+        <div class="vital"><dt>From</dt><dd>~$1,640 pp</dd></div>
+      </dl>
+      <span class="go">Open comparison</span>
     </a>
   </div>
 </main>

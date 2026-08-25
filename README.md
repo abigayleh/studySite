@@ -10,10 +10,11 @@ python3 -m http.server 8080   # then http://localhost:8080/
 
 | File | Contents |
 |---|---|
-| `index.html` | Study Hub — landing page linking to both guides |
+| `index.html` | Study Hub — landing page linking to every page |
 | `aws.html` | AWS Certified Developer Associate (DVA-C02) field manual |
 | `hl7fhir.html` | HL7 FHIR Foundational Implementer field guide |
-| `switcher.js` | Shared pill that switches between the hub and both guides |
+| `Cruise.html` | Girls Trip Europe cruise — three sailings compared |
+| `switcher.js` | Shared pill that switches between the hub and every page |
 
 Progress meters and quiz state live in each page's `localStorage`, per browser.
 
